@@ -55,7 +55,6 @@ main.wrap{gap:42px;padding-top:28px;grid-template-columns:248px minmax(0,1fr)}as
 @media(max-width:670px){.univ span{font-size:.55rem}.course-id{font-size:1rem}.tools{gap:6px}.tools .lang{font-size:.85rem}.mark{gap:7px}.railtime{font-size:.8rem}nav button{border-radius:0}.sim .stat strong{font-size:1.12rem}}
 @media(max-width:360px){.mark .course-id{display:none}}
 
-
 </style>
 </head>
 <body>
@@ -95,15 +94,17 @@ function skyline(){
  path+='<ellipse cx="0" cy="-37" rx="67" ry="13" fill="#fff"/><path d="M-66-37Q0-56 66-37Q0-31-66-37" fill="#e7f0f9" stroke="none"/><path d="M-63-36Q0-27 63-36M-48-32L0-88l48 56M-17-26L0-88 8-34" fill="none" stroke-width="1.7"/><path d="M-7-80h14l-4-8h-6Z" fill="#02529f"/><path d="M0-89v-8" stroke-width="3"/><circle cy="-98" r="3" fill="#02529f" stroke-width="1"/></g></g>';return path}
  return '<svg viewBox="0 0 440 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><g stroke="#02529f" fill="none"><path d="M26 183H440" stroke-opacity=".42"/><path d="M20 108H50l5-7 6 14 6-7h10l7-18 7 33 6-49 6 62 7-38 8 15 5-5h48" stroke-width="1.6"/><path d="M40 19L190 32" stroke-dasharray="4 6"/><path d="M200 42q-7-5-4-12m-4 18q-12-9-6-24m-3 31q-18-15-8-36" stroke-width="2"/></g>'+dish(270,183,1.09,-35)+dish(390,183,.49,-35)+'</svg>'}
 const art=skyline(),KEY='signalLab.cqu.7.v1';
-function fresh(){return {version:2,notes:{},nums:{},prog:['','','','',''],commits:[],postvote:null,lang:'en',tab:0,where:[0,0],answer:[null,null,null,null],attempts:[[],[],[],[]],m:[{x:1.6,prior:10},{x:1.6,prior:10},{p:27,fp:1,fn:9},{x:2,sigma:2}],vote:null,reason:'',expression:'',runs:[],codeOK:false,cut:1.4,frozen:null,plan:null,ticket:null,ticketTries:[],ref:['','',''],ready:false}}
+function fresh(){return {version:3,comparison:null,notes:{},nums:{},prog:['','','','',''],commits:[],postvote:null,lang:'en',tab:0,where:[0,0],answer:[null,null,null,null],attempts:[[],[],[],[]],m:[{x:1.6,prior:10},{x:1.6,prior:10},{p:27,fp:1,fn:9},{x:2,sigma:2}],vote:null,reason:'',expression:'',runs:[],codeOK:false,cut:1.4,frozen:null,plan:null,ticket:null,ticketTries:[],ref:['','',''],ready:false}}
 let s=fresh(),stored=true;
 try{let data=localStorage.getItem(KEY);if(data){let old=JSON.parse(data);Object.assign(s,old);if(!old.version){s.prog[4]=s.expression;s.codeOK=false;s.ready=false;if(s.frozen!=null)s.commits.push(s.frozen)}}}catch(e){stored=false}
+if(s.version<3){s.version=3;s.ready=false}
+
 const params=new URLSearchParams(location.search);if(['zh','en'].includes(params.get('lang')))s.lang=params.get('lang');
 const t=(a,b)=>s.lang==='zh'?b:a,idx=()=>s.where[s.tab],model=()=>s.m[s.where[0]],min=n=>n+t(' min',' 分钟'),letters='ABCD';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){stored=false}}
 let tid;function toast(txt){$('toast').textContent=txt;clearTimeout(tid);tid=setTimeout(()=>$('toast').textContent='',3000)}
 const normal=(x,mu=0,sd=1)=>Math.exp(-.5*((x-mu)/sd)**2)/(sd*Math.sqrt(2*Math.PI)),post=(x,prior=.1,sd=1)=>prior*normal(x,2)/(prior*normal(x,2)+(1-prior)*normal(x,0,sd)),xcut=(prior,q=.5)=>1+Math.log(q*(1-prior)/(prior*(1-q)))/2;
-const correct=[1,2,0,1],preOK=i=>s.answer[i]===correct[i]&&checked('pre'+i)&&(i!==3||has('hypothesis')),caseOK=i=>[s.postvote!=null&&checked('recall')&&checked('audit')&&has('peer'),s.codeOK&&checked('debug')&&has('trace'),s.frozen!=null&&feasible()>=2&&has('forecast')&&has('transfer'),s.ready&&checked('gain')&&has('defense')][i],ok=(tab,i)=>tab?caseOK(i):preOK(i),count=tab=>[0,1,2,3].filter(i=>ok(tab,i)).length;
+const preOK=i=>s.answer[i]!=null&&checked('pre'+i)&&(i!==3||has('hypothesis')),caseOK=i=>[s.postvote!=null&&checked('recall')&&checked('audit')&&has('peer'),s.codeOK&&checked('debug')&&has('trace')&&has('derive'),s.frozen!=null&&feasible()>=2&&has('forecast')&&has('transfer'),s.ready&&s.comparison!=null&&checked('gain')&&has('defense')][i],ok=(tab,i)=>tab?caseOK(i):preOK(i),count=tab=>[0,1,2,3].filter(i=>ok(tab,i)).length;
 function names(tab){return tab?t(['Debate the evidence','Implement the rule','Test a threshold','Stress test'],['预测与辩论','实现决策规则','检验报警阈值','压力测试']):t(['Posterior probability','The MAP rule','Conditional risk','Decision regions'],['后验概率','最大后验准则','条件风险','决策区域'])}
 function shortNames(tab){return tab?t(['Predict','Code','Tune','Test'],['预测','编程','调参','检验']):t(['Posterior','MAP','Risk','Regions'],['后验概率','MAP','风险','决策区域'])}
 function labels(tab){return tab?t(['Compare two policies','Build the detector','Work within a budget','Defend your decision'],['比较两种策略','编写并测试检测器','满足资源约束','论证并反思']):t(['Update a prior','Choose a class','Price each error','Find the boundaries'],['用证据更新先验','选出最可能的类别','权衡两种错误的代价','寻找判决边界'])}
@@ -115,11 +116,11 @@ function rail(){
 }
 function render(){
  document.documentElement.lang=t('en','zh');document.title=t('Signal Lab · Bayesian decision theory','Signal Lab · 贝叶斯决策理论');
- const lang=t('中文','English'),guide=t('Teaching guide','教学指南');
+ const lang=t('中文','English'),guide=t('Study guide','学习指南');
  $('header').innerHTML=`<div class="wrap"><div class="row mark"><span class="univ"><b>重庆大学</b><span>CHONGQING UNIVERSITY</span></span><span class="course-id">Signal Lab</span></div><nav aria-label="${t('Lesson mode','学习模式')}">${[t('Before class','课前自主学习'),t('In class','课堂实践')].map((v,i)=>button(icon(i?'lab':'book',20)+v,'tab:'+i,'',s.tab===i?'aria-current="page"':'')).join('')}</nav><div class="row tools">${button(icon('guide',21)+'<span class="long">'+guide+'</span>','modal:guide','plain','aria-label="'+guide+'" title="'+guide+'"')}${button(icon('globe',17)+lang,'lang','row lang')}</div></div>`;
  $('banner').innerHTML=`<div class="wrap"><div class="art">${art}</div><div class="over">${t('Pattern recognition <span>/</span> Lesson 07','模式识别 <span>/</span> 第 07 讲')}</div><h1>${s.tab?t('The beacon challenge','山地信标搜救挑战'):t('Bayesian decision theory','贝叶斯决策理论')}</h1><p>${s.tab?t('Design a detector for a rescue team with limited capacity.','为复核能力有限的山地救援队设计信标检测器。'):t('When should a receiver raise an alarm for a weak signal?','接收机捕捉到微弱信号时，何时应该报警？')}</p></div>`;
  rail();$('content').innerHTML=(s.tab?casePage():prePage()+practice(idx()))+navigation();
- $('footer').innerHTML=`<div class="row spread flow small"><span>${t('Chongqing University · Pattern Recognition · Teaching prototype','重庆大学 · 模式识别 · 教学原型')}</span><div class="row gap">${button(t('Sources & model','来源与模型'),'modal:sources','')}${button(t('Reset progress','重置进度'),'modal:reset','')}</div></div>`;paint();save()
+ $('footer').innerHTML=`<div class="row spread flow small"><span>${t('Chongqing University · Pattern Recognition · Student edition · Teaching prototype','重庆大学 · 模式识别 · 学生版 · 教学原型')}</span><div class="row gap">${button(t('Sources & model','来源与模型'),'modal:sources','')}${button(t('Reset progress','重置进度'),'modal:reset','')}</div></div>`;paint();save()
 }
 function go(b,i){if($('modal').open)$('modal').close();s.tab=b;s.where[b]=i;render();window.scrollTo(0,0)}
 function navigation(){let b=s.tab,i=idx();return '<div class="row spread footnav">'+(i||b?button(i?t('Previous','上一节'):t('Review concepts','回顾课前内容'),i?'go:'+b+':'+(i-1):'tab:0','secondary'):'<span></span>')+(i<3?button(t('Next · ','下一节 · ')+names(b)[i+1],'go:'+b+':'+(i+1)):b?button(t('View learning record','查看学习记录'),'modal:record'):button(t('Start the case study','进入课堂案例'),'tab:1'))+'</div>'}
@@ -188,49 +189,49 @@ function paint(){
  
  $('stats').innerHTML=[
  stat(t('Signal posterior','信号后验概率')+' P(S | x)',num(q),'orange')+stat(t('Noise posterior','噪声后验概率')+' P(N | x)',num(1-q),'blue'),
- stat(t('MAP prediction','MAP 预测'),ans,ans===noise()?'blue':'orange')+stat(t('Score boundary','分数边界'),'x = '+fix(cut)),
- stat(t('Alarm risk','报警风险'),fix(a),'blue')+stat(t('Silence risk','静默风险'),fix(b),'orange')+stat(t('Lower risk','风险较低'),Math.abs(a-b)<1e-10?t('Tie','相同'):action,'green'),
- stat(t('Signal posterior','信号后验概率'),num(q),'orange')+stat(t('Best action','最优行动'),action,'blue')
+ stat(t('Weighted noise density','噪声加权密度'),fix(F0(x),4),'blue')+stat(t('Weighted signal density','信号加权密度'),fix(F1(x),4),'orange'),
+ stat(t('Alarm risk','报警风险'),fix(a),'blue')+stat(t('Silence risk','静默风险'),fix(b),'orange'),
+ stat(t('Signal posterior','信号后验概率'),num(q),'orange')+stat(t('Noise posterior','噪声后验概率'),num(1-q),'blue')
  ][i];
- let equal=Math.abs(q-prior)<1e-9,eq=Math.abs(q-.5)<1e-10;
- let hints=[
- equal?t('Both densities are equal here. The reading leaves the prior unchanged.','此处两类条件密度相同，后验概率等于先验概率。'):t('The reading '+(q>prior?'raises':'lowers')+' the chance of a signal from <b>'+pct(prior,0)+'</b> to <b>'+num(q)+'</b>. '+(q>prior&&q<.5?'The reading favors a signal, yet noise is still more likely.':'Try x = 1.00, where the densities match.'),'读数使信号概率从 <b>'+pct(prior,0)+'</b> '+(q>prior?'升至':'降至')+' <b>'+num(q)+'</b>。'+(q>prior&&q<.5?'证据支持信号，但噪声依然更可能。':'试试两条密度曲线相交的 x = 1.00。')),
- t('P(S | x) = '+num(q)+'. '+(eq?'At a tie we choose signal.':'MAP predicts <b>'+ans.toLowerCase()+'</b>.')+' The shaded region begins at the MAP boundary.','P(S | x) = '+num(q)+'。'+(eq?'平局时本课选择信号。':'MAP 判为<b>'+ans+'</b>。')+'阴影区域从 MAP 边界开始。'),
- t('Alarm when <b>p ≥ '+pct(th,2)+'</b> (rounded). '+(q>=th&&q<.5?'Noise is more likely, but a miss is expensive enough to justify an alarm.':q>=.5&&q<th?'A signal is more likely, yet false alarms are too costly.':'Try changing a cost while keeping the posterior fixed.'),'后验概率 <b>p ≥ '+pct(th,2)+'</b>（显示值经舍入）时报警。'+(q>=th&&q<.5?'尽管更可能是噪声，漏检的代价仍使报警成为更优选择。':q>=.5&&q<th?'尽管更可能是信号，虚警的代价仍使静默成为更优选择。':'保持后验概率不变，仅改变代价，观察分界点。')),
- t('Alarm region: <b>'+(m.sigma===1?'x ≥ 1.00':fix(roots[0])+' ≤ x ≤ '+fix(roots[1]))+'</b> (rounded). The posterior cutoff is 10% in both models.','报警区间为 <b>'+(m.sigma===1?'x ≥ 1.00':fix(roots[0])+' ≤ x ≤ '+fix(roots[1]))+'</b>（近似值）。两个模型使用相同的 10% 后验阈值。')
- ];
+ let hints=t([
+  'If both densities have the same height, what information does the score add?',
+  'Locate the crossing. What changes on either side? How would moving the prior change your answer?',
+  'Compare the heights at the same p. Which possible mistake does each line represent?',
+  'How many crossings do you see? Compare the evidence near the center and in the tail.'
+ ],['如果两条密度曲线等高，这个读数提供了多少新信息？','找到交点。两侧的结果如何变化？改变先验会怎样？','固定 p，比较两条线的高度。每条线对应哪一种潜在错误？','你看到几个交点？比较中心和尾部的证据。']);
  $('insight').innerHTML=tip(hints[i]);
  let open=$('explain').querySelector('details')?.open;
- $('explain').innerHTML=explanation(i,m,q,a,b,prior,F0,F1);if(open)$('explain').firstElementChild.open=true;
+ $('explain').innerHTML=concept(i);if(open)$('explain').firstElementChild.open=true;
+
  l.setAttribute('aria-label',l.getAttribute('aria-label').split(' · ')[0]+' · '+$('stats').innerText.replace(/\n/g,' '));
 }
 
-function explanation(i,m,q,a,b,p,f,g){
- let text;
- if(i===0){
- let u=p*g(m.x),v=(1-p)*f(m.x),fmt=z=>z<.0001?z.toExponential(3):fix(z,5);
- text='<p>'+t('Before seeing x, the prior π gives the fraction of windows containing a beacon. The curves show how densely each class produces scores near x. Heights are densities, so they need not add to one.','在看到 x 之前，先验 π 表示包含信标的时间窗占比。曲线的高度是各类别在 x 附近的概率密度，两者之和不必为 1。')+'</p>'+formula('P(S | x) = '+frac('π f(x | S)','π f(x | S) + (1 − π) f(x | N)'))+'<p>'+t('Weight each density by its prior, then divide the signal weight by their sum.','用各类先验概率分别乘以条件密度，再将信号权重除以权重之和。')+'</p>'+formula(fix(p)+' × '+fmt(g(m.x))+' = '+fmt(u)+'<br>'+fix(1-p)+' × '+fmt(f(m.x))+' = '+fmt(v)+'<br>P(S | x) ≈ '+fmt(u)+' / ('+fmt(u)+' + '+fmt(v)+') ≈ '+pct(q,2))+'<p class="small">'+t('Here x | N ∼ 𝒩(0, 1) and x | S ∼ 𝒩(2, 1). The second parameter is variance.','此处 x | N ∼ 𝒩(0, 1)，x | S ∼ 𝒩(2, 1)。第二个参数为方差。')+'</p>'
- }else if(i===1)text='<p>'+t('If every error costs 1 and correct decisions cost 0, predicting signal risks being wrong with probability 1 − p. Predicting noise risks being wrong with probability p. The smaller value wins.','两类错误代价均为 1，正确代价为 0 时，判为信号的错误概率为 1 − p，判为噪声的错误概率为 p。选择较小者。')+'</p>'+formula('p = P(S | x) ≥ ½ &nbsp; ⇔ &nbsp; π f(x | S) ≥ (1 − π) f(x | N)')+'<p>'+t('Both posteriors share a denominator. With means 0 and 2 and unit variance, the log likelihood ratio is 2x − 2. The posterior cutoff stays at ½ even as the score boundary shifts.','两个后验概率的分母相同。两类均值分别为 0 和 2，方差均为 1，因此对数似然比为 2x − 2。即使读数边界移动，后验阈值仍为 ½。')+'</p>'+formula('x ≥ 1 + ½ ln[(1 − π) / π] ≈ '+fix(xcut(p),3))
- else if(i===2)text='<p>'+t('Conditional risk is the expected loss of an action given the reading. Correct actions cost zero. Multiply each error cost by the probability of the state in which it occurs.','条件风险是给定当前读数时某一行动的期望损失。正确行动代价为零。将每种错误的代价乘以发生该错误的后验概率。')+'</p>'+table([t('Action','行动'),noise(),signal(),t('Conditional risk','条件风险')],[[alarm(),m.fp,0,m.fp+' × '+fix(1-q)+' = '+fix(a)],[quiet(),0,m.fn,m.fn+' × '+fix(q)+' = '+fix(b)]])+formula('C<sub>FP</sub>(1 − p) ≤ C<sub>FN</sub> p &nbsp; ⇔ &nbsp; p ≥ '+frac('C<sub>FP</sub>','C<sub>FP</sub> + C<sub>FN</sub>'))+'<p>'+t('At equal risk either action is optimal. We alarm at equality. Equal positive error costs recover MAP. Costs here are illustrative loss units.','风险相同则两种行动均最优，本课约定平局报警。两类错误代价相等且为正时退化为 MAP。这里的代价是教学设定的损失单位。')+'</p>'
- else text='<p>'+t('Hold π = 0.10, false alarm cost = 1 and miss cost = 9. The signal stays 𝒩(2, 1). Noise is 𝒩(0, σ²). At these costs and prior, the alarm condition simplifies to f(x | S) ≥ f(x | N).','固定先验 π = 0.10，虚警代价为 1，漏检代价为 9。信号服从 𝒩(2, 1)，噪声服从 𝒩(0, σ²)。代入后，报警条件简化为 f(x | S) ≥ f(x | N)。')+'</p>'+formula('ln [f(x | S) / f(x | N)] = ln σ + x² / (2σ²) − (x − 2)² / 2 ≥ 0')+'<p>'+t('At σ = 1 the quadratic terms cancel. At σ = 2 the coefficient of x² is negative. The wider noise distribution dominates both tails, leaving a bounded alarm region. A single cutoff on posterior probability can produce two score boundaries.','当 σ = 1 时二次项抵消。当 σ = 2 时二次项系数为负，噪声分布在两侧尾部占优，报警区间有上下界。一个后验阈值可以对应两个读数边界。')+'</p>'
- return details(t(['Work through Bayes’ rule','Derive the MAP boundary','Build the loss matrix','Derive both boundaries'],['逐步计算贝叶斯公式','推导 MAP 边界','构建损失矩阵','推导两个边界'])[i],text)
-}
+function concept(i){
+ let lessons=[
+ [t('What does a density mean?','密度表示什么？'),t('A window is one short observation. Its score x is given. A density curve describes how each class distributes its scores. Area over a band gives its probability. The prior π is the fraction of signal windows before observing x.','一个时间窗代表一次短暂观测，读数为 x。密度曲线描述各类别的分数分布，区间下的面积代表概率。先验 π 是观察 x 之前信号窗所占的比例。'), 'P(S | x) = π f(x | S) / [π f(x | S) + (1 − π) f(x | N)]'],
+ [t('What does MAP compare?','MAP 比较什么？'),t('The two day classes have means 0 and 2 and unit variance. The posterior is proportional to a class density times its prior. If choosing the wrong class always costs one, minimize the chance of error.','白班两个类别的均值为 0 和 2，方差均为 1。后验与该类密度乘先验成正比。若两种误判的代价均为 1，目标就是降低错误概率。'),'MAP = arg max over y of P(y | x)'],
+ [t('From classes to actions','从类别到行动'),t('An action can have a different cost in every true state. To find its conditional risk, average those costs using the posterior probabilities. Define a cost for every action and state before you compare the risks.','同一行动在不同真实状态下的代价可能不同。按后验概率对代价加权求平均即可得到条件风险。先列出每种行动在每个状态下的代价，再比较风险。'),'R(a | x) = Σᵧ L(a, y) P(y | x)'],
+ [t('How does spread matter?','分布宽度的影响'),t('The signal has mean 2 and standard deviation 1. Noise has mean 0. Compare its two possible spreads with a signal prior of 10% and costs of 1 for a false alarm and 9 for a miss. Mark where the cheaper action changes.','信号均值为 2，标准差为 1。噪声均值为 0。保持信号先验为 10%、虚警代价为 1、漏检代价为 9。比较两种噪声宽度，标记较低风险行动改变的位置。'),'ln f(x) = −ln(σ √(2π)) − (x − μ)² / (2σ²)']
+ ][i];return details(lessons[0],para(lessons[1])+formula(lessons[2]))}
+
 function quizzes(){return t([
- ['At x = 1 the two densities match. If 10% of windows contain a beacon, what is P(S | x)?',['50%','10%','90%'],['Equal likelihoods cancel in Bayes’ rule. Which probability remains before the reading?','Equal evidence preserves the prior. A 50% posterior would require equal priors here.','90% is the prior for noise. Check which event is on the left of the conditioning bar.']],
- ['At x = 1.6, the signal density is about 3.32 times the noise density. With π = 0.10, what does MAP choose?',['Signal, because 3.32 exceeds 1','Signal, because x exceeds 1','Noise, because the posterior odds are about 0.37'],['The likelihood ratio still needs the prior odds of 1 to 9.','The two densities cross at 1, but MAP uses prior-weighted densities.','3.32 × (1/9) ≈ 0.37. The signal posterior is only about 27%.']],
- ['An independent receiver gives p = 0.20. A false alarm costs 2 and a miss costs 12. Correct actions are free. What minimizes risk?',['Alarm, with risk 1.60','Stay quiet, with risk 0.20','Stay quiet, with risk 2.40'],['Alarm risk is 2 × 0.80 = 1.60. Silence risks 12 × 0.20 = 2.40.','0.20 is a probability. Multiply it by the cost of missing a beacon.','That is the risk of silence. Compare it with the cost of alarming when there is noise.']],
- ['With wider noise (σ = 2), why can x = 5 lead to silence when x = 2 triggers an alarm?',['The cost of a miss falls at high x.','The noise density dominates again in the right tail.','The posterior threshold must now be higher.'],['Both costs stay fixed across readings. Inspect the two tails.','The score-to-posterior relationship has changed. The same 10% posterior cutoff now selects an interval.','The loss ratio keeps the posterior threshold fixed. Compare the densities at x = 5.']]
+ ['At x = 1 the two densities match. If 10% of windows contain a beacon, what is P(S | x)?',['50%','10%','90%']],
+ ['At x = 1.6, the signal density is about 3.32 times the noise density. With π = 0.10, what does MAP choose?',['Signal, because 3.32 exceeds 1','Signal, because x exceeds 1','Noise, because the posterior odds are about 0.37']],
+ ['An independent receiver gives p = 0.20. A false alarm costs 2 and a miss costs 12. Correct actions are free. What minimizes risk?',['Alarm, with risk 1.60','Stay quiet, with risk 0.20','Stay quiet, with risk 2.40']],
+ ['With wider noise (σ = 2), why can x = 5 lead to silence when x = 2 triggers an alarm?',['The cost of a miss falls at high x.','The noise density dominates again in the right tail.','The posterior threshold must now be higher.']]
  ],[
- ['在 x = 1 处，两类条件密度相同。若 10% 的时间窗有信标，P(S | x) 是多少？',['50%','10%','90%'],['两类似然相等时可以约去。还剩下哪一个概率？','证据对两类的支持相同，后验等于先验。此处只有先验相等时后验才为 50%。','90% 是噪声的先验概率。留意条件符号左边的事件。']],
- ['当 x = 1.6，信号密度约为噪声密度的 3.32 倍。若 π = 0.10，MAP 会选择什么？',['信号，因为 3.32 大于 1','信号，因为 x 大于 1','噪声，因为信号与噪声的后验赔率约为 0.37'],['似然比还需要乘以先验赔率 1/9。','两类密度在 1 处相交，但 MAP 比较的是加权密度。','3.32 × (1/9) ≈ 0.37。信号的后验概率仅约为 27%。']],
- ['另一台接收机给出 p = 0.20。虚警代价为 2，漏检代价为 12，正确行动无代价。哪种行动的风险最低？',['报警，风险为 1.60','静默，风险为 0.20','静默，风险为 2.40'],['报警风险为 2 × 0.80 = 1.60。静默风险为 12 × 0.20 = 2.40。','0.20 是概率，还需乘以漏检代价。','静默风险计算正确，再与噪声下误报警的期望损失比较。']],
- ['当噪声变宽（σ = 2），为什么 x = 2 时报警，x = 5 时反而静默？',['高读数降低了漏检代价。','噪声密度在右侧尾部再次占优。','后验概率阈值一定升高了。'],['两种错误代价均固定，试着观察分布的尾部。','读数与后验概率之间的关系变了。相同的 10% 后验阈值现在选出一个有界区间。','代价之比决定的后验阈值保持不变。比较 x = 5 时的两类密度。']]
+ ['在 x = 1 处，两类条件密度相同。若 10% 的时间窗有信标，P(S | x) 是多少？',['50%','10%','90%']],
+ ['当 x = 1.6，信号密度约为噪声密度的 3.32 倍。若 π = 0.10，MAP 会选择什么？',['信号，因为 3.32 大于 1','信号，因为 x 大于 1','噪声，因为信号与噪声的后验赔率约为 0.37']],
+ ['另一台接收机给出 p = 0.20。虚警代价为 2，漏检代价为 12，正确行动无代价。哪种行动的风险最低？',['报警，风险为 1.60','静默，风险为 0.20','静默，风险为 2.40']],
+ ['当噪声变宽（σ = 2），为什么 x = 2 时报警，x = 5 时反而静默？',['高读数降低了漏检代价。','噪声密度在右侧尾部再次占优。','后验概率阈值一定升高了。']]
  ])}
-function options(choices,act,active,correct=-1){return '<div class="options">'+choices.map((v,j)=>button('<span class="disc">'+letters[j]+'</span><span>'+v+'</span>',act+':'+j,'option '+(j===active?correct===-1?'active':j===correct?'right':'wrong':''),'aria-pressed="'+(j===active)+'"')).join('')+'</div>'}
+function options(choices,act,active){return '<div class="options">'+choices.map((v,j)=>button('<span class="disc">'+letters[j]+'</span><span>'+v+'</span>',act+':'+j,'option '+(j===active?'active':''),'aria-pressed="'+(j===active)+'"')).join('')+'</div>'}
 function feedback(hit,txt,okTitle=t('Correct','回答正确'),badTitle=t('Try again','再试一次')){return '<div class="feedback '+(hit?'ok':'warn')+'" role="status"><b>'+(hit?okTitle:badTitle)+'</b>'+txt+'</div>'}
 function quiz(){
- let i=idx(),[q,o,f]=quizzes()[i],a=s.answer[i],n=s.attempts[i].length;
- return '<div class="row spread"><div class="kicker">'+icon('check')+t('Check your understanding','即时自测')+'</div><span class="meta">'+(n?t(n+' attempt'+(n===1?'':'s'),'已尝试 '+n+' 次'):'')+'</span></div><h3>'+q+'</h3>'+options(o,'quiz',a,correct[i])+(a==null?'':feedback(a===correct[i],f[a]+(n>1&&a!==correct[i]?'<br>'+button(t('Review the derivation','回看推导'),'derive','textbtn'):'')))
+ let i=idx(),[q,o]=quizzes()[i],a=s.answer[i],n=s.attempts[i].length;
+ let hint=t(['Compare the two class weights. Which factors cancel?','Which two quantities are actually being compared?','For each action, identify the state in which you pay.','Which part of the observation model changed?'],['比较两个类别的权重。哪些因子可以约去？','实际应该比较哪两个量？','每种行动分别在什么状态下产生代价？','观测模型的哪个部分改变了？'])[i];
+ return '<div class="row spread"><div class="kicker">'+icon('check')+t('Check your understanding','即时自测')+'</div><span class="meta">'+(n?t(n+' attempt'+(n===1?'':'s'),'已尝试 '+n+' 次'):'')+'</span></div><h3>'+q+'</h3>'+options(o,'quiz',a)+(a==null?'':para(t('Response saved for discussion. You can revise your choice after testing your idea.','已记录你的选择，供课堂讨论。验证想法后可以修改。')))+details(t('Need a hint?','需要提示？'),para(hint))
+
 }
 
 // Each batch contains 200 signals and 1,800 noise windows. Shuffle before use.
@@ -238,7 +239,7 @@ const K=200;
 function batch(seed,sd){
  const rand=rng(seed);let data=[];
  for(let i=0;i<2000;i++){
-  let y=+(i<K),z=Math.sqrt(-2*Math.log(rand()))*Math.cos(2*Math.PI*rand()),x=+(y?2+z:sd*z).toFixed(8);
+  let y=+(i<200),z=Math.sqrt(-2*Math.log(rand()))*Math.cos(2*Math.PI*rand()),x=+(y?2+z:sd*z).toFixed(8);
   data.push({x,y,p:post(x,.1,sd)})
  }
  for(let j=data.length-1;j>0;j--){let h=Math.floor(rand()*(j+1));[data[j],data[h]]=[data[h],data[j]]}
@@ -248,12 +249,12 @@ const day=batch(71023,1),night=batch(71024,2),held=batch(71025,1);
 function score(data,decide){
  let tp=0,fp=0;
  data.forEach(d=>{if(decide(d)){if(d.y)tp++;else fp++}});
- let fn=K-tp,tn=data.length-K-fp;
+ let positives=data.reduce((sum,d)=>sum+d.y,0),fn=positives-tp,tn=data.length-positives-fp;
  return {tp,fp,fn,tn,total:tp+fp,acc:(tp+tn)/data.length,loss:fp+9*fn}
 }
 const rank=(data,fn,positive=true)=>{const chosen=new Set(data.filter(d=>!positive||fn(d)>0).sort((a,b)=>fn(b)-fn(a)).slice(0,K));return score(data,d=>chosen.has(d))};
 const mapDay=score(day,d=>d.p>=.5),bayesDay=score(day,d=>d.p>=.1);
-const grid=Array.from({length:161},(_,i)=>({x:i/40,...score(day,d=>d.x>=i/40)})),best=grid.filter(p=>p.total<=K).sort((a,b)=>a.loss-b.loss)[0],at=x=>grid[Math.round(x*40)];
+const grid=Array.from({length:161},(_,i)=>({x:i/40,...score(day,d=>d.x>=i/40)})),at=x=>grid[Math.round(x*40)];
 const nightScores=()=>[score(night,d=>d.x>=s.frozen),rank(night,d=>d.x,false),rank(night,d=>10*d.p-1),score(night,d=>d.p>=.1)];
 const lossName=()=>t('Total loss','总损失'),totalName=()=>t('Alerts','报警数'),accName=()=>t('Accuracy','准确率'),zero=()=>t('Correct decisions cost zero.','正确决策代价为零。');
 function results(names,stats,hi=-1){return table([t('Rule','规则'),totalName(),'FP','FN',accName(),lossName()],stats.map((r,i)=>[names[i],r.total+(r.total>K?' *':''),r.fp,r.fn,pct(r.acc,2),r.loss]),hi)+'<p class="small half">'+t('FP = false alarms · FN = missed beacons · * exceeds 200 reviews.','FP 为虚警数，FN 为漏检数。* 表示超过 200 次复核。')+'</p>'}
@@ -261,6 +262,7 @@ const caseIntro=()=>'<div class="grid3">'+metric(t('Signal prior','信号先验'
 function casePage(){
  let i=idx(),v=s.vote;
  if(i===0)return debate();
+ if(i>=2&&s.postvote==null)return '<article class="panel lesson stack">'+head(names(1)[i],t('Make an independent prediction and discuss an objection before opening the data.','先独立预测，与同伴讨论反方意见并完成第二次投票，然后查看实验数据。'))+button(t('Go to the two votes','进入两轮投票'),'go:1:0')+'</article>';
  if(i===1)return coding();
  if(i===2)return '<article class="panel lesson">'+head(t('Only 200 reviews are available','本班最多只能复核 200 次'),t('Set one score cutoff for the day shift. Minimize observed loss while staying within the review limit. Compare at least two feasible settings before you commit.','为白班选择一个读数阈值。在满足复核上限的条件下尽可能降低实测损失。提交前，请比较至少两个可行阈值。'))+
  '<div class="stack">'+session(t('Period 2 · 45–65 min','第二学时 · 45–65 分钟'),t('Compare 8 min · Forecast 4 min · Validate and critique 8 min','比较方案 8 分钟 · 作出预测 4 分钟 · 验证与反思 8 分钟'))+'<div class="callout small">'+t('Batch decisions · Alert when x ≥ c. Total loss = FP + 9 × FN. The original rule needs '+bayesDay.total+' reviews. Staff can inspect only 200.','批量决策 · x ≥ c 时报警。总损失 = FP + 9 × FN。原最小风险规则需要 '+bayesDay.total+' 次复核，值班员最多处理 200 次。')+'</div><div class="sim"><div class="plot">'+legend(t('False alarm loss','虚警损失'),t('Miss loss','漏检损失'))+'<svg id="plot" class="chart drag" role="img" aria-label="'+t('Day loss by score cutoff','白班损失随读数阈值变化')+'"></svg></div><div class="controls">'+range('cut',t('Score cutoff c','读数阈值 c'),0,4,.025,s.cut,fix(s.cut,3))+'</div></div><div id="policy"></div><div class="row flow">'+button(t('Save comparison','记录此方案'),'compare','secondary')+'</div><div id="comparisons">'+comparisons()+'</div><div id="forecast">'+forecastBox()+'</div><div class="row flow">'+button(s.frozen==null?t('Commit and reveal validation','锁定并查看验证结果'):t('Replace committed cutoff','更新锁定值'),'freeze','btn','id="freeze"')+'</div><div id="precommit" role="status"></div><div id="frozen">'+frozenNote()+'</div>'+details(t('How do the counts translate into loss?','怎样从混淆矩阵计算损失？'),'<div id="matrix"></div>')+csvBtn(false)+'</div></article>';
@@ -280,12 +282,12 @@ function comparisons(){
  return label+results(a.map(c=>button('c = '+fix(c,3),'recall:'+c,'textbtn')),a.map(at))+'<div class="small half">'+t('Select a cutoff to restore it. The last four comparisons are kept.','点击阈值即可恢复。保留最近四个比较方案。')+'</div>'
 }
 function frozenNote(){if(s.frozen==null)return '';
- let r=at(s.frozen);return feedback(true,t('Your rule uses '+r.total+' reviews. The lowest feasible loss among the 161 slider settings is '+best.loss+' at c = '+fix(best.x,3)+'. Your gap is '+(r.loss-best.loss)+'. Could this be sampling noise?','该规则使用 '+r.total+' 个名额。在滑块提供的 161 个阈值中，满足约束的最低损失为 '+best.loss+'，对应 c = '+fix(best.x,3)+'。你的差距为 '+(r.loss-best.loss)+'。这个差距是否可能来自抽样波动？'),t('Committed · c = ','已锁定 · c = ')+fix(s.frozen,3))+validateShift()}
+ return '<h3>'+t('Committed · c = ','已锁定 · c = ')+fix(s.frozen,3)+'</h3>'+validateShift()}
 
 function planNames(){return t(['Keep the day cutoff','Review the 200 highest scores','Rank by expected loss saved','Use the 10% posterior cutoff'],['沿用白班阈值','复核读数最高的 200 个窗','按期望减损排序','采用 10% 后验阈值'])}
 function exitBox(){
  let opts=t(['Raise the posterior cutoff.','Lower the posterior cutoff.','Keep the posterior cutoff and update the posterior.'],['提高后验阈值。','降低后验阈值。','保持后验阈值，按新先验重新计算后验概率。']);
- return '<div class="kicker">'+icon('check')+t('Exit question','离堂题')+'</div><h3 class="half">'+t('Tomorrow the prior falls to 2%. Costs stay fixed and the review limit is lifted. What changes?','明天先验概率降至 2%，代价不变，复核上限取消。需要调整什么？')+'</h3><div class="top">'+options(opts,'ticket',s.ticket,2)+'</div>'+(s.ticket==null?'':feedback(s.ticket===2,t(['A higher raw score may be needed, but the cutoff on a calibrated posterior depends on the costs.','The prior belongs in the probability update. Check the two terms in the risk comparison.','Recompute P(S | x) with π = 0.02. The posterior cutoff stays 1/(1 + 9). Score regions can change.'],['需要的原始分数可能变高，但校准后验的阈值取决于代价。','先验进入贝叶斯更新。回看比较条件风险的两个乘积。','用 π = 0.02 重新计算 P(S | x)。后验阈值仍为 1/(1 + 9)，原始分数上的决策区域可能改变。'])[s.ticket]))
+ return '<div class="kicker">'+icon('check')+t('Exit question','离堂题')+'</div><h3 class="half">'+t('Tomorrow the prior falls to 2%. Costs stay fixed and the review limit is lifted. What changes?','明天先验概率降至 2%，代价不变，复核上限取消。需要调整什么？')+'</h3><div class="top">'+options(opts,'ticket',s.ticket)+'</div>'+(s.ticket==null?'':para(t('Choice recorded. Be ready to defend your reasoning to the instructor.','已记录选择。请准备向教师解释理由。')))+peerQuestion('exitReason')+details(t('Hint','提示'),para(t('Which inputs determine a posterior? Which determine what you do with it?','哪些因素决定后验？哪些因素决定行动？')))
 }
 const refQs=()=>t(['Which rule would you deploy? Cite night loss and review counts for two choices.','Why might x = 5 be less useful than x = 2? Relate this to the day rule.','Who bears the cost of a miss? Challenge one assumption and propose a test that could overturn your decision.'],['你会部署哪条规则？引用两个方案的夜班损失与复核数。','为什么 x = 5 可能不如 x = 2 有用？这对白班规则意味着什么？','谁在承担漏检的代价？质疑一个假设，并提出可以推翻你决策的验证方案。']);
 function stressPage(){
@@ -293,14 +295,14 @@ function stressPage(){
  if(s.frozen==null)return html+'<div class="callout stack"><h3>'+t('Bring a day rule to the test','先带来一条白班规则')+'</h3><p>'+t('Commit to a cutoff before the night labels are revealed. You can go directly to the threshold experiment.','揭示夜班标签之前需要先锁定白班阈值。可以直接进入阈值实验。')+'</p>'+button(t('Test a threshold','检验报警阈值'),'go:1:2')+'</div></article>';
  let plans=planNames(),r=nightScores();
  html+='<div class="stack">'+session(t('Period 2 · 65–90 min','第二学时 · 65–90 分钟'),t('Compute savings 5 min · Test a policy 6 min · Cross-examine 5 min · Individual memo and exit 9 min','计算减损 5 分钟 · 检验策略 6 分钟 · 交叉质询 5 分钟 · 个人备忘录与离堂题 9 分钟'))+'<div class="callout">'+t('Day rule · Alert if x ≥ ','白班规则 · 当 x ≥ ')+fix(s.frozen,3)+t('. A night posterior uses the new noise model. Check the saving calculation, then choose your plan to open the labels.',' 时报警。夜班后验概率使用新噪声模型。请先核对减损计算，再选择方案以查看标签。')+'</div><p>'+t('For one review, the expected saving is the risk of silence minus the risk of an alarm. Derive it in terms of p. Which windows deserve scarce slots?','复核一个窗带来的期望减损，等于静默风险减去报警风险。试着用 p 表示它。有限的名额应该留给哪些窗？')+'</p>';
- html+=sheet('gain')+'<h3>'+t('Commit to a night policy','选择夜班方案')+'</h3>';
+ html+=sheet('gain')+'<h3>'+t('Make a private prediction','独立预测')+'</h3>'+(s.plan==null?peerQuestion('strategy'):para(safe(s.notes.strategy||'')));
  if(s.plan==null)return html+options(plans,'plan',null)+details(t('Define the four policies precisely','四个方案如何执行？'),'<ol>'+t(['Alarm at or above the committed score, even if it exceeds capacity.','Review the largest 200 raw scores.','Review up to 200 windows with the largest positive expected savings.','Review every window with updated p ≥ 0.10, even if it exceeds capacity.'],['按锁定的读数阈值报警，可能超出容量。','仅复核读数最大的 200 个窗。','选择期望减损为正且最大的至多 200 个窗。','复核夜间后验概率不低于 0.10 的所有窗，可能超出容量。']).map(x=>'<li>'+x+'</li>').join('')+'</ol>')+'</div></article>';
- let note=t(['A fixed score cutoff can overflow the queue when the noise distribution widens. Inspect your actual review count.','A high score can fall in the noise tail. Ordering by x wastes some of the 200 slots.','Every review costs one slot. Swapping a smaller positive saving for a larger one improves expected loss.','The unconstrained optimum can ask for too many reviews. Compare the last two rows.'],['噪声分布变宽，固定分数阈值可能使队列溢出。检查实际复核数。','过高的分数可能落在噪声占优的尾部。仅按分数排序会浪费部分名额。','每次复核占一个名额。如果以更大的期望减损替代较小的减损，就能降低期望损失。','无约束最优规则可能需要过多复核。比较最后两行。'])[s.plan];
- return html+'<p>'+safe(plans[s.plan])+'</p><h3 id="nightresult">'+t('Night shift · 2,000 new windows','夜班 · 2,000 个新时间窗')+'</h3>'+results(plans,r,s.plan)+feedback(s.plan===2,note,t('Your policy respects capacity','你的方案满足容量约束'),t('Reconsider your choice','重新审视你的方案'))+
- '<div class="grid2 nodes">'+[2,5].map(x=>metric('x = '+x+' · P(S | x)',pct(post(x,.1,2),2),x===2?'blue':'orange')).join('')+'</div>'+
- details(t('Why rank by expected loss saved?','为什么按期望减损排序？'),formula('Δ = 9p − (1 − p) = 10p − 1')+'<p>'+t('Take at most 200 windows with the largest positive Δ. Under additive losses and equal review effort, this minimizes model-expected loss conditional on this batch of scores. It need not win on every realized batch. The night likelihood ratio peaks at x = 8/3 and decreases beyond it.','按 Δ 从高到低选择至多 200 个 Δ 为正的窗。在损失可加、复核工作量相同的条件下，这样可使给定本批读数时的模型期望损失最小。它不保证每批实测损失都最低。夜班似然比在 x = 8/3 达到峰值后下降。')+'</p><p>'+t('This experiment assumes a known noise model, calibrated posteriors and the ability to wait for a full batch. A live rescue desk may violate all three.','本实验假设噪声模型已知、后验概率校准良好，并能等待整批数据到齐。实际值班中，这三个假设都可能不成立。')+'</p>')+
- '<div class="row flow">'+csvBtn(true)+link(3,0,t('Review decision regions','回顾决策区域'))+'</div></div></article>'+
- '<article class="panel lesson stack"><div class="kicker">'+icon('log')+t('Decision memo','决策备忘录')+'</div><h2>'+t('Defend a policy','为你的方案辩护')+'</h2><p class="muted">'+t('Compare your position with a partner. A classmate should be able to challenge your evidence. Open responses are for human review.','与同伴比较立场，让对方质疑你的证据。开放回答交由同伴或教师评价。')+'</p>'+(has('hypothesis')?para(t('Before class you predicted · ','回看课前预测 · ')+safe(s.notes.hypothesis)):'')+peerQuestion('defense')+refQs().map((v,j)=>'<label><b>'+(j+1)+'. '+v+'</b><textarea data-field="ref'+j+'" placeholder="'+t('Write your reasoning…','写下你的论证…')+'">'+safe(s.ref[j])+'</textarea></label>').join('')+'<section class="divide" id="exit">'+exitBox()+'</section><div class="row flow">'+button(t('Check submission','检查完成情况'),'finish')+button(t('Export record','导出记录'),'report','secondary')+'</div><div id="review" role="status">'+(s.ready?doneMessage():'')+'</div>'+discussion()+'</article>'
+ let ids=[s.plan];if(s.comparison!=null)ids.push(s.comparison);
+ html+='<h3 id="nightresult">'+t('Your night experiment','你的夜班实验')+'</h3>'+results(ids.map(i=>plans[i]),ids.map(i=>r[i]))+para(t('Which constraints did your policy satisfy? What information would you need before recommending it?','方案满足了哪些约束？提出建议之前还需要什么信息？'));
+ if(s.comparison==null)return html+'<h3>'+t('Invite a competing policy','比较另一种方案')+'</h3>'+para(t('Ask a partner to nominate an alternative. Working alone, pick the strongest challenge to your own policy. Run one comparison before you write your memo.','请同伴提出另一种方案。独立学习时，选择最能挑战自己观点的策略。再运行一次对照实验后撰写备忘录。'))+'<div class="options">'+plans.map((p,i)=>i===s.plan?'':button('<span class="disc">'+letters[i]+'</span><span>'+p+'</span>','contrast:'+i,'option')).join('')+'</div></div></article>';
+ return html+'<div class="row flow">'+csvBtn(true)+link(3,0,t('Review decision regions','回顾决策区域'))+'</div></div></article>'+
+
+ '<article class="panel lesson stack"><div class="kicker">'+icon('log')+t('Decision memo','决策备忘录')+'</div><h2>'+t('Defend a policy','为你的方案辩护')+'</h2><p class="muted">'+t('Discuss the two outputs with a peer and the instructor. Then write your individual conclusion. You can keep or revise your original choice. Written answers are assessed by a person.','与同伴和教师讨论两次实验结果，再独立撰写结论。可以坚持或修正最初选择。开放回答由人工评阅。')+'</p>'+(has('hypothesis')?para(t('Before class you predicted · ','回看课前预测 · ')+safe(s.notes.hypothesis)):'')+peerQuestion('defense')+refQs().map((v,j)=>'<label><b>'+(j+1)+'. '+v+'</b><textarea data-field="ref'+j+'" placeholder="'+t('Write your reasoning…','写下你的论证…')+'">'+safe(s.ref[j])+'</textarea></label>').join('')+'<section class="divide" id="exit">'+exitBox()+'</section><div class="row flow">'+button(t('Check submission','检查完成情况'),'finish')+button(t('Export record','导出记录'),'report','secondary')+'</div><div id="review" role="status">'+(s.ready?doneMessage():'')+'</div>'+discussion()+'</article>'
 }
 function doneMessage(){return feedback(true,t('Your memo is ready to export. Check the learning record for any unfinished activities. No answers were sent to a server.','备忘录可以导出。请打开学习记录核对其他待完成活动。答案未发送到服务器。'),t('Memo complete · awaiting human review','备忘录已完成 · 待人工评价'))}
 // Restricted arithmetic grammar for the embedded code exercise. No eval or remote runtime.
@@ -322,57 +324,60 @@ const deep=(title,body)=>'<details class="opt"><summary>'+t('Optional · 5 min �
 const fixedCase=()=>t('Independent exercise · Use the values below, regardless of the sliders.','独立练习 · 以本题数值为准，无需调整上方滑块。');
 function bank(){
  const p=(en,zh)=>t(en,zh);
+ const priorMass=.10*.36+ .90*.06, traceP=.10*.36/priorMass, recP=(.25*2)/(.25*2+.75), deltaFP=bayesDay.fp-mapDay.fp, fewerFN=mapDay.fn-bayesDay.fn;
+ const band=r=>[10000*r*.60,10000*(1-r)*.10], [hit,background]=band(.05),[rareHit,rareNoise]=band(.01);
+
  return {
   pre0:[p('Update the odds','更新信号概率'),p('A beacon transmits in 5% of windows. In the score band B, P(B | S) = 0.60 and P(B | N) = 0.10. Start with 10,000 windows.','5% 的时间窗含有信标。读数落入区间 B 的概率为 P(B | S) = 0.60、P(B | N) = 0.10。假设共观察 10,000 个时间窗。'),[
-  [p('Expected signal windows inside B','B 中预期有多少个信号窗？'),300,0,p('Start with 5% of all windows. Of these, 60% fall in B.','先取总数的 5%，再从中取 60%。')],
-  [p('Expected noise windows inside B','B 中预期有多少个噪声窗？'),950,0,p('Use the remaining 95% as the noise population.','用剩余的 95% 作为噪声总体。')],
-  [p('P(S | B), as a percentage','P(S | B)，填百分数'),24,.05,p('Divide the signal count in B by the total inside B. Keep the denominator local to B.','用 B 内信号窗数除以 B 内全部窗数。分母只计算 B 内的窗。')]],
-  p('300 of the 1,250 windows in B contain a signal. A band that captures 60% of signals can still consist mostly of noise.','落入 B 的 1,250 个窗中，300 个为信号。即使这个区间能捕获 60% 的信号，里面的大多数窗仍是噪声。')],
+  [p('Expected signal windows inside B','B 中预期有多少个信号窗？'),hit,0,p('Start with 5% of all windows. Of these, 60% fall in B.','先取总数的 5%，再从中取 60%。')],
+  [p('Expected noise windows inside B','B 中预期有多少个噪声窗？'),background,0,p('Use the remaining 95% as the noise population.','用剩余的 95% 作为噪声总体。')],
+  [p('P(S | B), as a percentage','P(S | B)，填百分数'),100*hit/(hit+background),.05,p('Divide the signal count in B by the total inside B. Keep the denominator local to B.','用 B 内信号窗数除以 B 内全部窗数。分母只计算 B 内的窗。')]],
+],
   pre1:[p('Locate the MAP boundary','求 MAP 分界点'),p('Assume x | N ∼ 𝒩(0, 1), x | S ∼ 𝒩(2, 1) and π = 0.20. Work in natural logarithms. Then set the prior above to 20% to check.','设 x | N ∼ 𝒩(0, 1)，x | S ∼ 𝒩(2, 1)，π = 0.20。用自然对数计算，再将上方先验调至 20% 核对。'),[
-  [p('Minimum likelihood ratio f(x | S) / f(x | N) for a MAP signal decision','MAP 判为信号所需的最小似然比 f(x | S) / f(x | N)'),4,.01,p('Which ratio cancels the prior odds π / (1 − π)?','要乘哪个比值才能抵消先验赔率 π / (1 − π)？')],
+  [p('Minimum likelihood ratio f(x | S) / f(x | N) for a MAP signal decision','MAP 判为信号所需的最小似然比 f(x | S) / f(x | N)'),.8/.2,.01,p('Which ratio cancels the prior odds π / (1 − π)?','要乘哪个比值才能抵消先验赔率 π / (1 − π)？')],
   [p('Boundary on the score axis x','读数轴上的分界点 x'),xcut(.2),.01,p('Set 2x − 2 equal to the logarithm of your first answer.','令 2x − 2 等于第一问答案的自然对数。')],
   [p('New score boundary if π becomes 0.50','若 π 改为 0.50，分界点是多少？'),1,.01,p('With equal priors, both densities must be equal at the boundary.','先验相同时，在分界点两类密度相等。')]],
-  p('For π = 0.20, x ≥ 1 + ln(4)/2 ≈ 1.693. With equal priors the cutoff drops to 1. The posterior threshold remains 0.5.','π = 0.20 时，x ≥ 1 + ln(4)/2 ≈ 1.693。先验相等后阈值降至 1。两次使用的后验阈值都为 0.5。')],
+],
   pre2:[p('Separate the cost of a decision from the probability of a class','区分行动代价和类别概率'),p('A new tower reports p = 0.18. A false alarm costs 3, a miss costs 15, and correct actions cost zero. Price both actions before choosing one.','另一座接收站报告 p = 0.18。虚警代价为 3，漏检代价为 15，正确代价为 0。先计算两种行动的风险。'),[
-  [p('Risk if you alert','报警的风险'),2.46,.005,p('An alarm is costly only in state N.','只有真实状态为噪声时，报警才会产生损失。')],
-  [p('Risk if you stay quiet','静默的风险'),2.70,.005,p('A miss requires a signal to be present.','有信号而静默才会漏检。')],
-  [p('Posterior cutoff, as a percentage','后验阈值，填百分数'),100/6,.02,p('Set the two risks equal and solve for p, then multiply by 100.','令两种风险相等，解出 p 后乘以 100。')]],
-  p('An alarm saves 0.24 expected loss units. Increasing both costs by the same positive factor leaves the action unchanged.','报警使期望损失降低 0.24。两种代价同时乘以相同的正数，最优行动保持不变。')],
+  [p('Risk if you alert','报警的风险'),3*(1-.18),.005,p('An alarm is costly only in state N.','只有真实状态为噪声时，报警才会产生损失。')],
+  [p('Risk if you stay quiet','静默的风险'),15*.18,.005,p('A miss requires a signal to be present.','有信号而静默才会漏检。')],
+  [p('Posterior cutoff, as a percentage','后验阈值，填百分数'),100*3/(3+15),.02,p('Set the two risks equal and solve for p, then multiply by 100.','令两种风险相等，解出 p 后乘以 100。')]],
+],
   pre3:[p('Find the two crossings','找出两个交点'),p('For night noise σ = 2, π = 0.10 and costs 1 and 9, solve ln 2 + x²/8 − (x − 2)²/2 = 0. Then evaluate its left side at x = 5.','夜间噪声 σ = 2，π = 0.10，虚警与漏检代价为 1 和 9。解方程 ln 2 + x²/8 − (x − 2)²/2 = 0，再求左式在 x = 5 的值。'),[
   [p('Lower boundary','下界'),roots[0],.015,p('Collect terms to get −3x²/8 + 2x + ln 2 − 2. Choose the smaller root.','合并为 −3x²/8 + 2x + ln 2 − 2，取较小的根。')],
-  [p('Upper boundary','上界'),roots[1],.015,p('The roots are symmetric about x = 8/3.','两根关于 x = 8/3 对称。')],
+  [p('Upper boundary','上界'),roots[1],.015,p('Find the other crossing of the same curve.','寻找同一条曲线的另一个交点。')],
   [p('Log likelihood ratio at x = 5','x = 5 的对数似然比'),Math.log(2)+25/8-4.5,.015,p('Use the natural log of 2 and keep the sign of the result.','使用 2 的自然对数，保留结果的符号。')]],
-  p('The log ratio at 5 is negative. Under this loss ratio and prior, even this high score leads to silence.','读数为 5 时对数似然比为负。在给定代价比与先验下，这个高读数对应静默。')],
+],
   more0:[p('Interrogate the base rate','检验基础发生率的影响'),p('Keep the same band B. The signal prior falls to 1%. Of 10,000 windows, how many now fall in B, and how credible is a positive result?','沿用区间 B，先验降至 1%。10,000 个时间窗中，有多少落入 B？此时一个阳性结果有多可信？'),[
-  [p('All windows inside B','落入 B 的时间窗总数'),1050,0,p('Add hits from 100 signals and false alarms from 9,900 noise windows.','把 100 个信号窗中的命中和 9,900 个噪声窗中的虚警相加。')],
-  [p('P(S | B), as a percentage','P(S | B)，填百分数'),60/1050*100,.02,p('Only 60 of the windows inside B are signals.','落入 B 的信号窗只有 60 个。')]],
-  p('Sensitivity holds at 60%, but the fraction of positive results that are true falls from 24% to 5.71%.','灵敏度仍是 60%，但阳性结果中真实信号的比例从 24% 降至 5.71%。')],
+  [p('All windows inside B','落入 B 的时间窗总数'),rareHit+rareNoise,0,p('Add hits from 100 signals and false alarms from 9,900 noise windows.','把 100 个信号窗中的命中和 9,900 个噪声窗中的虚警相加。')],
+  [p('P(S | B), as a percentage','P(S | B)，填百分数'),100*rareHit/(rareHit+rareNoise),.02,p('Recount the signals inside the band using the new prior.','根据新先验重新计算区间内的信号窗数。')]],
+],
   more1:[p('Reverse the MAP calculation','逆向求解先验'),p('Keep x = 1.60 in the unit-variance model. At what prior does MAP change its mind? Derive the prior odds first.','在单位方差模型中保持 x = 1.60。先求先验赔率，再求使 MAP 改变判断的临界先验。'),[
   [p('Signal likelihood ratio','信号似然比'),Math.exp(1.2),.015,p('Exponentiate 2x − 2.','将 2x − 2 作为自然指数的指数项。')],
-  [p('Critical prior, as a percentage','临界先验，填百分数'),100/(1+Math.exp(1.2)),.025,p('At the tie, prior odds multiplied by the likelihood ratio equal one.','平局时，先验赔率与似然比之积等于 1。')]],p('The boundary prior is about 23.15%. Compare the decisions at 23% and 24% in the plot.','临界先验约为 23.15%。在图上比较 23% 与 24% 的结果。')],
+  [p('Critical prior, as a percentage','临界先验，填百分数'),100/(1+Math.exp(1.2)),.025,p('At the tie, prior odds multiplied by the likelihood ratio equal one.','平局时，先验赔率与似然比之积等于 1。')]]],
   more2:[p('Add a third action','引入第三种行动'),p('A specialist can resolve a window perfectly for a fixed cost of 0.30. A false alarm costs 1 and a miss 9. Find the open interval where review strictly beats both other actions.','专家能以固定代价 0.30 完全正确地判别一个窗。虚警代价为 1，漏检代价为 9。求人工复核严格优于两种直接行动的开区间。'),[
-  [p('Lower endpoint in %','下界，填百分数'),100/30,.02,p('Review must beat silence. Compare 0.30 with 9p.','复核要优于静默。比较 0.30 和 9p。')],
-  [p('Upper endpoint in %','上界，填百分数'),70,.01,p('Review must also beat alarming. Compare 0.30 with 1 − p.','复核也要优于报警。比较 0.30 和 1 − p。')]],p('Review wins for 1/30 < p < 0.70. Now ask what happens if experts sometimes miss weak signals.','在 1/30 < p < 0.70 时复核占优。如果专家也会漏掉微弱信号，结果会怎样？')],
+  [p('Lower endpoint in %','下界，填百分数'),100*.3/9,.02,p('Review must beat silence. Compare 0.30 with 9p.','复核要优于静默。比较 0.30 和 9p。')],
+  [p('Upper endpoint in %','上界，填百分数'),100*(1-.3),.01,p('Review must also beat alarming. Compare 0.30 with 1 − p.','复核也要优于报警。比较 0.30 和 1 − p。')]]],
   more3:[p('When is no alarm optimal?','什么时候处处都应静默？'),p('Use the night model and find the maximum log likelihood ratio by differentiation. Costs stay 1 and 9. Let π fall to 1% and calculate the largest possible posterior.','对夜间模型的对数似然比求导，确定最大值的位置。代价仍为 1 和 9，先验降到 1%。求可能达到的最高后验概率。'),[
   [p('Score at the peak','峰值对应的读数'),8/3,.01,p('Solve 2 − 3x/4 = 0.','解 2 − 3x/4 = 0。')],
-  [p('Maximum posterior in %','最高后验概率，填百分数'),100*post(8/3,.01,2),.03,p('Plug the peak score into Bayes’ rule with the new prior and σ = 2.','将峰值读数、新先验和 σ = 2 代入贝叶斯公式。')]],p('Even the maximum is below the 10% cutoff. Ask whether the cost model is acceptable to the rescue team.','最高后验也达不到 10% 的报警阈值。这套代价模型能被救援队接受吗？')],
+  [p('Maximum posterior in %','最高后验概率，填百分数'),100*post(8/3,.01,2),.03,p('Plug the peak score into Bayes’ rule with the new prior and σ = 2.','将峰值读数、新先验和 σ = 2 代入贝叶斯公式。')]]],
   recall:[p('Three-minute recall','三分钟独立回忆'),p('Close your notes. A receiver has prior π = 0.25. A reading is twice as likely under signal as under noise. False alarms cost 2, misses cost 8 and correct actions are free.','合上笔记。接收机先验为 0.25，某读数在信号下的似然是噪声下的两倍。虚警代价 2，漏检代价 8，正确行动无代价。'),[
-  [p('Posterior in %','后验概率，填百分数'),40,.01,p('Double the prior odds, then convert back to a probability.','先将先验赔率翻倍，再换回概率。')],
-  [p('Alarm risk','报警风险'),1.2,.01,p('Weight the false alarm cost by the noise posterior.','虚警代价乘以噪声后验。')],
-  [p('Silence risk','静默风险'),3.2,.01,p('Weight the miss cost by the signal posterior.','漏检代价乘以信号后验。')]],p('MAP predicts noise. Minimum risk recommends an alarm. Explain how they can both be correct.','MAP 判为噪声，最小风险准则建议报警。解释为什么两者都可以是对的。')],
-  audit:[p('Audit the day report','审计白班报告'),p('For the same 2,000 windows, MAP records 31 false alarms and 110 misses. Minimum risk records 273 false alarms and 27 misses. Compute the change by hand.','同一批 2,000 个窗中，MAP 产生 31 次虚警和 110 次漏检，最小风险规则产生 273 次虚警和 27 次漏检。请手算变化。'),[
-  [p('Extra false alarms accepted','新增虚警数'),242,0,p('Subtract MAP false alarms from the new false alarms.','用新规则的虚警数减去 MAP 的虚警数。')],
-  [p('Loss units saved by minimum risk at costs 1 and 9','代价为 1 和 9 时，最小风险规则节省的损失'),505,0,p('Each prevented miss saves 9. Subtract the extra false alarm loss.','每避免一次漏检节省 9，再扣除新增虚警损失。')],
-  [p('Break-even miss cost if false alarms cost 1 and both fixed policies are reused','保持两条规则不变，虚警代价为 1，两条规则损失相等时漏检代价是多少？'),242/83,.01,p('Divide the extra false alarms by the number of prevented misses.','用新增虚警数除以减少的漏检数。')]],
-  p('The two fixed policies tie at 242/83 ≈ 2.92. If costs change, a newly optimized rule could beat both.','两条固定规则在代价约为 2.92 时持平。代价变化后，重新优化的规则可能优于这两条旧规则。')],
+  [p('Posterior in %','后验概率，填百分数'),100*recP,.01,p('Double the prior odds, then convert back to a probability.','先将先验赔率翻倍，再换回概率。')],
+  [p('Alarm risk','报警风险'),2*(1-recP),.01,p('Weight the false alarm cost by the noise posterior.','虚警代价乘以噪声后验。')],
+  [p('Silence risk','静默风险'),8*recP,.01,p('Weight the miss cost by the signal posterior.','漏检代价乘以信号后验。')]]],
+  audit:[p('Audit the day report','审计白班报告'),p('Use the two rows of FP and FN counts above. Compute the changes when you switch from MAP to the cost-based rule. All 2,000 readings are the same.','根据上方两行虚警与漏检次数，手算从 MAP 切换到按代价判决后的变化。两种规则使用相同的 2,000 个读数。'),[
+  [p('Extra false alarms accepted','新增虚警数'),deltaFP,0,p('Subtract MAP false alarms from the new false alarms.','用新规则的虚警数减去 MAP 的虚警数。')],
+  [p('Loss units saved by minimum risk at costs 1 and 9','代价为 1 和 9 时，最小风险规则节省的损失'),mapDay.loss-bayesDay.loss,0,p('Each prevented miss saves 9. Subtract the extra false alarm loss.','每避免一次漏检节省 9，再扣除新增虚警损失。')],
+  [p('Break-even miss cost if false alarms cost 1 and both fixed policies are reused','保持两条规则不变，虚警代价为 1，两条规则损失相等时漏检代价是多少？'),deltaFP/fewerFN,.01,p('Write both total losses as functions of miss cost and find their intersection.','将两种总损失写为漏检代价的函数，再求交点。')]],
+],
   debug:[p('Trace a single window','逐行追踪一个时间窗'),p('Suppose π = 0.10, f(x | S) = 0.36 and f(x | N) = 0.06. A colleague tests f(x | S) ≥ f(x | N) for MAP. Compute what that shortcut misses. Costs are 1 and 9.','设 π = 0.10，f(x | S) = 0.36，f(x | N) = 0.06。同学直接用 f(x | S) ≥ f(x | N) 实现 MAP。计算看看他遗漏了什么。代价为 1 和 9。'),[
-  [p('Marginal density f(x)','边际密度 f(x)'),.09,.0005,p('Add both prior-weighted densities.','将两类密度各自乘以先验后相加。')],
-  [p('Signal posterior in %','信号后验概率，填百分数'),40,.01,p('Divide 0.036 by the marginal density.','用 0.036 除以边际密度。')],
-  [p('Risk of silence minus risk of alarm','静默风险减去报警风险'),3,.01,p('Evaluate 9p − (1 − p).','计算 9p − (1 − p)。')]],
-  p('The shortcut predicts signal. MAP predicts noise, yet alarming saves three expected loss units. A faulty MAP implementation can appear to choose the right action here.','简化程序判为信号，MAP 应判为噪声，但报警可节省 3 个期望损失单位。错误的 MAP 实现碰巧给出了正确行动。')],
+  [p('Marginal density f(x)','边际密度 f(x)'),priorMass,.0005,p('Add both prior-weighted densities.','将两类密度各自乘以先验后相加。')],
+  [p('Signal posterior in %','信号后验概率，填百分数'),traceP*100,.01,p('Identify the prior-weighted signal term in the marginal density.','找出边际密度中由信号贡献的加权项。')],
+  [p('Risk of silence minus risk of alarm','静默风险减去报警风险'),9*traceP-(1-traceP),.01,p('Keep the order of subtraction in the prompt.','注意题目要求的相减顺序。')]],
+],
   gain:[p('Allocate one last review','分配最后一个复核名额'),p('Two windows remain. The calibrated night posteriors at scores 2 and 5 are approximately 0.2681 and 0.0532. Compute the risk of silence minus the risk of alarm for each. Use the 1 and 9 costs.','只剩一个复核名额。读数 2 和 5 的夜班后验概率约为 0.2681 和 0.0532。用代价 1 和 9 分别计算静默风险减去报警风险。'),[
-  [p('Saving at x = 2','x = 2 时的期望减损'),1.681,.01,p('Subtract the alarm risk from 9 × 0.2681.','从 9 × 0.2681 中减去报警风险。')],
-  [p('Saving at x = 5','x = 5 时的期望减损'),-.468,.01,p('Keep the sign. Can review make expected loss worse?','保留正负号。复核是否可能增加期望损失？')]],p('Choose x = 2. An unnecessary review of x = 5 would increase expected loss.','选择 x = 2。对 x = 5 不必要的复核反而会增加期望损失。')]
+  [p('Saving at x = 2','x = 2 时的期望减损'),10*post(2,.1,2)-1,.01,p('Which risk is incurred before spending the slot?','使用复核名额之前承担哪种风险？')],
+  [p('Saving at x = 5','x = 5 时的期望减损'),10*post(5,.1,2)-1,.01,p('Keep the sign. Can review make expected loss worse?','保留正负号。复核是否可能增加期望损失？')]]]
  }
 }
 
@@ -384,11 +389,11 @@ function numericMatch(input,row){
 }
 const workState=k=>s.nums[k]??={values:[],tries:0};
 function sheet(k){
- let [name,q,rows,why]=bank()[k],u=workState(k);
+ let [name,q,rows]=bank()[k],u=workState(k);
  return '<section class="work stack" id="sheet-'+k+'"><h3>'+name+'</h3>'+para(q)+'<div class="small">'+t('Enter numbers to two decimal places where needed. For percentages, enter 25 for 25%.','非整数可保留两位小数。百分数按 25% 填 25。')+'</div><div class="responses">'+rows.map((r,j)=>{
  let v=u.values[j]??'',hit=numericMatch(v,r);
  return '<label class="numeric"><span>'+r[0]+'</span><input type="text" autocomplete="off" maxlength="25" aria-invalid="'+!!(u.graded&&!hit)+'" data-num="'+k+':'+j+'" value="'+safe(v)+'"><span class="answerMsg">'+(u.graded?(hit?'<b class="green">'+t('✓ Correct','✓ 正确')+'</b>':'<b class="orange">'+t('Recheck · ','再想想 · ')+'</b>'+r[3]):'')+'</span></label>'
- }).join('')+'</div><div class="row flow">'+button(t('Check calculations','核对计算'),'verify:'+k,'secondary')+'<span class="meta">'+(u.tries?t('Attempts · ','尝试次数 · ')+u.tries:'')+'</span></div><div id="msg-'+k+'" role="status">'+(u.graded?(u.pass?feedback(true,why):feedback(false,t('Use the hints beside your answers and try again.','参考各小题下方的提示，修改后再次核对。'))+(u.tries>1?details(t('Compare intermediate values','对照中间结果'),para(rows.map(r=>fix(r[1],2)).join(' · '))+para(why)):'')):'')+'</div></section>'
+ }).join('')+'</div><div class="row flow">'+button(t('Check calculations','核对计算'),'verify:'+k,'secondary')+'<span class="meta">'+(u.tries?t('Attempts · ','尝试次数 · ')+u.tries:'')+'</span></div><div id="msg-'+k+'" role="status">'+(u.graded?(u.pass?feedback(true,t('Calculations checked. What do they imply for your decision?','计算已核对。这些结果对你的决策意味着什么？')):feedback(false,t('Use the hints beside your answers. Bring unresolved questions to class.','参考各题提示，保留疑问到课堂讨论。'))):'')+'</div></section>'
 }
 function verify(k){
  let u=workState(k);u.tries++;u.graded=true;u.pass=bank()[k][2].every((r,j)=>numericMatch(u.values[j],r));
@@ -396,6 +401,9 @@ function verify(k){
 }
 const questions=()=>({
  hypothesis:t('Which policy do you expect to fail at night? Give a reason and one observation that would change your mind.','你预测哪种策略会在夜间失效？写出理由，以及一条足以改变你判断的证据。'),
+ derive:t('How did you obtain the posterior cutoff? Explain what happens at equality and justify the tie rule to a partner.','写出你得到后验阈值的推导。风险相等时会怎样？向同伴解释平局规则。'),
+ strategy:t('Which rule would you try first? Predict one measurable consequence before opening the night data.','你会先尝试哪种规则？在查看夜班数据前，预测一种可以测量的结果。'),
+ exitReason:t('Justify your choice in one sentence. What stayed fixed?','用一句话论证你的选择。哪些量保持不变？'),
  peer:t('State the strongest objection to your first vote. If working alone, argue the other side.','记录同伴对第一次投票最有力的反驳。独立学习时，请站在对方立场提出反例。'),
  trace:t('Design a new input on which MAP and minimum risk disagree. Include your inputs, both predictions and a reason.','自己构造一组 MAP 与最小风险行动不一致的输入，给出各变量、两种输出及原因。'),
  forecast:t('If the next shift follows exactly the same distributions, can you promise ≤ 200 alerts? Predict a count or range and justify your safety margin.','下一班次的分布完全相同，你能保证复核量不超过 200 吗？预测次数或范围，并说明预留名额的依据。'),
@@ -423,10 +431,8 @@ function practice(i){
  ][i];
  return section(t('Predict, then move the sliders','先预测，再动手验证'),para(prompts)+formula(deriv[0])+para(deriv[1]))+
  section(t('Independent practice','独立练习'),'<div class="small">'+fixedCase()+'</div>'+sheet('pre'+i)+(i===3?noteBox('hypothesis',questions().hypothesis,t('Bring this claim to the first vote.','带着这个判断进入课堂。')):'')+deep(bank()['more'+i][0],sheet('more'+i)))+
- '<p class="small top">'+t('To complete this step, pass the concept question and the independent practice.','答对即时自测与独立练习即可完成本节。')+(i===3?t(' Also save your prediction.',' 本节还需写下课前预测。'):'')+'</p>'
+ '<p class="small top">'+t('Record a concept choice and check your calculations. Bring your reasoning to class.','完成概念选择并核对计算，准备在课堂上解释理由。')+(i===3?t(' Also save your prediction.',' 本节还需写下课前预测。'):'')+'</p>'
 }
-
-
 
 const shiftLabel=()=>t('Day validation','白班验证集'),validation=c=>score(held,d=>d.x>=c);
 const feasible=()=>new Set((s.saved||[]).filter(x=>at(x).total<=K)).size;
@@ -439,9 +445,9 @@ function debate(){
  session(t('Period 1 · 00–15 min','第一学时 · 00–15 分钟'),t('Recall 3 min · Vote and debate 5 min · Audit the data 7 min','独立回忆 3 分钟 · 投票与讨论 5 分钟 · 数据审计 7 分钟'))+sheet('recall')+'</article>'+
  section(t('First vote · Work alone','第一次投票 · 独立判断'),caseIntro()+para(t('Back to the day model. Scores follow 𝒩(0, 1) for noise and 𝒩(2, 1) for signals. Correct decisions are free. Ignore capacity for this round. Both votes are recorded without a grade.','回到白班模型。噪声与信号的读数分别服从 𝒩(0, 1) 和 𝒩(2, 1)。正确决策无代价，本轮暂不考虑复核上限。两次投票均记录，不计正误。'))+
  (has('hypothesis')?details(t('Your prediction for tonight','你的课前夜班预测'),para(safe(s.notes.hypothesis))):'')+
- (voted?para('<b>'+choices[s.vote]+'</b> '+safe(s.reason)):'<label>'+t('Which kind of error will change most, and why?','哪种错误会变化最大？为什么？')+'<textarea data-field="reason">'+safe(s.reason)+'</textarea></label>'+options(choices,'vote',null)));
+ (voted?para('<b>'+choices[s.vote]+'</b> '+safe(s.reason)):'<label>'+t('Before voting, predict which type of error will change most and explain why.','投票前请先预测哪种错误会变化最大，并说明理由。')+'<textarea data-field="reason">'+safe(s.reason)+'</textarea></label>'+options(choices,'vote',null)));
  if(voted)h+=section(t('Second vote · Listen to a challenge','第二次投票 · 听取反方意见'),'<div id="peer"></div>'+peerQuestion('peer')+(revoted?para('<b>'+choices[s.postvote]+'</b> '+(s.vote===s.postvote?t('You kept your vote.','你保留了原判断。'):t('You revised your vote.','你改变了判断。'))):options(choices,'second',null)));
- if(revoted)h+=section(t('Check the claim against the labels','用标签检验主张'),sheet('audit')+details(t('Inspect the full day report','核对完整白班报告'),results(['MAP',t('Minimum risk','最小风险'),t('Always quiet','始终静默')],[mapDay,bayesDay,score(day,()=>false)],1)+para(t('Which policy would a dispatcher favor if each review took five minutes? Is the most accurate rule competitive on loss?','如果每次复核花五分钟，调度员会支持哪个方案？准确率最高的规则在损失上表现如何？'))+csvBtn(false)));
+ if(revoted)h+=section(t('Check the claim against the labels','用标签检验主张'),para(t('Here are the two error counts from the day batch. Calculate their consequences before discussing which rule to use.','下表是白班数据中两类错误的次数。先计算后果，再讨论应采用哪种规则。'))+table([t('Rule','规则'),'FP','FN'],[['MAP',mapDay.fp,mapDay.fn],[t('Minimum risk','最小风险'),bayesDay.fp,bayesDay.fn]])+sheet('audit')+para(t('What if each review took five minutes? Ask your instructor which costs the team would need to measure.','如果每次复核花五分钟，结果会怎样？与教师讨论团队还应测量哪些代价。'))+csvBtn(false));
  return h
 }
 const taskNames=['p','margin','alarm_risk','quiet_risk','cutoff'];
@@ -452,14 +458,14 @@ function coding(){
  section(t('Complete five expressions','补全五个表达式'),para(t('The local interpreter accepts numbers, the named variables, parentheses and + − * /. Enter the right side only. Positive fp and fn are error costs. Both rules alert on a tie.','本地算术解释器支持数字、指定变量、括号和 + − * /。仅填写等号右侧。fp 和 fn 是正的错误代价。相等时两条规则都报警。'))+
  '<div class="editor"><div class="stepcode">def classify(pi, fs, noise, fp, fn):</div>'+taskNames.map((v,j)=>'<small>'+instructions[j]+'</small><label><span>'+v+' =</span><input type="text" maxlength="110" data-prog="'+j+'" spellcheck="false" autocomplete="off" aria-label="'+v+'" value="'+safe(s.prog[j])+'"></label>').join('')+'<div class="stepcode line">return margin &gt;= 0, p &gt;= cutoff</div></div>'+
  '<div class="row flow">'+button(icon('code')+t('Run tests','运行测试'),'run')+button(t('Hint','提示'),'hint','secondary')+'</div><div id="hint"></div><div id="tests" aria-live="polite">'+(s.runs.at(-1)?.expr===s.prog.join(' | ')?testView():'')+'</div>')+
- section(t('Challenge a partner’s implementation','挑战同伴的实现'),para(t('Try the same input in both programs. Predict which decision should flip if you swap fp and fn. Check it on paper and record your counterexample.','给两份程序传入相同的输入。交换 fp 和 fn 后，预测哪种决策会改变。手算核对并记录你的反例。'))+peerQuestion('trace'))
+ section(t('Challenge a partner’s implementation','挑战同伴的实现'),para(t('Try the same input in both programs. Predict which decision should flip if you swap fp and fn. Check it on paper and record your counterexample.','给两份程序传入相同的输入。交换 fp 和 fn 后，预测哪种决策会改变。手算核对并记录你的反例。'))+peerQuestion('derive')+peerQuestion('trace'))
 }
 const cases=[[.1,.36,.06,1,9],[.5,.4,.4,1,1],[.2,.8,.2,2,8],[.5,.1,.9,1,9],[.02,.9,.01,7,3],[.85,.1,.6,8,2],[.35,.1,.8,1,20],[.73,.15,.27,5,5]];
 function evaluate(data){
  let [pi,fs,noise,fp,fn]=data,p=pi*fs/(pi*fs+(1-pi)*noise),target=[p,2*p-1,(1-p)*fp,p*fn,fp/(fp+fn)],envs=[{pi,fs,noise},{p},{p,fp},{p,fn},{fp,fn}],values=[];
  for(let j=0;j<5;j++){
   try{if(j>0&&j<4)envs[j].p=values[0];let v=exprValue(s.prog[j],envs[j]);values.push(v);
-  if(Math.abs(v-target[j])>1e-8)return {pass:false,j,why:fix(v,5)+' ≠ '+fix(target[j],5)}}
+  if(Math.abs(v-target[j])>1e-8)return {pass:false,j,why:t('Check this expression','检查该表达式')}}
   catch(err){return {pass:false,j,why:s.prog[j].trim()?err.message:t('Missing expression','表达式待填写')}}
  }
  return {pass:true,values}
@@ -477,8 +483,8 @@ function test(){
 function testView(){
  let z=test(),err=z.err||z.rows.find(r=>!r.pass),n=z.n;
  let clue=t(['Normalize by both prior-weighted densities.','The noise posterior is 1 − p.','An alert costs something only if noise is true.','A miss occurs when a signal is present.','Set both risks equal and isolate p.'],['用两类加权密度之和归一化。','噪声后验为 1 − p。','仅在真实类别为噪声时报警才有损失。','真实存在信号时，静默才产生损失。','令两种风险相等，解出 p。']);
- return feedback(z.pass,z.pass?t('These are your decisions on 2,000 windows. Check the counts against the audit.','下表来自你的程序在 2,000 个窗上的实际判决。与审计结果逐项核对。'):taskNames[err.j]+' · '+safe(err.why)+' · '+clue[err.j],t('8 / 8 tests passed','通过 8 / 8 项测试'),n+' / 8 · '+t('First mismatch','首个错误'))+
- (z.pass?results(['MAP',t('Minimum risk','最小风险')],z.stats)+button(t('Download Python function','下载 Python 函数'),'python','secondary'):'')+
+ return feedback(z.pass,z.pass?t('Your detector ran on 2,000 windows. Compare your reasoning with a peer.','你的检测器已处理 2,000 个窗。与同伴比较各自的思路。'):taskNames[err.j]+' · '+safe(err.why)+' · '+clue[err.j],t('8 / 8 tests passed','通过 8 / 8 项测试'),n+' / 8 · '+t('First mismatch','首个错误'))+
+ (z.pass?(s.postvote==null?link(0,1,t('Complete both votes to inspect your results','完成两轮投票后查看运行结果')):results(['MAP',t('Minimum risk','最小风险')],z.stats))+button(t('Download Python function','下载 Python 函数'),'python','secondary'):'')+
  details(t('Inspect all test inputs','查看测试输入与结果'),table(['#','pi','fs','noise','fp','fn',t('Result','结果')],cases.map((a,i)=>[i+1,...a,z.rows[i].pass?'✓':taskNames[z.rows[i].j]+' · '+safe(z.rows[i].why)])))
 }
 function run(){
@@ -502,7 +508,6 @@ function discussion(){
  para(t('10 min · Swap policies with another group. Specify the event stream, the stopping rule and a failure criterion before opening new labels.','10 分钟 · 交换方案。查看新标签前，明确事件到达顺序、停止规则和失败判据。'))+peerQuestion('extension')+'</div></details>'
 }
 
-
 const csvBtn=n=>button(icon('save',17)+t(n?'Night CSV':'Day CSV',n?'夜班 CSV':'白班 CSV'),'csv:'+(+n),'secondary');
 function download(name,content,type='text/plain'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2500)}
 function csv(n){download('signal-lab-'+(n===2?'validation':n?'night':'day')+'.csv','window,x,signal,posterior\r\n'+(n===2?held:n?night:day).map((r,i)=>[i+1,r.x,r.y,r.p].join(',')).join('\r\n'),'text/csv')}
@@ -521,27 +526,24 @@ function references(){
  return '<div class="stack"><p>'+t('Curriculum anchor · Chongqing University, School of Microelectronics and Communication Engineering. Pattern Recognition (English), graduate syllabus, Lin Huiping, 20 August 2025, pp. 1–3 and 8–10. This prototype covers the decision theory portion of meeting 7 only.','课程依据为重庆大学微电子与通信工程学院《模式识别（英文）》研究生课程教学大纲，林慧平编制，2025 年 8 月 20 日，第 1–3、8–10 页。原型仅覆盖第 7 次课中的决策理论部分。')+'</p><h3>'+t('Teaching references','教学参考')+'</h3>'+links.map(l=>'<div><a href="'+l[0]+'" target="_blank" rel="noopener noreferrer">'+l[1]+'</a><p class="small">'+l[2]+'</p></div>').join('')+'<h3>'+t('Reproducible simulation','可复现实验')+'</h3><p>'+t('Each shift contains exactly 1,800 noise scores and 200 beacon scores, randomly permuted. The normal model uses means 0 and 2. Standard deviations are 1 except for night noise (2). The receiver uses the marginal prior 0.10 per window. Class counts are fixed for evaluation, not supplied as constraints to the detector.','每个班次固定 1,800 个噪声窗和 200 个信标窗，随机打乱。正态模型的均值分别为 0 和 2。除夜间噪声的标准差为 2 外，其余标准差均为 1。接收机逐窗使用边际先验 0.10，固定类别总数仅用于评估，检测器不利用此约束。')+'</p><p>'+t('Seeded LCG (71023 / 71024 / 71025), Box–Muller draws, scores rounded to eight decimals. Labels are used only to report outcomes. Use the first day for tuning and the second (71025) for blind validation. Night data are a separate stress case under a changed distribution. Reusing the night labels to revise a rule makes further results exploratory.','使用固定种子 71023 / 71024 / 71025 的线性同余发生器与 Box–Muller 变换，读数保留八位小数。标签只用于评价结果。首个白班用于调参，另一个白班（71025）用于独立验证，夜班作为分布改变后的独立压力测试。若看过夜班标签后再修改规则，后续结果仅属探索。')+'</p>'+formula('R(a | x) = ∑<sub>y</sub> L(a,y) P(y | x) &nbsp; · &nbsp; R(δ) = E<sub>X</sub> [R(δ(X) | X)]')+'<p>'+t('The reported total is realized loss. Dividing by 2,000 gives empirical mean loss. Neither is a guarantee of population risk. The rescue station, costs and capacity are fictional teaching assumptions.','表中的总损失是本批实测值，除以 2,000 得经验平均损失，两者都不能保证总体风险。救援站、代价和容量均为虚构的教学设定。')+'</p><p class="small">'+t('All activities work offline in the standalone HTML. Reference links require internet access.','所有学习活动都能在独立 HTML 内离线运行。访问参考链接需联网。')+'</p></div>'
 }
 function guide(){
- return '<div class="stack"><div class="callout"><b>'+t('Flipped lesson · 40 min core + 20 min optional · 2 × 45 min in class','翻转课堂 · 课前核心 40 分钟，选做 20 分钟 · 课堂 2 × 45 分钟')+'</b><p class="half">'+t('Students explain why the most likely class can differ from the lowest-risk action, implement the rule and defend it under a review limit.','学生需要解释最可能类别与最小风险行动为何分离，实现决策规则，并在复核资源有限时论证方案。')+'</p></div>'+
- '<p>'+t('Session 7 of 16 · Graduate Pattern Recognition, taught in English. This is a focused teaching trial. Linear and logistic regression remain outside this example. The sample schedule assumes two 45-minute periods and does not change the syllabus grading weights.','研究生全英文课程《模式识别》第 7 次课，共 16 次。本次聚焦决策准则，不展开同课次的线性回归和逻辑回归。按每学时 45 分钟示例安排，不改变原大纲考核权重。')+'</p><h3>'+t('A three-minute walkthrough','三分钟试讲路线')+'</h3><ol><li>'+link(0)+' · '+t('Keep x = 1.6. Move the prior from 10% to 50%. Ask which quantity changed.','固定 x = 1.6，把先验从 10% 调到 50%，追问哪个量改变了。')+'</li><li>'+link(2)+' · '+t('Hold p at 27%. Compare miss costs of 1 and 9. Ask why the action flips.','固定 p = 27%，把漏检代价从 1 调至 9，追问行动为何翻转。')+'</li><li>'+link(2,1)+' · '+t('Save 1.8 and 1.7. Forecast demand, commit 1.7, then open the night challenge.','记录 1.8 和 1.7，预测需求后锁定 1.7，进入夜班挑战。')+'</li></ol>'+
- '<h3>'+t('Run the session','课堂组织')+'</h3>'+t([
- 'Before class · 9 + 9 + 12 + 10 min. Assign the four graph experiments, concept checks, short calculations and one falsifiable forecast. Offer one optional five-minute extension per topic.',
- '00–15 min · Begin with silent recall, then vote twice. Pair students with differing predictions before releasing the error counts. Have each pair calculate the break-even cost.',
- '15–45 min · Trace one flawed implementation. Alternate the programmer and reviewer roles. Pass eight tests, then construct a counterexample that separates MAP from minimum risk.',
- '45–65 min · Save two feasible settings. Forecast review volume on a fresh shift before revealing its labels. Have each pair propose a response to overflow.',
- '65–90 min · Compute marginal savings. Choose a policy in private. Pair teams to critique each other and finish with an individual memo and exit question.',
- 'If two full hours are available · Reserve 30 minutes for streaming decisions, unequal review times and a new test design. See the final discussion panel.'
+ const pairs=t([
+ ['Before class · 40 minutes','Use the graphs and concept notes at your own pace. Try each question independently. If a check flags a step, use the hint to revisit it. Each optional problem adds about five minutes. Bring one prediction and the evidence that would make you change it.'],
+ ['00–15 min · Predict','Write your reason and choose a policy outcome privately. Ask a partner to challenge it. Record the strongest objection, vote again, then inspect the counts.'],
+ ['15–45 min · Build','Switch roles as programmer and reviewer. Derive the rule, justify what happens at a tie and invent a test that distinguishes the two decisions.'],
+ ['45–65 min · Test','Compare two feasible cutoffs and forecast the workload on a new shift before revealing it. Bring an unexpected result to the class.'],
+ ['65–90 min · Defend','Start with your own prediction. Run one night policy and ask a peer to nominate a comparison. Discuss an objection with the instructor and write your own memo.'],
+ ['Your learning record','The map tracks steps. A checkmark means a task passed its local checks. Your instructor evaluates the argument. Export your record before switching devices.']
  ],[
- '课前 · 9 + 9 + 12 + 10 分钟。完成四次图形实验、概念自测、独立计算和一条可证伪的预测。每节另有 5 分钟选做题。',
- '00–15 分钟 · 独立回忆后投票，安排不同意见的同学结对反驳。二次投票后再看错误计数，手算两种策略的代价临界点。',
- '15–45 分钟 · 追踪错误代码。两位同学轮流担任程序员和审阅者，通过八项测试后构造区分 MAP 和最小风险的反例。',
- '45–65 分钟 · 保存两个可行阈值，先预测新班次的复核量，再揭晓验证结果。每组提出队列超限时的应对方案。',
- '65–90 分钟 · 计算期望减损，先独立选策略，再与其他小组交叉质询，最后各自提交备忘录和离堂题。',
- '若按两个整小时安排 · 余下 30 分钟讨论实时派单、复核时间不等和新实验设计。问题见末节的拓展讨论。'
- ]).map(x=>'<p>'+x+'</p>').join('')+
- '<h3>'+t('Suggested formative rubric · 10 points','建议过程性评价量规 · 10 分')+'</h3><ul>'+t(['2 · Explain the prior update and distinguish MAP from action risk.','2 · Derive the cutoff, pass all tests and justify the tie convention.','2 · Compare two feasible day settings using counts and loss.','2 · Explain the tail reversal and compare two night policies quantitatively.','2 · Challenge a cost or operational assumption and propose a falsifiable test.'],['2 分 · 解释先验如何更新，区分 MAP 和行动风险。','2 分 · 推导阈值、通过测试并说明平局约定。','2 分 · 用报警数和损失比较两个可行的白班阈值。','2 分 · 解释尾部反转，定量比较两个夜班策略。','2 分 · 质疑一个代价或运行假设，提出可证伪的检验。']).map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
- details(t('Instructor notes and answer key','教师参考解与追问'),'<p>'+t('At x = 1.6 the posterior is about 27%. MAP predicts noise. With costs 1 and 9, alarm risk is about 0.73 and silence risk about 2.43. The cutoff expression is','x = 1.6 时后验概率约为 27%。MAP 判为噪声。虚警和漏检代价为 1、9 时，报警风险约为 0.73，静默风险约为 2.43。阈值表达式为')+' <code>fp / (fp + fn)</code>.</p><p>'+t('On the day grid, c = 1.700 yields 199 alerts and loss 729. On the validation batch it yields 207 alerts. At night that rule yields 462 alerts. Ranking positive savings uses 200 slots and realizes loss 1,430 versus 1,560 for raw-score ranking. Invite objections about latency, repeated windows from a single beacon and uncertainty in the 9:1 ratio.','白班网格中 c = 1.700 时报警 199 次，损失 729。独立白班验证集报警 207 次，夜班沿用则报警 462 次。按正期望减损排序占用 200 个名额，实测损失 1,430；按原始读数排序为 1,560。可以追问等待整批的延迟、同一信标重复出现以及 9 比 1 代价比的不确定性。')+'</p>')+
- '<p class="small">'+t('Numerical questions, concept checks and code receive rule-based feedback. The record preserves attempts, comparisons and writing for human assessment. It stays in this browser until exported. This prototype has no class roster, central gradebook or identity verification.','计算题、选择题与代码由预设规则反馈。学习记录保留作答历史、方案对比及文字，供人工评价。记录只在当前浏览器中保存，可导出。本原型不含班级名单、集中成绩册或身份验证。')+'</p>'+button(t('Sources & simulation model','教学来源与仿真模型'),'modal:sources','secondary')+'</div>'
+ ['课前 · 核心 40 分钟','按自己的节奏阅读概念、探索图像，独立作答。根据核对提示重新思考。每节选做约 5 分钟。带来一个预测，并说出什么证据会让你改变看法。'],
+ ['00–15 分钟 · 预测','先独立写下理由并投票。请同伴质疑，记录最有力的反驳，第二次投票后再核对数据。'],
+ ['15–45 分钟 · 实现','轮流担任程序员和审阅者。推导规则，解释平局时的选择，并构造能区分两个决策的输入。'],
+ ['45–65 分钟 · 验证','对比两个可行阈值，先预测新班次的工作量，再揭晓数据。准备向全班解释一个意外结果。'],
+ ['65–90 分钟 · 论证','先独立预测并运行一条夜班策略，再请同伴选择对照方案。和教师讨论一种反对意见，独立完成备忘录。'],
+ ['学习记录','图谱反映各环节进度。勾选表示通过本地检查，论证由教师评阅。更换设备前请导出学习记录。']
+ ]);
+ return '<div class="stack">'+pairs.map(([h,d])=>'<h3>'+h+'</h3>'+para(d)).join('')+button(t('Sources and model','来源与模型'),'modal:sources','secondary')+'</div>'
 }
+
 function report(){
  let lines=[t('SIGNAL LAB   /   PATTERN RECOGNITION   /   07','SIGNAL LAB   /   模式识别   /   07'),t('Bayesian decision theory · learning record','贝叶斯决策理论 · 学习记录'),new Date().toLocaleString(t('en-US','zh-CN')),'',t('BEFORE CLASS','课前自学')+'  '+count(0)+'/4'];
  names(0).forEach((a,i)=>lines.push(a+' · '+progressName(0,i)+' · '+(s.attempts[i].map(j=>letters[j]).join(' / ')||'—')));
@@ -550,8 +552,8 @@ function report(){
  let row=(name,r)=>name+'   '+totalName()+' '+r.total+'   FP '+r.fp+'   FN '+r.fn+'   '+lossName()+' '+r.loss;
  lines.push(t('Day · saved comparisons','白班 · 方案对比'));(s.saved||[]).forEach(c=>lines.push(row('c = '+fix(c,3),at(c))));
  if(s.frozen!=null)lines.push(row(t('Committed','锁定')+' c = '+fix(s.frozen,3),at(s.frozen)));
- if(s.plan!=null){lines.push(t('Night · selected policy','夜班 · 所选方案')+' · '+planNames()[s.plan]);nightScores().forEach((r,i)=>lines.push(row(planNames()[i],r)))}
- lines.push('',t('DECISION MEMO · HUMAN REVIEW','决策备忘录 · 人工评阅'));refQs().forEach((q,i)=>lines.push(q,s.ref[i]||'—',''));lines.push(t('Exit question','离堂题')+' · '+(s.ticketTries.map(i=>letters[i]).join(' / ')||'—')+(s.ticket===2?' ✓':''),t('Simulated data · seeds 71023 / 71024 / 71025 · FP + 9 × FN · capacity 200 of 2,000','模拟数据 · 种子 71023 / 71024 / 71025 · FP + 9 × FN · 每 2,000 窗最多复核 200 次'));
+ if(s.plan!=null){const r=nightScores();lines.push(t('Night · selected policy','夜班 · 所选方案'),row(planNames()[s.plan],r[s.plan]));if(s.comparison!=null)lines.push(t('Peer comparison','同伴对照'),row(planNames()[s.comparison],r[s.comparison]))}
+ lines.push('',t('DECISION MEMO · HUMAN REVIEW','决策备忘录 · 人工评阅'));refQs().forEach((q,i)=>lines.push(q,s.ref[i]||'—',''));lines.push(t('Exit question','离堂题')+' · '+(s.ticketTries.map(i=>letters[i]).join(' / ')||'—'),t('Simulated data · seeds 71023 / 71024 / 71025 · FP + 9 × FN · capacity 200 of 2,000','模拟数据 · 种子 71023 / 71024 / 71025 · FP + 9 × FN · 每 2,000 窗最多复核 200 次'));
  lines.push('',t('CALCULATIONS · last answers and check counts','计算记录 · 最近答案和核对次数'));
  for(let [k,q] of Object.entries(bank())){let u=s.nums[k];if(!u)continue;lines.push(q[0]+' · '+u.tries+' × '+(u.pass?'✓':'—'));q[2].forEach((r,j)=>lines.push('  '+r[0]+' · '+(u.values[j]||'—')))}
  lines.push('',t('VOTES AND EVIDENCE','投票与论证'),[s.vote,s.postvote].map(x=>x==null?'—':letters[x]).join(' → '));
@@ -568,8 +570,8 @@ function record(){
  '<div class="row flow">'+button(icon('save',17)+t('Export record','导出记录'),'report')+button(icon('print',18)+t('Print / PDF','打印 / PDF'),'print','secondary')+'</div>'+details(t('View full record','查看完整记录'),'<div class="small" style="white-space:pre-wrap;overflow-wrap:anywhere">'+safe(report())+'</div>')+'<p class="small">'+t('Only this browser stores your answers. Export before changing devices or clearing site data. Written work is not graded automatically.','你的答案只保存在当前浏览器。更换设备或清理数据前请先导出。文字作答需由人工评阅。')+'</p></div>'
 }
 function modal(k){
- const d=$('modal'),title={map:t('Knowledge map','知识图谱'),guide:t('Teaching guide','教学指南'),sources:t('Sources & model','来源与模型'),record:t('Learning record','学习记录'),reset:t('Reset progress?','重置进度？'),replace:t('Reopen the experiment?','重新开始实验？')}[k];
- let content=({map:conceptGraph,guide,sources:references,record,replace:()=>'<div class="stack"><p>'+t('A new cutoff clears your night choice, memo and exit answer. You have already seen the labels, so a second trial is exploratory. Export your record first if needed.','更换锁定值会清除夜班选择、备忘录和离堂题。你已看到过夜班标签，重试结果仅供探索。如有需要请先导出记录。')+'</p><div class="row flow">'+button(t('Keep previous rule','保留原方案'),'close','secondary')+button(t('Replace & clear','更换并清除'),'replace')+'</div></div>',reset:()=>'<div class="stack"><p>'+t('This will erase all predictions, tests and writing for this lesson on this device.','将清除本设备上本课的全部预测、测试及文字作答。')+'</p><div class="row flow">'+button(t('Cancel','取消'),'close','secondary')+button(t('Export record','导出记录'),'report','secondary')+button(t('Erase my progress','清除我的进度'),'clear')+'</div></div>'})[k]()
+ const d=$('modal'),title={map:t('Knowledge map','知识图谱'),guide:t('Study guide','学习指南'),sources:t('Sources & model','来源与模型'),record:t('Learning record','学习记录'),reset:t('Reset progress?','重置进度？'),replace:t('Reopen the experiment?','重新开始实验？')}[k];
+ let content=({map:conceptGraph,guide,sources:references,record,replace:()=>'<div class="stack"><p>'+t('A new cutoff clears your validation reflection, night choices, defense, memo and exit answer. You have already seen the labels, so a second trial is exploratory. Export your record first if needed.','更换锁定值会清除验证反思、夜班选择、质询回应、备忘录和离堂题。你已看到过夜班标签，重试结果仅供探索。如有需要请先导出记录。')+'</p><div class="row flow">'+button(t('Keep previous rule','保留原方案'),'close','secondary')+button(t('Replace & clear','更换并清除'),'replace')+'</div></div>',reset:()=>'<div class="stack"><p>'+t('This will erase all predictions, tests and writing for this lesson on this device.','将清除本设备上本课的全部预测、测试及文字作答。')+'</p><div class="row flow">'+button(t('Cancel','取消'),'close','secondary')+button(t('Export record','导出记录'),'report','secondary')+button(t('Erase my progress','清除我的进度'),'clear')+'</div></div>'})[k]()
  d.innerHTML='<div class="dhead row spread"><h2 id="dtitle">'+title+'</h2>'+button(icon('close'),'close','iconbtn','aria-label="'+t('Close','关闭')+'"')+'</div><div class="dbody">'+content+'</div>';if(!d.open)d.showModal();d.scrollTop=0
 }
 
@@ -581,7 +583,7 @@ function updateSlider(k,v){
 document.addEventListener('input',e=>{
  const a=e.target,k=a.dataset.k,f=a.dataset.field;
  if(k){updateSlider(k,a.value);return}
- if(a.dataset.note){let key=a.dataset.note;s.notes[key]=a.value;if(key==='defense'){s.ready=false;$('review').innerHTML=''}save();rail();return}
+ if(a.dataset.note){let key=a.dataset.note;s.notes[key]=a.value;if(key==='defense'||key==='exitReason'){s.ready=false;$('review').innerHTML=''}save();rail();return}
  if(a.dataset.num){let [id,j]=a.dataset.num.split(':'),u=workState(id);u.values[+j]=a.value;
  if(u.graded){u.pass=u.graded=false;$('msg-'+id).innerHTML='';qa('#sheet-'+id+' .answerMsg').forEach(e=>e.textContent='');qa('#sheet-'+id+' input').forEach(e=>e.setAttribute('aria-invalid','false'));if(id==='gain'){s.ready=false;if($('review'))$('review').innerHTML=''}rail()}save();return}
  if(a.dataset.prog!=null){s.prog[+a.dataset.prog]=a.value;s.codeOK=false;$('tests').innerHTML='';rail();save();return}
@@ -600,15 +602,15 @@ document.addEventListener('pointerdown',e=>{let a=e.target.closest('#plot');if(a
 document.addEventListener('pointermove',dragPlot);
 for(let evt of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(evt,e=>{if(drag?.id===e.pointerId)drag=null});
 function commit(){
- $('precommit').innerHTML='';s.commits.push(s.cut);s.frozen=s.cut;s.plan=null;s.ticket=null;s.ticketTries=[];s.ref=['','',''];s.ready=false;
+ $('precommit').innerHTML='';s.commits.push(s.cut);s.frozen=s.cut;s.plan=null;s.comparison=null;for(let k of ['strategy','exitReason','defense','transfer'])delete s.notes[k];s.ticket=null;s.ticketTries=[];s.ref=['','',''];s.ready=false;
  if($('modal').open)$('modal').close();refreshChoices();$('forecast').innerHTML=forecastBox();$('frozen').innerHTML=frozenNote();$('freeze').textContent=t('Replace committed cutoff','更新锁定值');rail();save();$('frozen').scrollIntoView({block:'nearest'})
 }
 function refreshChoices(){
  s.saved=[...(s.saved||[]).filter(c=>c!==s.cut),s.cut].slice(-4);$('comparisons').innerHTML=comparisons();save()
 }
 function finish(){
- let missed=s.ref.map((a,i)=>a.trim()?'':i+1).filter(Boolean);s.ready=!missed.length&&s.ticket===2&&checked('gain')&&has('defense');
- $('review').innerHTML=s.ready?doneMessage():feedback(false,[!checked('gain')?t('Check the savings calculation.','请核对期望减损计算。'):'',!has('defense')?t('Respond to the peer challenge.','请回应同伴质疑。'):'',missed.length?t('Complete memo item(s) ','请完成备忘录第 ')+missed.join(', ')+t('.',' 题。'):'',s.ticket!==2?t('Retry the exit question.','请完成离堂题。'):''].join(' '),undefined,t('Still to do','仍需完成'));
+ let missed=s.ref.map((a,i)=>a.trim()?'':i+1).filter(Boolean);s.ready=!missed.length&&s.ticket!=null&&has('exitReason')&&s.comparison!=null&&checked('gain')&&has('defense');
+ $('review').innerHTML=s.ready?doneMessage():feedback(false,[!checked('gain')?t('Check the savings calculation.','请核对期望减损计算。'):'',!has('defense')?t('Respond to the peer challenge.','请回应同伴质疑。'):'',missed.length?t('Complete memo item(s) ','请完成备忘录第 ')+missed.join(', ')+t('.',' 题。'):'',s.ticket==null||!has('exitReason')?t('Answer and justify the exit question.','请完成离堂题并解释理由。'):''].join(' '),undefined,t('Still to do','仍需完成'));
  rail();save();$('review').scrollIntoView({block:'nearest'})
 }
 function act(raw){
@@ -622,13 +624,13 @@ function act(raw){
  case 'clear':$('modal').close();s={...fresh(),lang:s.lang};go(0,0);break;
  case 'resetModel':s.m[idx()]=fresh().m[idx()];render();break;
  case 'sigma':model().sigma=n;qa('[data-act^="sigma:"]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.act==='sigma:'+n));paint();break;
- case 'quiz':s.answer[idx()]=n;s.attempts[idx()].push(n);$('quiz').innerHTML=quiz();rail();$('quiz').querySelector('.feedback').scrollIntoView({block:'nearest'});break;
+ case 'quiz':s.answer[idx()]=n;s.attempts[idx()].push(n);$('quiz').innerHTML=quiz();rail();$('quiz').querySelector('summary').scrollIntoView({block:'nearest'});break;
  case 'derive':$('explain').firstElementChild.open=true;$('explain').scrollIntoView({block:'center'});break;
  case 'verify':verify(arg);break;
  case 'python':python();break;
- case 'vote':s.vote=n;render();$('peer').scrollIntoView({block:'center'});break;
+ case 'vote':if(!s.reason.trim()){toast(t('First, write your own reason.','请先写下自己的理由。'));break}s.vote=n;render();$('peer').scrollIntoView({block:'center'});break;
  case 'second':if(!has('peer')){toast(t('First, write one objection to your vote.','请先写出一条反对你原判断的理由。'));break}s.postvote=n;render();$('sheet-audit').scrollIntoView({block:'start'});break;
- case 'hint':$('hint').innerHTML=tip(t('At indifference, the loss of a false alarm weighted by 1 − p equals the loss of a miss weighted by p. Solve for p.','在分界点，虚警代价乘以 1 − p，等于漏检代价乘以 p。解出 p。')+' '+link(2));break;
+ case 'hint':$('hint').innerHTML=tip(t('Which two expected costs should be equal at the cutoff? Identify the state in which each action is costly.','在分界点应当相等的是哪两个期望代价？分别考虑哪种状态会带来损失。')+' '+link(2));break;
  case 'run':run();break;
  case 'compare':refreshChoices();toast(t('Comparison saved','方案已记录'));break;
  case 'freeze':if(at(s.cut).total>K)break;
@@ -636,8 +638,9 @@ function act(raw){
   $('precommit').innerHTML=feedback(false,t('Save a second feasible cutoff and write a forecast before viewing new data. The current cutoff counts as one of the two.','请先比较两个可行阈值并写下预测，再查看新数据。当前阈值计入两个方案。'),undefined,t('Before validation','验证之前'));break}if(s.frozen===s.cut){toast(t('This cutoff is already committed.','已锁定该阈值。'));break}if(s.plan!=null)modal('replace');else commit();break;
  case 'replace':commit();break;
  case 'recall':updateSlider('cut',n);break;
- case 'plan':if(!checked('gain')){verify('gain');if(!checked('gain'))break}s.plan=n;render();$('nightresult').scrollIntoView({block:'start'});break;
- case 'ticket':s.ticket=n;s.ticketTries.push(n);s.ready=false;$('exit').innerHTML=exitBox();$('review').innerHTML='';rail();$('exit').querySelector('.feedback').scrollIntoView({block:'nearest'});break;
+ case 'plan':if(!checked('gain')){verify('gain');if(!checked('gain'))break}if(!has('strategy')){toast(t('Record a prediction before testing.','先记录预测，再进行实验。'));break}s.plan=n;render();$('nightresult').scrollIntoView({block:'start'});break;
+ case 'contrast':if(s.plan!=null&&n!==s.plan&&s.comparison==null){s.comparison=n;render();$('nightresult').scrollIntoView({block:'start'})}break;
+ case 'ticket':s.ticket=n;s.ticketTries.push(n);s.ready=false;$('exit').innerHTML=exitBox();$('review').innerHTML='';rail();$('exit').scrollIntoView({block:'nearest'});break;
  case 'finish':finish();break;
  case 'report':download('Signal-Lab-07.txt','\uFEFF'+report());break;
  case 'csv':csv(n);break;
