@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Signal Lab · Bayesian decision theory</title>
 <meta name="description" content="An interactive graduate lesson in pattern recognition. Explore posterior probability and minimum risk, then build and stress-test a radio beacon detector.">
-<meta name="theme-color" content="#f6f8fc">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect rx='11' width='40' height='40' fill='%232f58e9'/%3E%3Cpath stroke='white' stroke-width='3' stroke-linecap='round' d='M8 17v6m6-11v16m6-21v26m6-19v12m6-9v6'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#02529f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect rx='11' width='40' height='40' fill='%2302529f'/%3E%3Cpath stroke='white' stroke-width='3' stroke-linecap='round' d='M8 17v6m6-11v16m6-21v26m6-19v12m6-9v6'/%3E%3C/svg%3E">
 <style>
 :root{--paper:#f5f7fb;--ink:#101f39;--muted:#52627c;--soft:#65738b;--line:#dfe5ef;--blue:#2854d9;--b:#3263f5;--orange:#ea762b;--rust:#b8510e;--good:#06725c;--pale:#edf3ff;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
@@ -35,6 +35,27 @@ dialog{padding:0;max-width:min(720px,94vw);max-height:88dvh;width:100%;border:0;
 @media(max-width:385px){.hero h1{font-size:1.42rem}.hero p{font-size:.875rem}.step{font-size:.74rem}.sidebtn,.record{font-size:.79rem;padding:9px}.kicker .meta{font-size:.76rem}}
 @media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{body>*{display:none!important}body>.printout{display:block!important;color:#111;background:white;white-space:pre-wrap;overflow-wrap:anywhere;font:11pt/1.55 system-ui}body,html{background:white!important;overflow:visible!important}@page{margin:18mm}}
+/* Course handout · CQU Blue, RGB 2 82 159 */
+:root{--paper:white;--ink:#0a2949;--blue:#02529f;--b:#02529f;--muted:#38536e;--soft:#526a81;--line:#cfdae5;--pale:#f2f7fb;--orange:#bc6018;--rust:#9a480c;--good:#106441;--book:Georgia,"Times New Roman","Songti SC",SimSun,serif;background:#fff}
+:focus-visible{outline:2px solid var(--blue)}header :focus-visible{outline-color:white}a:hover,.plain:hover,.textbtn:hover{color:#002954}
+header{background:var(--blue);color:#fff;border-bottom:none}header .wrap{height:76px}.mark{gap:15px;font:normal 1.38rem var(--book);color:white;letter-spacing:0}.univ{display:grid;text-align:center;line-height:1.17;gap:4px}.univ b{font:600 1.36rem/1.1 "Songti SC",SimSun,serif;letter-spacing:.22em;padding-left:.22em}.univ span{letter-spacing:.025em;font-size:.76rem}.course-id{border-left:1px solid #ffffff80;padding:4px 0 4px 15px}
+nav{gap:24px}nav button,.tools button,nav button[aria-current],nav button:hover,header .plain:hover,.tools button:hover,.tools .plain svg{color:white}nav button{font-weight:450;opacity:.84}nav button[aria-current],nav button:hover{opacity:1}nav button[aria-current]{font-weight:650}nav button[aria-current]:after{background:white;border-radius:0;height:4px;bottom:0}.tools .lang{border:0;border-left:1px solid #ffffff80;border-radius:0;padding:3px 0 3px 16px}.tools .lang:hover{background:none}.tools button:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{background:white;border:none}.hero .wrap{padding:30px 0 25px;border-bottom:1px solid var(--blue)}.hero h1{font:normal clamp(2.2rem,3.6vw,3.24rem)/1.12 var(--book);color:#063663;margin:6px 0 9px;letter-spacing:-.03em}.hero p{color:var(--muted);font-size:1.04rem}.hero .over{letter-spacing:.1em;font-size:.81rem;gap:8px;font-weight:650}.hero .over:before{display:none}.hero .over span{margin:0 5px;color:#7290ac}.art{width:36%;height:92%;right:0;bottom:0;mask-image:none;opacity:1}html:lang(zh) .hero h1{font-weight:600;letter-spacing:.04em}
+main.wrap{gap:42px;padding-top:28px;grid-template-columns:248px minmax(0,1fr)}aside{top:14px}.panel{box-shadow:none;border:0;border-radius:0}.lesson,.check{padding:0}.lesson+.check,.lesson+.lesson,.check+.lesson{margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}.lesson h2{font-size:1.85rem;letter-spacing:-.025em;margin-top:4px}.lesson h3,.check h3{line-height:1.35}.lead{max-width:80ch;color:var(--ink);font-size:1.02rem;line-height:1.58;margin:10px 0 18px}.kicker{font-size:.79rem;letter-spacing:.08em}.kicker i{border-radius:0;width:1px;height:14px;background:#97adc3}.kicker .meta{font-size:.88rem}.rail{border-top:3px solid var(--blue)}.railhead{padding:15px 0 0}.railhead h3{font:600 1.03rem/1.4 inherit;letter-spacing:0}.railtime{font-size:.875rem;color:var(--muted);margin:5px 0 14px}.progress{gap:3px;margin:0 0 6px}.progress div{height:3px;border-radius:0;background:#dce5ee}.steps{padding:0 0 8px;gap:0}.step,.step[aria-current],.step:hover{border-radius:0;color:var(--ink);padding:14px 8px 14px 0;border:0;border-bottom:1px solid #dce4ec;gap:9px;font-size:.96rem;background:white}.step:hover,.sidebtn:hover,.record:hover{background:#f4f8fc;color:var(--blue)}.step[aria-current]{color:var(--blue);box-shadow:inset 3px 0 var(--blue);background:#f2f7fc}.step .disc,.step[data-ok] .disc,.step[aria-current] .disc{border:0;box-shadow:none;color:inherit;background:none;border-radius:0;width:32px;font-size:1rem}.step:not(:last-child):after{display:none}.step small,.step[aria-current] small{font-size:.85rem;color:var(--muted);margin-top:4px}.row.sidebtn,.row.record{border:0;padding:11px 6px 11px 9px;color:var(--blue);font-size:.94rem}.sidefoot{font-size:.8rem;text-align:left;padding-left:9px}.record svg{color:var(--blue)}
+.sim,.formula,.tip,.callout,.feedback,.metric,.option,.tablebox,.stats,.range .value,textarea,input[type=text],.code,.code input[type=text],.seg,.seg button,.graphnode,.secondary,.btn,.iconbtn,code{border-radius:3px;box-shadow:none}
+.sim{background:white;border:1px solid #b9cbdc}.plot{padding:19px 22px 10px}.grapharea{gap:22px}.chart text{fill:#3d5770}.chart .dark{fill:var(--ink)}.chart .white{fill:white}.controls{padding:16px 22px;gap:23px;background:white}.stats{border:none;border-left:1px solid var(--line);border-radius:0;padding:6px 8px 6px 22px}.stat strong{font-size:1.78rem;font-weight:600}.legend{color:var(--ink)}.sw{border-radius:0}.sw.sig{border-top-style:dashed;border-color:var(--orange)}.range .value{color:var(--blue);background:white;border:1px solid #c5d3df;font-size:1rem}.range input{--track:linear-gradient(90deg,var(--blue) var(--w),#d2dce6 var(--w))}.tip,.callout,.formula{background:white;border:none;border-left:3px solid var(--blue);border-radius:0;color:var(--ink);padding:5px 16px}.tip{margin:20px 0;font-size:1rem}.tip svg{display:none}.callout{padding:10px 16px;background:#f4f8fc}.formula{background:#f4f8fc;font-size:1.15rem;padding:12px 16px;color:#093c69}.feedback{color:var(--ink);border:1px solid var(--line);background:white}.feedback.ok,.option.right{color:#164c36;border-color:#5e9578;background:#fff}.feedback.warn,.option.wrong{color:#8c3e11;border-color:#be784d;background:#fff}.option.active,.graphnode,.graphnode[data-ok],.option:hover,.secondary:hover,.iconbtn:hover{background:white;border-color:var(--blue);color:var(--blue)}.option.active{box-shadow:inset 3px 0 var(--blue)}.graphnode[data-ok]{background:var(--blue);color:white}.graphnode[data-ok] small{color:white}.option .disc{border-color:#bacbda;color:var(--blue)}.metric{background:white;border-top:2px solid var(--blue);border-bottom:1px solid var(--line);border-radius:0;padding:10px 4px}.btn{background:var(--blue);border-color:var(--blue)}.btn:enabled:hover{background:#003d77}.secondary{color:var(--blue);border-color:#a0b6cc}.secondary:hover{background:#f2f6fb}.seg{background:#fff;padding:0;gap:6px}.seg button{border:1px solid #b9cbdc;box-shadow:none}.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);box-shadow:none;color:white}.code{background:#f4f8fc;border:1px solid #c2d1df;color:var(--ink)}.code span,.code em,code{color:var(--blue)}code{background:#eff4f8}.code input[type=text]{color:var(--ink);background:#fff;border-color:#95aec5}.code input::placeholder{color:#59718a}tr.highlight{background:#eef5fb;color:#064c90}th{background:#f2f6fa;color:var(--ink)}.foot{color:var(--muted)}.foot button{color:var(--blue)}dialog{border-radius:5px}dialog::backdrop{background:#062a4e66;backdrop-filter:none}
+.block{margin-top:28px;border-top:1px solid var(--line);padding-top:24px}.block h3{font-size:1.27rem;line-height:1.38}.block h4{line-height:1.45}.block>p,.stack>p,.stack>li{line-height:1.68}.work{max-width:100%;min-width:0}.work p{color:#213f5d}.work .sub{font-size:.9rem;color:var(--muted);margin:7px 0}.responses{margin:12px 0 15px;display:grid;gap:0}.numeric{padding:11px 0;border-bottom:1px solid #e2e9ef;display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:12px;align-items:center}.numeric input{text-align:right;padding:8px 10px}.numeric input[aria-invalid=true]{border-color:var(--rust)}.numeric .answerMsg{grid-column:1/-1;font-size:.92rem;color:var(--muted)}.numeric .answerMsg:empty{display:none}.numeric .orange,.numeric .green{font-weight:600}.numeric input:focus{outline-offset:1px}.work summary,summary{color:var(--blue);line-height:1.48}.work summary:before,summary:before{min-width:12px}.work .opt{margin:20px 0 0;border-top:1px solid var(--line);padding-top:15px}.work .opt summary{font-size:1rem}.notebook{font-size:.99rem;line-height:1.55}.notebook textarea{font-size:1rem;font-weight:normal;min-height:85px}.outcome{display:block;margin-top:12px;color:var(--blue);font-size:.94rem;font-weight:550}.outcome:empty{display:none}.editor{display:grid;gap:10px;padding:17px;background:#f5f8fb;border:1px solid #c2d1df}.editor label{font-family:ui-monospace,Menlo,Consolas,monospace;display:grid;grid-template-columns:162px minmax(0,1fr);gap:8px;align-items:center;font-size:.94rem}.editor input[type=text]{padding:9px 12px;background:#fff;color:#083663;border-color:#acc1d2}.editor small{line-height:1.5}.editor .line{border-top:1px solid var(--line);padding-top:8px;overflow-wrap:anywhere}.stepcode{font: .9375rem/1.55 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}.inset{margin-top:18px;padding-left:16px;border-left:2px solid #adbed0}.paircols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.hintset{padding-left:20px}.hintset li+li{margin-top:10px}.sim+.work{margin-top:16px}.worksheet-head{font-size:.85rem;font-weight:600;letter-spacing:.045em;text-transform:uppercase;color:var(--blue)}.sim .plot .legend{margin-bottom:5px}.navnote{color:var(--soft);font-size:.88rem;text-align:right}.reviewlist li{padding:3px 0}.offpage{overflow-wrap:anywhere}.slotinfo{border-left:3px solid var(--blue);padding-left:14px}.slotinfo small{display:block}
+@media(max-width:1120px){main.wrap{gap:28px;grid-template-columns:224px minmax(0,1fr)}.step{gap:4px;font-size:.93rem}.step small{font-size:.8rem}.grapharea{gap:14px}.stats{padding-left:14px;padding-right:0}.plot{padding:15px}.hero .wrap{padding:25px 0}.mark{gap:10px}.course-id{font-size:1.16rem;padding-left:11px}.univ span{font-size:.68rem}.controls{gap:17px}.tools .lang{padding-left:10px}}
+@media(max-width:910px){main.wrap{grid-template-columns:minmax(0,1fr);padding-top:15px;gap:22px}.rail{border:0}.railhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px 9px}.railhead h3,.progress{display:none}.railtime{margin:0;order:-1}.steps{gap:0;padding:0}.step,.step[aria-current],.step:hover{padding:10px 6px;box-shadow:none;border:0;border-top:2px solid #cfdbe6;gap:2px;font-size:.9rem;text-align:left;justify-content:flex-start}.step[aria-current]{border-top-color:var(--blue)}.step .disc,.step[aria-current] .disc,.step[data-ok] .disc{width:22px;font-size:.9rem}.railbottom{border-bottom:1px solid var(--line);border-top:none}.row.sidebtn,.row.record{font-size:.87rem;padding:9px 2px}.hero h1{font-size:2.12rem}.hero .wrap{padding:20px 0}.hero p{font-size:.97rem;max-width:65%}.art{width:33%;height:91%}.mark .course-id{display:none}header .wrap{height:65px}nav{gap:12px}.lesson h2{font-size:1.58rem}.stats{padding-left:12px}.stat strong{font-size:1.48rem}}
+@media(max-width:670px){header .wrap{height:auto;grid-template-rows:62px 44px}.mark .course-id{display:inline}.univ b{font-size:1.08rem}.univ span{font-size:.61rem}.step,.step[aria-current],.step:hover{padding:8px 2px;text-align:center;font-size:.84rem;align-items:center}.step .disc,.step[data-ok] .disc,.step[aria-current] .disc{font-size:.89rem;height:21px}.hero .wrap{padding:17px 0}.hero h1{font-size:clamp(1.75rem,7vw,2.25rem);margin:4px 0 7px}.hero p{max-width:100%;font-size:.94rem}.hero .over{font-size:.73rem}.art{display:none}.lesson h2{font-size:1.42rem}.lead{font-size:1rem}.plot{padding:12px 10px}.stats{border-left:0;border-top:1px solid var(--line);padding:12px 0 0;align-items:start}.stat{min-width:0;overflow-wrap:anywhere}.stat strong{font-size:1.19rem}.controls{padding:13px 15px}.numeric{grid-template-columns:minmax(0,1fr) 98px}.editor{padding:12px}.editor label,.paircols{grid-template-columns:minmax(0,1fr);gap:5px}.editor input[type=text],textarea,input[type=text]{font-size:1rem}.tablebox{font-size:.87rem}th,td{padding:10px}.grid2.nodes{gap:8px}.block{margin-top:22px;padding-top:20px}.step small{display:none}.grapharea{gap:0}.metric{padding:8px 2px}.navnote{text-align:left}.work .btn{max-width:100%}.formula{font-size:1rem}.legend{font-size:.82rem}.footnav{gap:8px}nav button{padding:0 4px}.graphnode{overflow-wrap:anywhere}}
+@media(max-width:385px){.tools{gap:4px}.course-id{font-size:1rem}.step,.step[aria-current],.step:hover{font-size:.77rem}.row.sidebtn,.row.record{font-size:.8rem}.railtime{font-size:.795rem}.step .disc{height:20px}.btn,.secondary{font-size:.9rem}.editor .stepcode{font-size:.79rem}}
+
+.notebook{display:block}.railhead h3{font-size:1.03rem;line-height:1.4;font-weight:600}.plain:hover{background:transparent}.tools .plain:hover{background:transparent;color:white}header .wrap{column-gap:12px}.step .disc{flex-shrink:0}.slotinfo{margin-bottom:22px}.sim .stat strong{overflow-wrap:anywhere}.editor input,.numeric input{width:100%;min-width:0}.stepcode,.editor,.formula,.callout,.notebook,.work>p,.inset p{overflow-wrap:anywhere}.work .opt .work h3{display:none}.work .opt .work h3+p{margin-top:0}.block+.footnav{margin-top:26px}.numeric .answerMsg:empty{margin:0}.notebook+.meta{display:block;font-size:.84rem;margin:6px 0 18px}.railtime{font-variant-numeric:tabular-nums}body{background:#fff}
+@media(min-width:911px) and (max-width:1000px){.tools .long{display:none}.mark{gap:9px}.course-id{padding-left:9px}.univ span{font-size:.63rem}nav{gap:15px}}
+@media(max-width:670px){.univ span{font-size:.55rem}.course-id{font-size:1rem}.tools{gap:6px}.tools .lang{font-size:.85rem}.mark{gap:7px}.railtime{font-size:.8rem}nav button{border-radius:0}.sim .stat strong{font-size:1.12rem}}
+@media(max-width:360px){.mark .course-id{display:none}}
+
+
 </style>
 </head>
 <body>
@@ -66,50 +87,38 @@ save:'<path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/>',
 activity:'<path d="M2 12h5l3-9 4 18 3-9h5"/>', print:'<path d="M6 9V3h12v6M6 18H2V9h20v9h-4m-12-4h12v7H6zM18 11h1"/>'
 };
 const icon=(k,n=19)=>`<svg class="i" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${icons[k]}</svg>`;
-const brand='<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#2e5bed"/><path stroke="white" stroke-width="3.1" stroke-linecap="round" d="M8 18v4m6-9v14M20 8v24m6-17v10m6-8v6"/></svg>';
 function rng(seed){return ()=>((seed=(1664525*seed+1013904223)>>>0)+.5)/4294967296}
 function skyline(){
- const rnd=rng(71),rand=()=>rnd()-.5;
- let s='<svg viewBox="0 0 720 196" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><pattern id="dot" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#7396d9" opacity=".48"/></pattern><linearGradient id="fade"><stop stop-color="black"/><stop offset=".38" stop-color="white"/></linearGradient><mask id="sky"><rect width="1100" height="196" fill="url(#fade)"/></mask></defs><g mask="url(#sky)"><path fill="url(#dot)" d="M0 0h1100v196H0z"/><circle cx="547" cy="85" r="43" fill="#ffb369"/>';
- for(let i=0;i<3;i++){
- let pts=[[0,157],[128,125],[180,146],[260,88],[335,140],[410,110],[478,124],[516,111],[546,127],[631,76],[735,129],[810,107],[1100,134]];
- let d='M0 200';
- for(let x=0;x<=1100;x+=3){let j=pts.findIndex(p=>p[0]>=x)||1,a=pts[j-1],b=pts[j],y=a[1]+(x-a[0])*(b[1]-a[1])/(b[0]-a[0]);y=143+(y-143)*(1-i*.21)+i*15+8*Math.sin(x/25+2*i)+4*Math.sin(x/9+i)+2*Math.sin(x/4)+rand()*5;d+='L'+x+' '+Math.round(y)}
- s+='<path d="'+d+'V204H0Z" fill="'+['#d0e0ff','#b2cefd','#8eb2f4'][i]+'"/>'}
- s+='<path fill="#658fe1" d="M0 190q90-22 120-18t79 7q26 6 80 1l63-6 34-1 31 1 50-5 23 2 45 9 56-9 47-2 95-15 94 14 100 24v19H0Z"/>';
- for(let i=0;i<165;i++){let x=130+rnd()*650,y=180+7*Math.sin(x/65)+5*rand(),h=6+rnd()*12;s+=`<path fill="#4e79d2" d="M${x|0} ${y|0}l4 -${h|0} 4 ${h|0}Z"/>`}
- s+='<path fill="#365eb7" d="M0 184l110 6 90-6 70 3 50-6 45-4 42-2 23-3 20 2 42-1 47 12 52-7 67 3 65-13 80 4 10 33H0Z"/>';
  function dish(x,y,k,rotation){
- let path=`<g transform="translate(${x} ${y}) scale(${k})" stroke="#173e94" stroke-width="2" stroke-linejoin="round"><path d="M-33 1l6-7h54l6 7zM-18-7l8-47h20l8 47z" fill="#365fb2"/><path d="M-13-7l7-42h7v42" fill="#97bbff"/><path d="M-29-5l23-53h13L29-5" fill="none" stroke-width="4"/><path d="M-23-17h46m-46-10h46m-43 0v10m8-10v10m23-10v10m8-10v10M-15-35h30" fill="none" stroke-width="1.5"/><rect x="-12" y="-62" width="24" height="17" rx="4" fill="#173e94"/><g transform="translate(0 -56) rotate(${rotation})"><path d="M-67-37 Q-7 42 67-37Z" fill="#6288d9"/><path d="M-67-37 Q-7 33 67-37Q0-24-67-37" fill="#2d59b3"/>`;
- for(let a=-60;a<=60;a+=12)path+=`<path d="M${a} -36Q${a*.82} -7 0 0" stroke="#93b5fa" fill="none" stroke-width="1.1"/>`;
- path+='<ellipse cx="0" cy="-37" rx="67" ry="13" fill="#e7efff"/><path d="M-66-37Q0-56 66-37Q0-31-66-37" fill="#a1bff6" stroke="none"/><path d="M-63-36Q0-27 63-36M-48-32L0-88l48 56M-17-26L0-88 8-34" fill="none" stroke-width="1.7"/><path d="M-7-80h14l-4-8h-6Z" fill="#244f9f"/><path d="M0-89v-8" stroke-width="3"/><circle cy="-98" r="3" fill="#ff873e" stroke-width="1"/></g></g>';return path}
- s+=dish(245,186,.47,-34)+dish(603,183,.56,-33)+dish(445,175,1.02,-35);
- s+='<g stroke="#3867d3" fill="none" stroke-linecap="round"><path stroke-dasharray="4 6" d="M100-14 376 32" opacity=".62"/><path d="M376 42q-7-5-4-12m-4 18q-12-9-6-24m-3 31q-18-15-8-36" stroke-width="2.5"/><path d="M55 78h66l5-6 5 13 5-7h10l7-18 7 33 6-49 6 62 7-38 8 15 5-5h30q15-12 29 0t28 0 28 0h22" stroke-width="1.5" opacity=".75"/></g></g></svg>';return s}
+ let path=`<g transform="translate(${x} ${y}) scale(${k})" stroke="#02529f" stroke-width="2" stroke-linejoin="round"><path d="M-33 1l6-7h54l6 7zM-18-7l8-47h20l8 47z" fill="#dbe9f7"/><path d="M-13-7l7-42h7v42" fill="#fff"/><path d="M-29-5l23-53h13L29-5" fill="none" stroke-width="4"/><path d="M-23-17h46m-46-10h46m-43 0v10m8-10v10m23-10v10m8-10v10M-15-35h30" fill="none" stroke-width="1.5"/><rect x="-12" y="-62" width="24" height="17" rx="4" fill="#02529f"/><g transform="translate(0 -56) rotate(${rotation})"><path d="M-67-37 Q-7 42 67-37Z" fill="#d1e3f4"/><path d="M-67-37 Q-7 33 67-37Q0-24-67-37" fill="#86b1d8"/>`;
+ for(let a=-60;a<=60;a+=12)path+=`<path d="M${a} -36Q${a*.82} -7 0 0" stroke="#02529f" fill="none" stroke-width="1.1"/>`;
+ path+='<ellipse cx="0" cy="-37" rx="67" ry="13" fill="#fff"/><path d="M-66-37Q0-56 66-37Q0-31-66-37" fill="#e7f0f9" stroke="none"/><path d="M-63-36Q0-27 63-36M-48-32L0-88l48 56M-17-26L0-88 8-34" fill="none" stroke-width="1.7"/><path d="M-7-80h14l-4-8h-6Z" fill="#02529f"/><path d="M0-89v-8" stroke-width="3"/><circle cy="-98" r="3" fill="#02529f" stroke-width="1"/></g></g>';return path}
+ return '<svg viewBox="0 0 440 196" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><g stroke="#02529f" fill="none"><path d="M26 183H440" stroke-opacity=".42"/><path d="M20 108H50l5-7 6 14 6-7h10l7-18 7 33 6-49 6 62 7-38 8 15 5-5h48" stroke-width="1.6"/><path d="M40 19L190 32" stroke-dasharray="4 6"/><path d="M200 42q-7-5-4-12m-4 18q-12-9-6-24m-3 31q-18-15-8-36" stroke-width="2"/></g>'+dish(270,183,1.09,-35)+dish(390,183,.49,-35)+'</svg>'}
 const art=skyline(),KEY='signalLab.cqu.7.v1';
-function fresh(){return {lang:'en',tab:0,where:[0,0],answer:[null,null,null,null],attempts:[[],[],[],[]],m:[{x:1.6,prior:10},{x:1.6,prior:10},{p:27,fp:1,fn:9},{x:2,sigma:2}],vote:null,reason:'',expression:'',runs:[],codeOK:false,cut:1.4,frozen:null,plan:null,ticket:null,ticketTries:[],ref:['','',''],ready:false}}
+function fresh(){return {version:2,notes:{},nums:{},prog:['','','','',''],commits:[],postvote:null,lang:'en',tab:0,where:[0,0],answer:[null,null,null,null],attempts:[[],[],[],[]],m:[{x:1.6,prior:10},{x:1.6,prior:10},{p:27,fp:1,fn:9},{x:2,sigma:2}],vote:null,reason:'',expression:'',runs:[],codeOK:false,cut:1.4,frozen:null,plan:null,ticket:null,ticketTries:[],ref:['','',''],ready:false}}
 let s=fresh(),stored=true;
-try{let data=localStorage.getItem(KEY);if(data)Object.assign(s,JSON.parse(data))}catch(e){stored=false}
+try{let data=localStorage.getItem(KEY);if(data){let old=JSON.parse(data);Object.assign(s,old);if(!old.version){s.prog[4]=s.expression;s.codeOK=false;s.ready=false;if(s.frozen!=null)s.commits.push(s.frozen)}}}catch(e){stored=false}
 const params=new URLSearchParams(location.search);if(['zh','en'].includes(params.get('lang')))s.lang=params.get('lang');
 const t=(a,b)=>s.lang==='zh'?b:a,idx=()=>s.where[s.tab],model=()=>s.m[s.where[0]],min=n=>n+t(' min',' 分钟'),letters='ABCD';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){stored=false}}
 let tid;function toast(txt){$('toast').textContent=txt;clearTimeout(tid);tid=setTimeout(()=>$('toast').textContent='',3000)}
 const normal=(x,mu=0,sd=1)=>Math.exp(-.5*((x-mu)/sd)**2)/(sd*Math.sqrt(2*Math.PI)),post=(x,prior=.1,sd=1)=>prior*normal(x,2)/(prior*normal(x,2)+(1-prior)*normal(x,0,sd)),xcut=(prior,q=.5)=>1+Math.log(q*(1-prior)/(prior*(1-q)))/2;
-const correct=[1,2,0,1],preOK=i=>s.answer[i]===correct[i],caseOK=i=>[s.vote!=null,s.codeOK,s.frozen!=null,s.ready][i],ok=(tab,i)=>tab?caseOK(i):preOK(i),count=tab=>[0,1,2,3].filter(i=>ok(tab,i)).length;
-function names(tab){return tab?t(['Make a prediction','Implement the rule','Set a threshold','Stress test'],['作出预测','实现决策规则','选择报警阈值','压力测试']):t(['Posterior probability','The MAP rule','Conditional risk','Decision regions'],['后验概率','最大后验准则','条件风险','决策区域'])}
+const correct=[1,2,0,1],preOK=i=>s.answer[i]===correct[i]&&checked('pre'+i)&&(i!==3||has('hypothesis')),caseOK=i=>[s.postvote!=null&&checked('recall')&&checked('audit')&&has('peer'),s.codeOK&&checked('debug')&&has('trace'),s.frozen!=null&&feasible()>=2&&has('forecast')&&has('transfer'),s.ready&&checked('gain')&&has('defense')][i],ok=(tab,i)=>tab?caseOK(i):preOK(i),count=tab=>[0,1,2,3].filter(i=>ok(tab,i)).length;
+function names(tab){return tab?t(['Debate the evidence','Implement the rule','Test a threshold','Stress test'],['预测与辩论','实现决策规则','检验报警阈值','压力测试']):t(['Posterior probability','The MAP rule','Conditional risk','Decision regions'],['后验概率','最大后验准则','条件风险','决策区域'])}
 function shortNames(tab){return tab?t(['Predict','Code','Tune','Test'],['预测','编程','调参','检验']):t(['Posterior','MAP','Risk','Regions'],['后验概率','MAP','风险','决策区域'])}
-function labels(tab){return tab?t(['Compare two policies','Test your function','Work within a budget','Defend your decision'],['比较两种策略','测试你的函数','满足资源约束','论证并反思']):t(['Update a prior','Choose a class','Price each error','Find the boundaries'],['用证据更新先验','选出最可能的类别','权衡两种错误的代价','寻找判决边界'])}
-const times=[[4,3,5,3],[10,20,25,35]];
+function labels(tab){return tab?t(['Compare two policies','Build the detector','Work within a budget','Defend your decision'],['比较两种策略','编写并测试检测器','满足资源约束','论证并反思']):t(['Update a prior','Choose a class','Price each error','Find the boundaries'],['用证据更新先验','选出最可能的类别','权衡两种错误的代价','寻找判决边界'])}
+const times=[[9,9,12,10],[15,30,20,25]];
 const button=(caption,action,cls='btn',extra='')=>`<button class="${cls}" data-act="${action}" ${extra}>${caption}</button>`,link=(i,tab=0,title=names(tab)[i])=>button(title,'go:'+tab+':'+i,'textbtn');
 function rail(){
  let b=s.tab,n=count(b);
- $('side').innerHTML=`<div class="panel rail"><div class="railhead"><div class="row spread"><h3>${b?t('Case study','课堂案例'):t('Lesson path','学习路径')}</h3><span class="small">${n} / 4</span></div><div class="progress">${[0,1,2,3].map(i=>'<div class="'+(ok(b,i)?'done':'')+'"></div>').join('')}</div></div><div class="steps">${names(b).map((a,i)=>button(`<span class="disc">${ok(b,i)?icon('tick',17):i+1}</span><span class="full">${a}<small>${labels(b)[i]}</small></span><span class="short">${shortNames(b)[i]}</span>`,'go:'+b+':'+i,'step',(i===idx()?'aria-current="step" ':'')+(ok(b,i)?'data-ok ':'')+'aria-label="'+a+(ok(b,i)?t(' completed',' 已完成'):'')+'"')).join('')}</div><div class="railbottom">${button(icon('map')+t('Knowledge map','知识图谱'),'modal:map','row sidebtn')}${button(icon('log')+t('Learning record','学习记录'),'modal:record','row record')}</div></div><div class="sidefoot">${stored?t('Progress saved on this device','进度保存在本机'):t('This session only · export to keep','仅本次有效，请导出记录')}</div>`
+ $('side').innerHTML=`<div class="panel rail"><div class="railhead"><div class="row spread"><h3>${b?t('Case study','课堂案例'):t('Lesson path','学习路径')}</h3><span class="small">${n} / 4</span></div><div class="railtime">${b?t('2 × 45 min · Case study','课堂实践 · 2 × 45 分钟'):t('40 min + 20 min optional','核心 40 分钟 · 选做 20 分钟')}</div><div class="progress">${[0,1,2,3].map(i=>'<div class="'+(ok(b,i)?'done':'')+'"></div>').join('')}</div></div><div class="steps">${names(b).map((a,i)=>button(`<span class="disc">${ok(b,i)?icon('tick',17):i+1}</span><span class="full">${a}<small>${labels(b)[i]}</small></span><span class="short">${shortNames(b)[i]}</span>`,'go:'+b+':'+i,'step',(i===idx()?'aria-current="step" ':'')+(ok(b,i)?'data-ok ':'')+'aria-label="'+a+(ok(b,i)?t(' completed',' 已完成'):'')+'"')).join('')}</div><div class="railbottom">${button(icon('map')+t('Knowledge map','知识图谱'),'modal:map','row sidebtn')}${button(icon('log')+t('Learning record','学习记录'),'modal:record','row record')}</div></div><div class="sidefoot">${stored?t('Progress saved on this device','进度保存在本机'):t('This session only · export to keep','仅本次有效，请导出记录')}</div>`
 }
 function render(){
  document.documentElement.lang=t('en','zh');document.title=t('Signal Lab · Bayesian decision theory','Signal Lab · 贝叶斯决策理论');
  const lang=t('中文','English'),guide=t('Teaching guide','教学指南');
- $('header').innerHTML=`<div class="wrap"><div class="row mark">${brand}Signal Lab</div><nav aria-label="${t('Lesson mode','学习模式')}">${[t('Before class','课前自主学习'),t('In class','课堂实践')].map((v,i)=>button(icon(i?'lab':'book',20)+v,'tab:'+i,'',s.tab===i?'aria-current="page"':'')).join('')}</nav><div class="row tools">${button(icon('guide',21)+'<span class="long">'+guide+'</span>','modal:guide','plain','aria-label="'+guide+'" title="'+guide+'"')}${button(icon('globe',17)+lang,'lang','row lang')}</div></div>`;
+ $('header').innerHTML=`<div class="wrap"><div class="row mark"><span class="univ"><b>重庆大学</b><span>CHONGQING UNIVERSITY</span></span><span class="course-id">Signal Lab</span></div><nav aria-label="${t('Lesson mode','学习模式')}">${[t('Before class','课前自主学习'),t('In class','课堂实践')].map((v,i)=>button(icon(i?'lab':'book',20)+v,'tab:'+i,'',s.tab===i?'aria-current="page"':'')).join('')}</nav><div class="row tools">${button(icon('guide',21)+'<span class="long">'+guide+'</span>','modal:guide','plain','aria-label="'+guide+'" title="'+guide+'"')}${button(icon('globe',17)+lang,'lang','row lang')}</div></div>`;
  $('banner').innerHTML=`<div class="wrap"><div class="art">${art}</div><div class="over">${t('Pattern recognition <span>/</span> Lesson 07','模式识别 <span>/</span> 第 07 讲')}</div><h1>${s.tab?t('The beacon challenge','山地信标搜救挑战'):t('Bayesian decision theory','贝叶斯决策理论')}</h1><p>${s.tab?t('Design a detector for a rescue team with limited capacity.','为复核能力有限的山地救援队设计信标检测器。'):t('When should a receiver raise an alarm for a weak signal?','接收机捕捉到微弱信号时，何时应该报警？')}</p></div>`;
- rail();$('content').innerHTML=(s.tab?casePage():prePage())+navigation();
+ rail();$('content').innerHTML=(s.tab?casePage():prePage()+practice(idx()))+navigation();
  $('footer').innerHTML=`<div class="row spread flow small"><span>${t('Chongqing University · Pattern Recognition · Teaching prototype','重庆大学 · 模式识别 · 教学原型')}</span><div class="row gap">${button(t('Sources & model','来源与模型'),'modal:sources','')}${button(t('Reset progress','重置进度'),'modal:reset','')}</div></div>`;paint();save()
 }
 function go(b,i){if($('modal').open)$('modal').close();s.tab=b;s.where[b]=i;render();window.scrollTo(0,0)}
@@ -144,11 +153,11 @@ function prePage(){
  return `<article class="panel lesson">${head(title,lead,true)}<div class="sim"><div class="plot">${lg}<div class="grapharea"><div class="grow" id="chartbox"><svg class="chart drag" id="plot" role="img" aria-label="${title}"></svg></div><div class="stats" id="stats" aria-live="polite"></div></div></div><div class="controls">${controls}</div></div><div id="insight"></div><div id="explain"></div></article><article class="panel check" id="quiz">${quiz()}</article>`
 }
 function graph(el,{lo,hi,top,v,curves,ticks,yTicks,axis,tag,regions=[],step=0,k='x',cuts=[],unit='',areas=true}){
- const W=Math.max(240,el.parentNode.clientWidth),H=W<400?218:254,L=40,R=W-15,T=45,B=H-44,blue='#3062ef',org='#ef782a',X=x=>L+(R-L)*(x-lo)/(hi-lo),Y=y=>B-(B-T)*y/top;
+ const W=Math.max(240,el.parentNode.clientWidth),H=W<400?218:254,L=40,R=W-15,T=45,B=H-44,blue='#02529f',org='#bc6018',X=x=>L+(R-L)*(x-lo)/(hi-lo),Y=y=>B-(B-T)*y/top;
  el.setAttribute('viewBox','0 0 '+W+' '+H);el.setAttribute('height',H);Object.assign(el.dataset,{lo,hi,l:L,r:R,w:W,k});
  const textAt=(x,y,a,c='',align='middle')=>`<text class="${c}" text-anchor="${align}" x="${x}" y="${y}">${a}</text>`;
  const line=(a,b,c,d,col='#dce4f2',w=1,dash='')=>`<path d="M${a} ${b}L${c} ${d}" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="'+dash+'"':''}/>`;
- let z='<defs>'+[blue,org].map((c,i)=>`<linearGradient id="gr${i}" x2="0" y2="1"><stop stop-color="${c}" stop-opacity=".29"/><stop offset="1" stop-color="${c}" stop-opacity=".055"/></linearGradient>`).join('')+'</defs>';
+ let z='';
  for(let [a,b] of regions)z+=`<rect x="${X(a)}" y="${T-7}" width="${X(b)-X(a)}" height="${B-T+7}" fill="#ffdeba" opacity=".45"/>`;
  yTicks.forEach(y=>z+=line(L,Y(y),R,Y(y),'#d7e0ef',1,'4 4')+textAt(L-9,Y(y)+4,y+unit,'','end'));
  ticks.forEach(x=>z+=line(X(x),T,X(x),B,'#e7edf6')+textAt(X(x),B+21,x));
@@ -157,8 +166,8 @@ function graph(el,{lo,hi,top,v,curves,ticks,yTicks,axis,tag,regions=[],step=0,k=
  curves.forEach((fn,i)=>{
  let d='',col=[blue,org][i];
  for(let n=0;n<=260;n++){let x=lo+(hi-lo)*n/260;d+=(n?'L':'M')+fix(X(x),1)+' '+fix(Y(fn(x)),2)}
- if(areas)z+='<path d="'+d+'V'+B+'H'+L+'Z" fill="url(#gr'+i+')"/>';
- z+='<path d="'+d+'" stroke="'+col+'" stroke-width="2.8" stroke-linecap="round" fill="none"/>';
+ if(areas)z+='<path d="'+d+'V'+B+'H'+L+'Z" fill="'+col+'" fill-opacity=".075"/>';
+ z+='<path d="'+d+'" stroke="'+col+'" stroke-width="2.6" '+(i?'stroke-dasharray="7 4"':'')+' stroke-linecap="round"  fill="none"/>';
  });
  const x=X(v),w=Math.max(68,tag.length*7.7+15),cx=clamp(x,w/2+1,W-w/2-1);
  z+=line(x,31,x,B,'#1b345a',1.6,'4 4')+`<rect x="${cx-w/2}" y="3" width="${w}" height="26" rx="7" fill="#182e52"/>`+textAt(cx,20,tag,'white');
@@ -221,7 +230,7 @@ function options(choices,act,active,correct=-1){return '<div class="options">'+c
 function feedback(hit,txt,okTitle=t('Correct','回答正确'),badTitle=t('Try again','再试一次')){return '<div class="feedback '+(hit?'ok':'warn')+'" role="status"><b>'+(hit?okTitle:badTitle)+'</b>'+txt+'</div>'}
 function quiz(){
  let i=idx(),[q,o,f]=quizzes()[i],a=s.answer[i],n=s.attempts[i].length;
- return '<div class="row spread"><div class="kicker">'+icon('check')+t('Check your understanding','即时自测')+'</div><span class="meta">'+(n?t(n+' attempt'+(n===1?'':'s'),'已尝试 '+n+' 次'):'')+'</span></div><h3>'+q+'</h3>'+options(o,'quiz',a,correct[i])+(a==null?'':feedback(preOK(i),f[a]+(n>1&&!preOK(i)?'<br>'+button(t('Review the derivation','回看推导'),'derive','textbtn'):'')))
+ return '<div class="row spread"><div class="kicker">'+icon('check')+t('Check your understanding','即时自测')+'</div><span class="meta">'+(n?t(n+' attempt'+(n===1?'':'s'),'已尝试 '+n+' 次'):'')+'</span></div><h3>'+q+'</h3>'+options(o,'quiz',a,correct[i])+(a==null?'':feedback(a===correct[i],f[a]+(n>1&&a!==correct[i]?'<br>'+button(t('Review the derivation','回看推导'),'derive','textbtn'):'')))
 }
 
 // Each batch contains 200 signals and 1,800 noise windows. Shuffle before use.
@@ -235,7 +244,7 @@ function batch(seed,sd){
  for(let j=data.length-1;j>0;j--){let h=Math.floor(rand()*(j+1));[data[j],data[h]]=[data[h],data[j]]}
  return data
 }
-const day=batch(71023,1),night=batch(71024,2);
+const day=batch(71023,1),night=batch(71024,2),held=batch(71025,1);
 function score(data,decide){
  let tp=0,fp=0;
  data.forEach(d=>{if(decide(d)){if(d.y)tp++;else fp++}});
@@ -251,15 +260,10 @@ function results(names,stats,hi=-1){return table([t('Rule','规则'),totalName()
 const caseIntro=()=>'<div class="grid3">'+metric(t('Signal prior','信号先验'),'10%')+metric(t('False alarm cost','虚警代价'),'1')+metric(t('Miss cost','漏检代价'),'9')+'</div>';
 function casePage(){
  let i=idx(),v=s.vote;
- if(i===0){
- const prediction=t(['MAP has higher accuracy and lower loss.','Minimum risk has lower accuracy and lower loss.','Both rules make the same decisions.'],['MAP 准确率更高，损失更低。','最小风险准则的准确率和损失都更低。','两个准则作出相同的决策。']);
- return '<article class="panel lesson">'+head(t('Would you trust the accuracy report?','你会相信这份准确率报告吗？'),t('A mountain rescue desk screens 2,000 radio windows per shift. An alert triggers a human review. A missed beacon delays a search. The day team wants the most accurate detector. Do you agree?','山地救援值班台每班筛查 2,000 个无线电时间窗。报警会触发人工复核，漏检会延迟搜救。白班组想选准确率最高的检测器。你同意吗？'))+caseIntro()+'<p class="small top">'+t('Simulated day shift · 200 beacon windows, 1,800 noise windows. Each window counts once. '+zero()+' Ignore capacity for now.','模拟白班数据包含 200 个信标窗和 1,800 个噪声窗。每窗独立计损，正确决策无代价。暂不考虑复核上限。')+'</p>'+details(t('Review the receiver model','查看接收机模型'),'<p>'+t('During the day, x | N ∼ 𝒩(0, 1) and x | S ∼ 𝒩(2, 1). Use the given 10% prior. MAP minimizes expected errors. The competing rule minimizes expected loss for each window. The same receiver feeds both rules.','白天 x | N ∼ 𝒩(0, 1)，x | S ∼ 𝒩(2, 1)，先验为 10%。MAP 最小化预期误判次数，另一条规则最小化每个时间窗的期望损失。两者使用相同接收机。')+'</p>'+formula('L = FP + 9 × FN'))+
- '<div class="divide stack"><h3>'+t('Predict the result before seeing the labels','查看标签前，先预测结果')+'</h3><p class="small">'+t('Make an individual prediction, then compare reasoning with a partner. Your first vote is saved without a grade.','独立预测，再与同伴比较理由。系统记录第一次投票，不计正误分。')+'</p>'+(v==null?'<label><textarea data-field="reason" placeholder="'+t('Optional · Which errors will change, and why?','可选 · 你认为哪种错误会变化？为什么？')+'" aria-label="'+t('Initial reasoning','初始理由')+'">'+safe(s.reason)+'</textarea></label>'+options(prediction,'vote',null):'<div class="callout">'+t('Your prediction · ','你的预测 · ')+prediction[v]+(s.reason?'<br>'+safe(s.reason):'')+'</div><h3>'+t('Day shift results','白班结果')+'</h3>'+results(['MAP',t('Minimum risk','最小风险'),t('Always quiet','始终静默')],[mapDay,bayesDay,score(day,()=>false)],1)+feedback(true,t('The minimum-risk rule accepts '+(bayesDay.fp-mapDay.fp)+' extra false alarms to prevent '+(mapDay.fn-bayesDay.fn)+' misses. The net saving is '+(mapDay.loss-bayesDay.loss)+' loss units. Which rule would staff prefer if reviews were limited?','最小风险规则多产生 '+(bayesDay.fp-mapDay.fp)+' 次虚警，少漏检 '+(mapDay.fn-bayesDay.fn)+' 次，净减少 '+(mapDay.loss-bayesDay.loss)+' 个损失单位。若复核能力有限，值班员会支持哪条规则？'),v===1?t('Your prediction holds on this sample','本批数据支持你的预测'):t('The data challenge your prediction','数据对你的预测提出了挑战'))+csvBtn(false))+'</div></article>'
- }
- if(i===1)return '<article class="panel lesson">'+head(t('Write the decision rule','实现最小风险规则'),t('Implement the posterior cutoff for any positive pair of error costs. The receiver supplies a calibrated probability p. Your function decides whether to alert.','为任意一对正的错误代价实现后验概率阈值。接收机给出校准后的概率 p，你的函数负责决定是否报警。'))+
- '<div class="stack"><p>'+t('Use <code>fp</code> for the cost of a false alarm and <code>fn</code> for the cost of a miss. '+zero()+' At equal risk, alert.','用 <code>fp</code> 表示虚警代价，<code>fn</code> 表示漏检代价。正确决策无代价，风险相等时报警。')+'</p><div class="code"><span>def</span> <em>alert</em>(p, fp, fn):<div class="row flow" style="padding-left:1.65em"><span>cutoff =</span><input type="text" id="expr" data-field="expression" maxlength="120" spellcheck="false" autocomplete="off" aria-label="'+t('Cutoff expression','阈值表达式')+'" value="'+safe(s.expression)+'" placeholder="'+t('Enter an expression','填写表达式')+'"></div><div style="padding-left:1.65em"><span>return</span> p &gt;= cutoff</div></div><p class="small">'+t('Expression only. Use fp, fn, numbers, parentheses and + − * /. The built-in arithmetic evaluator runs your expression locally.','仅填写表达式。可使用 fp、fn、数字、括号和 + − * /。内置算术解释器在本机执行。')+'</p><div class="row flow">'+button(icon('code')+t('Run tests','运行测试'),'run')+button(t('Show a hint','给我提示'),'hint','secondary')+'</div><div id="hint"></div><div aria-live="polite" id="tests">'+(s.runs.length&&s.runs.at(-1).expr===s.expression?testView():'')+'</div></div></article>';
+ if(i===0)return debate();
+ if(i===1)return coding();
  if(i===2)return '<article class="panel lesson">'+head(t('Only 200 reviews are available','本班最多只能复核 200 次'),t('Set one score cutoff for the day shift. Minimize observed loss while staying within the review limit. Compare at least two feasible settings before you commit.','为白班选择一个读数阈值。在满足复核上限的条件下尽可能降低实测损失。提交前，请比较至少两个可行阈值。'))+
- '<div class="stack"><div class="callout small">'+t('Batch decisions · Alert when x ≥ c. Total loss = FP + 9 × FN. The original rule needs '+bayesDay.total+' reviews. Staff can inspect only 200.','批量决策 · x ≥ c 时报警。总损失 = FP + 9 × FN。原最小风险规则需要 '+bayesDay.total+' 次复核，值班员最多处理 200 次。')+'</div><div class="sim"><div class="plot">'+legend(t('False alarm loss','虚警损失'),t('Miss loss','漏检损失'))+'<svg id="plot" class="chart drag" role="img" aria-label="'+t('Day loss by score cutoff','白班损失随读数阈值变化')+'"></svg></div><div class="controls">'+range('cut',t('Score cutoff c','读数阈值 c'),0,4,.025,s.cut,fix(s.cut,3))+'</div></div><div id="policy"></div><div class="row flow">'+button(t('Save comparison','记录此方案'),'compare','secondary')+button(s.frozen==null?t('Commit to this cutoff','锁定这一阈值'):t('Replace committed cutoff','更新锁定值'),'freeze','btn','id="freeze"')+'</div><div id="comparisons">'+comparisons()+'</div><div id="frozen">'+frozenNote()+'</div>'+details(t('How do the counts translate into loss?','怎样从混淆矩阵计算损失？'),'<div id="matrix"></div>')+csvBtn(false)+'</div></article>';
+ '<div class="stack">'+session(t('Period 2 · 45–65 min','第二学时 · 45–65 分钟'),t('Compare 8 min · Forecast 4 min · Validate and critique 8 min','比较方案 8 分钟 · 作出预测 4 分钟 · 验证与反思 8 分钟'))+'<div class="callout small">'+t('Batch decisions · Alert when x ≥ c. Total loss = FP + 9 × FN. The original rule needs '+bayesDay.total+' reviews. Staff can inspect only 200.','批量决策 · x ≥ c 时报警。总损失 = FP + 9 × FN。原最小风险规则需要 '+bayesDay.total+' 次复核，值班员最多处理 200 次。')+'</div><div class="sim"><div class="plot">'+legend(t('False alarm loss','虚警损失'),t('Miss loss','漏检损失'))+'<svg id="plot" class="chart drag" role="img" aria-label="'+t('Day loss by score cutoff','白班损失随读数阈值变化')+'"></svg></div><div class="controls">'+range('cut',t('Score cutoff c','读数阈值 c'),0,4,.025,s.cut,fix(s.cut,3))+'</div></div><div id="policy"></div><div class="row flow">'+button(t('Save comparison','记录此方案'),'compare','secondary')+'</div><div id="comparisons">'+comparisons()+'</div><div id="forecast">'+forecastBox()+'</div><div class="row flow">'+button(s.frozen==null?t('Commit and reveal validation','锁定并查看验证结果'):t('Replace committed cutoff','更新锁定值'),'freeze','btn','id="freeze"')+'</div><div id="precommit" role="status"></div><div id="frozen">'+frozenNote()+'</div>'+details(t('How do the counts translate into loss?','怎样从混淆矩阵计算损失？'),'<div id="matrix"></div>')+csvBtn(false)+'</div></article>';
  return stressPage()
 }
 function policy(){
@@ -269,12 +273,14 @@ function policy(){
  $('freeze').disabled=!within;
  $('matrix').innerHTML=table([t('Action / truth','行动 / 真值'),noise(),signal()],[[alarm(),'FP · '+r.fp,'TP · '+r.tp],[quiet(),'TN · '+r.tn,'FN · '+r.fn]])+formula('L = '+r.fp+' + 9 × '+r.fn+' = '+r.loss+' &nbsp; · &nbsp; L / 2000 = '+fix(r.loss/2000,4))
 }
+function forecastBox(){return s.frozen==null?peerQuestion('forecast'):has('forecast')?'':peerQuestion('forecast')+para(t('The results are already visible. Mark this explanation as retrospective.','结果已揭晓，请注明这是事后解释。'))}
 function comparisons(){
- let a=s.saved||[];if(!a.length)return '';
- return results(a.map(c=>button('c = '+fix(c,3),'recall:'+c,'textbtn')),a.map(at))+'<div class="small half">'+t('Select a cutoff to restore it. The last four comparisons are kept.','点击阈值即可恢复。保留最近四个比较方案。')+'</div>'
+ let a=s.saved||[],n=feasible();
+ let label=para(t('Distinct feasible cutoffs saved · '+n+' / 2 or more','已保存可行阈值 '+n+' 个，至少比较 2 个。'));if(!a.length)return label;
+ return label+results(a.map(c=>button('c = '+fix(c,3),'recall:'+c,'textbtn')),a.map(at))+'<div class="small half">'+t('Select a cutoff to restore it. The last four comparisons are kept.','点击阈值即可恢复。保留最近四个比较方案。')+'</div>'
 }
 function frozenNote(){if(s.frozen==null)return '';
- let r=at(s.frozen);return feedback(true,t('Your rule uses '+r.total+' reviews. The lowest feasible loss among the 161 slider settings is '+best.loss+' at c = '+fix(best.x,3)+'. Your gap is '+(r.loss-best.loss)+'. Could this be sampling noise?','该规则使用 '+r.total+' 个名额。在滑块提供的 161 个阈值中，满足约束的最低损失为 '+best.loss+'，对应 c = '+fix(best.x,3)+'。你的差距为 '+(r.loss-best.loss)+'。这个差距是否可能来自抽样波动？'),t('Committed · c = ','已锁定 · c = ')+fix(s.frozen,3))}
+ let r=at(s.frozen);return feedback(true,t('Your rule uses '+r.total+' reviews. The lowest feasible loss among the 161 slider settings is '+best.loss+' at c = '+fix(best.x,3)+'. Your gap is '+(r.loss-best.loss)+'. Could this be sampling noise?','该规则使用 '+r.total+' 个名额。在滑块提供的 161 个阈值中，满足约束的最低损失为 '+best.loss+'，对应 c = '+fix(best.x,3)+'。你的差距为 '+(r.loss-best.loss)+'。这个差距是否可能来自抽样波动？'),t('Committed · c = ','已锁定 · c = ')+fix(s.frozen,3))+validateShift()}
 
 function planNames(){return t(['Keep the day cutoff','Review the 200 highest scores','Rank by expected loss saved','Use the 10% posterior cutoff'],['沿用白班阈值','复核读数最高的 200 个窗','按期望减损排序','采用 10% 后验阈值'])}
 function exitBox(){
@@ -284,50 +290,227 @@ function exitBox(){
 const refQs=()=>t(['Which rule would you deploy? Cite night loss and review counts for two choices.','Why might x = 5 be less useful than x = 2? Relate this to the day rule.','Who bears the cost of a miss? Challenge one assumption and propose a test that could overturn your decision.'],['你会部署哪条规则？引用两个方案的夜班损失与复核数。','为什么 x = 5 可能不如 x = 2 有用？这对白班规则意味着什么？','谁在承担漏检的代价？质疑一个假设，并提出可以推翻你决策的验证方案。']);
 function stressPage(){
  let html='<article class="panel lesson">'+head(t('Interference after dark','夜间干扰来了'),t('The noise standard deviation doubles from 1 to 2. Beacon scores still follow 𝒩(2, 1). The prior, costs and 200-review limit stay fixed. You can rank the full batch before dispatch.','噪声标准差从 1 增至 2。信标读数仍服从 𝒩(2, 1)。先验、代价和 200 次复核上限不变。派单前可以对整批时间窗排序。'));
- if(s.frozen==null)return html+'<div class="callout stack"><h3>'+t('Bring a day rule to the test','先带来一条白班规则')+'</h3><p>'+t('Commit to a cutoff before the night labels are revealed. You can go directly to the threshold experiment.','揭示夜班标签之前需要先锁定白班阈值。可以直接进入阈值实验。')+'</p>'+button(t('Set a threshold','选择报警阈值'),'go:1:2')+'</div></article>';
+ if(s.frozen==null)return html+'<div class="callout stack"><h3>'+t('Bring a day rule to the test','先带来一条白班规则')+'</h3><p>'+t('Commit to a cutoff before the night labels are revealed. You can go directly to the threshold experiment.','揭示夜班标签之前需要先锁定白班阈值。可以直接进入阈值实验。')+'</p>'+button(t('Test a threshold','检验报警阈值'),'go:1:2')+'</div></article>';
  let plans=planNames(),r=nightScores();
- html+='<div class="stack"><div class="callout">'+t('Day rule · Alert if x ≥ ','白班规则 · 当 x ≥ ')+fix(s.frozen,3)+t('. A night posterior uses the new noise model. Choose your plan before opening the labels.',' 时报警。夜班后验概率使用新噪声模型。查看标签前，请选择方案。')+'</div><p>'+t('For one review, the expected saving is the risk of silence minus the risk of an alarm. Derive it in terms of p. Which windows deserve scarce slots?','复核一个窗带来的期望减损，等于静默风险减去报警风险。试着用 p 表示它。有限的名额应该留给哪些窗？')+'</p>';
+ html+='<div class="stack">'+session(t('Period 2 · 65–90 min','第二学时 · 65–90 分钟'),t('Compute savings 5 min · Test a policy 6 min · Cross-examine 5 min · Individual memo and exit 9 min','计算减损 5 分钟 · 检验策略 6 分钟 · 交叉质询 5 分钟 · 个人备忘录与离堂题 9 分钟'))+'<div class="callout">'+t('Day rule · Alert if x ≥ ','白班规则 · 当 x ≥ ')+fix(s.frozen,3)+t('. A night posterior uses the new noise model. Check the saving calculation, then choose your plan to open the labels.',' 时报警。夜班后验概率使用新噪声模型。请先核对减损计算，再选择方案以查看标签。')+'</div><p>'+t('For one review, the expected saving is the risk of silence minus the risk of an alarm. Derive it in terms of p. Which windows deserve scarce slots?','复核一个窗带来的期望减损，等于静默风险减去报警风险。试着用 p 表示它。有限的名额应该留给哪些窗？')+'</p>';
+ html+=sheet('gain')+'<h3>'+t('Commit to a night policy','选择夜班方案')+'</h3>';
  if(s.plan==null)return html+options(plans,'plan',null)+details(t('Define the four policies precisely','四个方案如何执行？'),'<ol>'+t(['Alarm at or above the committed score, even if it exceeds capacity.','Review the largest 200 raw scores.','Review up to 200 windows with the largest positive expected savings.','Review every window with updated p ≥ 0.10, even if it exceeds capacity.'],['按锁定的读数阈值报警，可能超出容量。','仅复核读数最大的 200 个窗。','选择期望减损为正且最大的至多 200 个窗。','复核夜间后验概率不低于 0.10 的所有窗，可能超出容量。']).map(x=>'<li>'+x+'</li>').join('')+'</ol>')+'</div></article>';
  let note=t(['A fixed score cutoff can overflow the queue when the noise distribution widens. Inspect your actual review count.','A high score can fall in the noise tail. Ordering by x wastes some of the 200 slots.','Every review costs one slot. Swapping a smaller positive saving for a larger one improves expected loss.','The unconstrained optimum can ask for too many reviews. Compare the last two rows.'],['噪声分布变宽，固定分数阈值可能使队列溢出。检查实际复核数。','过高的分数可能落在噪声占优的尾部。仅按分数排序会浪费部分名额。','每次复核占一个名额。如果以更大的期望减损替代较小的减损，就能降低期望损失。','无约束最优规则可能需要过多复核。比较最后两行。'])[s.plan];
- return html+'<h3>'+t('Night shift · 2,000 new windows','夜班 · 2,000 个新时间窗')+'</h3>'+results(plans,r,s.plan)+feedback(s.plan===2,note,t('Your policy respects capacity','你的方案满足容量约束'),t('Reconsider your choice','重新审视你的方案'))+
+ return html+'<p>'+safe(plans[s.plan])+'</p><h3 id="nightresult">'+t('Night shift · 2,000 new windows','夜班 · 2,000 个新时间窗')+'</h3>'+results(plans,r,s.plan)+feedback(s.plan===2,note,t('Your policy respects capacity','你的方案满足容量约束'),t('Reconsider your choice','重新审视你的方案'))+
  '<div class="grid2 nodes">'+[2,5].map(x=>metric('x = '+x+' · P(S | x)',pct(post(x,.1,2),2),x===2?'blue':'orange')).join('')+'</div>'+
  details(t('Why rank by expected loss saved?','为什么按期望减损排序？'),formula('Δ = 9p − (1 − p) = 10p − 1')+'<p>'+t('Take at most 200 windows with the largest positive Δ. Under additive losses and equal review effort, this minimizes model-expected loss conditional on this batch of scores. It need not win on every realized batch. The night likelihood ratio peaks at x = 8/3 and decreases beyond it.','按 Δ 从高到低选择至多 200 个 Δ 为正的窗。在损失可加、复核工作量相同的条件下，这样可使给定本批读数时的模型期望损失最小。它不保证每批实测损失都最低。夜班似然比在 x = 8/3 达到峰值后下降。')+'</p><p>'+t('This experiment assumes a known noise model, calibrated posteriors and the ability to wait for a full batch. A live rescue desk may violate all three.','本实验假设噪声模型已知、后验概率校准良好，并能等待整批数据到齐。实际值班中，这三个假设都可能不成立。')+'</p>')+
  '<div class="row flow">'+csvBtn(true)+link(3,0,t('Review decision regions','回顾决策区域'))+'</div></div></article>'+
- '<article class="panel lesson stack"><div class="kicker">'+icon('log')+t('Decision memo','决策备忘录')+'</div><h2>'+t('Defend a policy','为你的方案辩护')+'</h2><p class="muted">'+t('Compare your position with a partner. A classmate should be able to challenge your evidence. Open responses are for human review.','与同伴比较立场，让对方质疑你的证据。开放回答交由同伴或教师评价。')+'</p>'+refQs().map((v,j)=>'<label><b>'+(j+1)+'. '+v+'</b><textarea data-field="ref'+j+'" placeholder="'+t('Write your reasoning…','写下你的论证…')+'">'+safe(s.ref[j])+'</textarea></label>').join('')+'<section class="divide" id="exit">'+exitBox()+'</section><div class="row flow">'+button(t('Check submission','检查完成情况'),'finish')+button(t('Export record','导出记录'),'report','secondary')+'</div><div id="review" role="status">'+(s.ready?doneMessage():'')+'</div></article>'
+ '<article class="panel lesson stack"><div class="kicker">'+icon('log')+t('Decision memo','决策备忘录')+'</div><h2>'+t('Defend a policy','为你的方案辩护')+'</h2><p class="muted">'+t('Compare your position with a partner. A classmate should be able to challenge your evidence. Open responses are for human review.','与同伴比较立场，让对方质疑你的证据。开放回答交由同伴或教师评价。')+'</p>'+(has('hypothesis')?para(t('Before class you predicted · ','回看课前预测 · ')+safe(s.notes.hypothesis)):'')+peerQuestion('defense')+refQs().map((v,j)=>'<label><b>'+(j+1)+'. '+v+'</b><textarea data-field="ref'+j+'" placeholder="'+t('Write your reasoning…','写下你的论证…')+'">'+safe(s.ref[j])+'</textarea></label>').join('')+'<section class="divide" id="exit">'+exitBox()+'</section><div class="row flow">'+button(t('Check submission','检查完成情况'),'finish')+button(t('Export record','导出记录'),'report','secondary')+'</div><div id="review" role="status">'+(s.ready?doneMessage():'')+'</div>'+discussion()+'</article>'
 }
-function doneMessage(){return feedback(true,t('Your predictions, code tests and memo are ready to export. No answers were sent to a server.','预测、代码测试与备忘录可以导出，答案未发送到服务器。'),t('Memo complete · awaiting human review','备忘录已完成 · 待人工评价'))}
+function doneMessage(){return feedback(true,t('Your memo is ready to export. Check the learning record for any unfinished activities. No answers were sent to a server.','备忘录可以导出。请打开学习记录核对其他待完成活动。答案未发送到服务器。'),t('Memo complete · awaiting human review','备忘录已完成 · 待人工评价'))}
 // Restricted arithmetic grammar for the embedded code exercise. No eval or remote runtime.
-function exprValue(raw,fp,fn){
- const bad=()=>{throw Error(t('Check parentheses, operators and names. Use only fp and fn as variables.','检查括号、运算符和变量名，仅使用 fp 和 fn 两个变量。'))};
+function exprValue(raw,env){
+ const bad=()=>{throw Error(t('Check parentheses, operators and names. Use only the variables listed for this line.','检查括号、运算符和变量名，仅使用该行指定的变量。'))};
  const tokens=raw.trim().replaceAll('−','-').match(/(?:\d+\.?\d*|\.\d+)|[a-zA-Z_]+|[^\s]/g)||[];
- let i=0;if(!tokens.length||tokens.length>120)bad();
- function atom(){let z=tokens[i++];if(z==='('){let val=add();if(tokens[i++]!==')')bad();return val}if(z==='-')return -atom();if(z==='+')return atom();if(z==='fp')return fp;if(z==='fn')return fn;if(z&&isFinite(Number(z)))return Number(z);bad()}
+ let i=0;if(!tokens.length||tokens.length>120||tokens.some(x=>/^0\d/.test(x)))bad();
+ function atom(){let z=tokens[i++];if(z==='('){let val=add();if(tokens[i++]!==')')bad();return val}if(z==='-')return -atom();if(z==='+')return atom();if(Object.prototype.hasOwnProperty.call(env,z))return env[z];if(z&&isFinite(Number(z)))return Number(z);bad()}
  function mul(){let v=atom();while(['*','/'].includes(tokens[i])){let op=tokens[i++],r=atom();if(op==='/'&&!r)throw Error(t('Division by zero. Test equal costs first.','除数为零。先检查相等代价。'));v=op==='*'?v*r:v/r}return v}
  function add(){let v=mul();while(['+','-'].includes(tokens[i])){let op=tokens[i++],r=mul();v=op==='+'?v+r:v-r}return v}
  let v=add();if(i!==tokens.length||!Number.isFinite(v))bad();return v
 }
-function test(expr){
- let cases=[[1,9],[1,1],[9,1],[2,12],[8,4],[.25,.75],[13,37],[2.5,11.5]];
- let rows=[];try{for(let [a,b] of cases){let v=exprValue(expr,a,b),want=a/(a+b);rows.push({a,b,v,want,pass:Math.abs(v-want)<1e-10})}}catch(e){return {pass:false,error:e.message,rows}}
- return {pass:rows.every(r=>r.pass),rows}
+// Blocks of independent calculations. Numeric checks use unrounded targets.
+const textOf=(a,b)=>t(a,b), para=x=>'<p>'+x+'</p>', section=(title,body)=>'<section class="work block stack"><h3>'+title+'</h3>'+body+'</section>';
+const field=(key,title,prompt='',rows=3)=>'<label class="notebook"><b>'+title+'</b><textarea rows="'+rows+'" data-note="'+key+'" placeholder="'+safe(prompt)+'">'+safe(s.notes[key]||'')+'</textarea></label>';
+const has=k=>!!(s.notes[k]||'').trim(),checked=k=>!!s.nums[k]?.pass;
+function noteBox(k,question,prompt){return field(k,question,prompt)+'<span id="note-'+k+'" class="meta">'+t('Saved with your record for peer review.','随学习记录保存，供同伴评阅。')+'</span>'}
+const deep=(title,body)=>'<details class="opt"><summary>'+t('Optional · 5 min · ','选做 · 5 分钟 · ')+title+'</summary><div class="stack">'+body+'</div></details>';
+const fixedCase=()=>t('Independent exercise · Use the values below, regardless of the sliders.','独立练习 · 以本题数值为准，无需调整上方滑块。');
+function bank(){
+ const p=(en,zh)=>t(en,zh);
+ return {
+  pre0:[p('Update the odds','更新信号概率'),p('A beacon transmits in 5% of windows. In the score band B, P(B | S) = 0.60 and P(B | N) = 0.10. Start with 10,000 windows.','5% 的时间窗含有信标。读数落入区间 B 的概率为 P(B | S) = 0.60、P(B | N) = 0.10。假设共观察 10,000 个时间窗。'),[
+  [p('Expected signal windows inside B','B 中预期有多少个信号窗？'),300,0,p('Start with 5% of all windows. Of these, 60% fall in B.','先取总数的 5%，再从中取 60%。')],
+  [p('Expected noise windows inside B','B 中预期有多少个噪声窗？'),950,0,p('Use the remaining 95% as the noise population.','用剩余的 95% 作为噪声总体。')],
+  [p('P(S | B), as a percentage','P(S | B)，填百分数'),24,.05,p('Divide the signal count in B by the total inside B. Keep the denominator local to B.','用 B 内信号窗数除以 B 内全部窗数。分母只计算 B 内的窗。')]],
+  p('300 of the 1,250 windows in B contain a signal. A band that captures 60% of signals can still consist mostly of noise.','落入 B 的 1,250 个窗中，300 个为信号。即使这个区间能捕获 60% 的信号，里面的大多数窗仍是噪声。')],
+  pre1:[p('Locate the MAP boundary','求 MAP 分界点'),p('Assume x | N ∼ 𝒩(0, 1), x | S ∼ 𝒩(2, 1) and π = 0.20. Work in natural logarithms. Then set the prior above to 20% to check.','设 x | N ∼ 𝒩(0, 1)，x | S ∼ 𝒩(2, 1)，π = 0.20。用自然对数计算，再将上方先验调至 20% 核对。'),[
+  [p('Minimum likelihood ratio f(x | S) / f(x | N) for a MAP signal decision','MAP 判为信号所需的最小似然比 f(x | S) / f(x | N)'),4,.01,p('Which ratio cancels the prior odds π / (1 − π)?','要乘哪个比值才能抵消先验赔率 π / (1 − π)？')],
+  [p('Boundary on the score axis x','读数轴上的分界点 x'),xcut(.2),.01,p('Set 2x − 2 equal to the logarithm of your first answer.','令 2x − 2 等于第一问答案的自然对数。')],
+  [p('New score boundary if π becomes 0.50','若 π 改为 0.50，分界点是多少？'),1,.01,p('With equal priors, both densities must be equal at the boundary.','先验相同时，在分界点两类密度相等。')]],
+  p('For π = 0.20, x ≥ 1 + ln(4)/2 ≈ 1.693. With equal priors the cutoff drops to 1. The posterior threshold remains 0.5.','π = 0.20 时，x ≥ 1 + ln(4)/2 ≈ 1.693。先验相等后阈值降至 1。两次使用的后验阈值都为 0.5。')],
+  pre2:[p('Separate the cost of a decision from the probability of a class','区分行动代价和类别概率'),p('A new tower reports p = 0.18. A false alarm costs 3, a miss costs 15, and correct actions cost zero. Price both actions before choosing one.','另一座接收站报告 p = 0.18。虚警代价为 3，漏检代价为 15，正确代价为 0。先计算两种行动的风险。'),[
+  [p('Risk if you alert','报警的风险'),2.46,.005,p('An alarm is costly only in state N.','只有真实状态为噪声时，报警才会产生损失。')],
+  [p('Risk if you stay quiet','静默的风险'),2.70,.005,p('A miss requires a signal to be present.','有信号而静默才会漏检。')],
+  [p('Posterior cutoff, as a percentage','后验阈值，填百分数'),100/6,.02,p('Set the two risks equal and solve for p, then multiply by 100.','令两种风险相等，解出 p 后乘以 100。')]],
+  p('An alarm saves 0.24 expected loss units. Increasing both costs by the same positive factor leaves the action unchanged.','报警使期望损失降低 0.24。两种代价同时乘以相同的正数，最优行动保持不变。')],
+  pre3:[p('Find the two crossings','找出两个交点'),p('For night noise σ = 2, π = 0.10 and costs 1 and 9, solve ln 2 + x²/8 − (x − 2)²/2 = 0. Then evaluate its left side at x = 5.','夜间噪声 σ = 2，π = 0.10，虚警与漏检代价为 1 和 9。解方程 ln 2 + x²/8 − (x − 2)²/2 = 0，再求左式在 x = 5 的值。'),[
+  [p('Lower boundary','下界'),roots[0],.015,p('Collect terms to get −3x²/8 + 2x + ln 2 − 2. Choose the smaller root.','合并为 −3x²/8 + 2x + ln 2 − 2，取较小的根。')],
+  [p('Upper boundary','上界'),roots[1],.015,p('The roots are symmetric about x = 8/3.','两根关于 x = 8/3 对称。')],
+  [p('Log likelihood ratio at x = 5','x = 5 的对数似然比'),Math.log(2)+25/8-4.5,.015,p('Use the natural log of 2 and keep the sign of the result.','使用 2 的自然对数，保留结果的符号。')]],
+  p('The log ratio at 5 is negative. Under this loss ratio and prior, even this high score leads to silence.','读数为 5 时对数似然比为负。在给定代价比与先验下，这个高读数对应静默。')],
+  more0:[p('Interrogate the base rate','检验基础发生率的影响'),p('Keep the same band B. The signal prior falls to 1%. Of 10,000 windows, how many now fall in B, and how credible is a positive result?','沿用区间 B，先验降至 1%。10,000 个时间窗中，有多少落入 B？此时一个阳性结果有多可信？'),[
+  [p('All windows inside B','落入 B 的时间窗总数'),1050,0,p('Add hits from 100 signals and false alarms from 9,900 noise windows.','把 100 个信号窗中的命中和 9,900 个噪声窗中的虚警相加。')],
+  [p('P(S | B), as a percentage','P(S | B)，填百分数'),60/1050*100,.02,p('Only 60 of the windows inside B are signals.','落入 B 的信号窗只有 60 个。')]],
+  p('Sensitivity holds at 60%, but the fraction of positive results that are true falls from 24% to 5.71%.','灵敏度仍是 60%，但阳性结果中真实信号的比例从 24% 降至 5.71%。')],
+  more1:[p('Reverse the MAP calculation','逆向求解先验'),p('Keep x = 1.60 in the unit-variance model. At what prior does MAP change its mind? Derive the prior odds first.','在单位方差模型中保持 x = 1.60。先求先验赔率，再求使 MAP 改变判断的临界先验。'),[
+  [p('Signal likelihood ratio','信号似然比'),Math.exp(1.2),.015,p('Exponentiate 2x − 2.','将 2x − 2 作为自然指数的指数项。')],
+  [p('Critical prior, as a percentage','临界先验，填百分数'),100/(1+Math.exp(1.2)),.025,p('At the tie, prior odds multiplied by the likelihood ratio equal one.','平局时，先验赔率与似然比之积等于 1。')]],p('The boundary prior is about 23.15%. Compare the decisions at 23% and 24% in the plot.','临界先验约为 23.15%。在图上比较 23% 与 24% 的结果。')],
+  more2:[p('Add a third action','引入第三种行动'),p('A specialist can resolve a window perfectly for a fixed cost of 0.30. A false alarm costs 1 and a miss 9. Find the open interval where review strictly beats both other actions.','专家能以固定代价 0.30 完全正确地判别一个窗。虚警代价为 1，漏检代价为 9。求人工复核严格优于两种直接行动的开区间。'),[
+  [p('Lower endpoint in %','下界，填百分数'),100/30,.02,p('Review must beat silence. Compare 0.30 with 9p.','复核要优于静默。比较 0.30 和 9p。')],
+  [p('Upper endpoint in %','上界，填百分数'),70,.01,p('Review must also beat alarming. Compare 0.30 with 1 − p.','复核也要优于报警。比较 0.30 和 1 − p。')]],p('Review wins for 1/30 < p < 0.70. Now ask what happens if experts sometimes miss weak signals.','在 1/30 < p < 0.70 时复核占优。如果专家也会漏掉微弱信号，结果会怎样？')],
+  more3:[p('When is no alarm optimal?','什么时候处处都应静默？'),p('Use the night model and find the maximum log likelihood ratio by differentiation. Costs stay 1 and 9. Let π fall to 1% and calculate the largest possible posterior.','对夜间模型的对数似然比求导，确定最大值的位置。代价仍为 1 和 9，先验降到 1%。求可能达到的最高后验概率。'),[
+  [p('Score at the peak','峰值对应的读数'),8/3,.01,p('Solve 2 − 3x/4 = 0.','解 2 − 3x/4 = 0。')],
+  [p('Maximum posterior in %','最高后验概率，填百分数'),100*post(8/3,.01,2),.03,p('Plug the peak score into Bayes’ rule with the new prior and σ = 2.','将峰值读数、新先验和 σ = 2 代入贝叶斯公式。')]],p('Even the maximum is below the 10% cutoff. Ask whether the cost model is acceptable to the rescue team.','最高后验也达不到 10% 的报警阈值。这套代价模型能被救援队接受吗？')],
+  recall:[p('Three-minute recall','三分钟独立回忆'),p('Close your notes. A receiver has prior π = 0.25. A reading is twice as likely under signal as under noise. False alarms cost 2, misses cost 8 and correct actions are free.','合上笔记。接收机先验为 0.25，某读数在信号下的似然是噪声下的两倍。虚警代价 2，漏检代价 8，正确行动无代价。'),[
+  [p('Posterior in %','后验概率，填百分数'),40,.01,p('Double the prior odds, then convert back to a probability.','先将先验赔率翻倍，再换回概率。')],
+  [p('Alarm risk','报警风险'),1.2,.01,p('Weight the false alarm cost by the noise posterior.','虚警代价乘以噪声后验。')],
+  [p('Silence risk','静默风险'),3.2,.01,p('Weight the miss cost by the signal posterior.','漏检代价乘以信号后验。')]],p('MAP predicts noise. Minimum risk recommends an alarm. Explain how they can both be correct.','MAP 判为噪声，最小风险准则建议报警。解释为什么两者都可以是对的。')],
+  audit:[p('Audit the day report','审计白班报告'),p('For the same 2,000 windows, MAP records 31 false alarms and 110 misses. Minimum risk records 273 false alarms and 27 misses. Compute the change by hand.','同一批 2,000 个窗中，MAP 产生 31 次虚警和 110 次漏检，最小风险规则产生 273 次虚警和 27 次漏检。请手算变化。'),[
+  [p('Extra false alarms accepted','新增虚警数'),242,0,p('Subtract MAP false alarms from the new false alarms.','用新规则的虚警数减去 MAP 的虚警数。')],
+  [p('Loss units saved by minimum risk at costs 1 and 9','代价为 1 和 9 时，最小风险规则节省的损失'),505,0,p('Each prevented miss saves 9. Subtract the extra false alarm loss.','每避免一次漏检节省 9，再扣除新增虚警损失。')],
+  [p('Break-even miss cost if false alarms cost 1 and both fixed policies are reused','保持两条规则不变，虚警代价为 1，两条规则损失相等时漏检代价是多少？'),242/83,.01,p('Divide the extra false alarms by the number of prevented misses.','用新增虚警数除以减少的漏检数。')]],
+  p('The two fixed policies tie at 242/83 ≈ 2.92. If costs change, a newly optimized rule could beat both.','两条固定规则在代价约为 2.92 时持平。代价变化后，重新优化的规则可能优于这两条旧规则。')],
+  debug:[p('Trace a single window','逐行追踪一个时间窗'),p('Suppose π = 0.10, f(x | S) = 0.36 and f(x | N) = 0.06. A colleague tests f(x | S) ≥ f(x | N) for MAP. Compute what that shortcut misses. Costs are 1 and 9.','设 π = 0.10，f(x | S) = 0.36，f(x | N) = 0.06。同学直接用 f(x | S) ≥ f(x | N) 实现 MAP。计算看看他遗漏了什么。代价为 1 和 9。'),[
+  [p('Marginal density f(x)','边际密度 f(x)'),.09,.0005,p('Add both prior-weighted densities.','将两类密度各自乘以先验后相加。')],
+  [p('Signal posterior in %','信号后验概率，填百分数'),40,.01,p('Divide 0.036 by the marginal density.','用 0.036 除以边际密度。')],
+  [p('Risk of silence minus risk of alarm','静默风险减去报警风险'),3,.01,p('Evaluate 9p − (1 − p).','计算 9p − (1 − p)。')]],
+  p('The shortcut predicts signal. MAP predicts noise, yet alarming saves three expected loss units. A faulty MAP implementation can appear to choose the right action here.','简化程序判为信号，MAP 应判为噪声，但报警可节省 3 个期望损失单位。错误的 MAP 实现碰巧给出了正确行动。')],
+  gain:[p('Allocate one last review','分配最后一个复核名额'),p('Two windows remain. The calibrated night posteriors at scores 2 and 5 are approximately 0.2681 and 0.0532. Compute the risk of silence minus the risk of alarm for each. Use the 1 and 9 costs.','只剩一个复核名额。读数 2 和 5 的夜班后验概率约为 0.2681 和 0.0532。用代价 1 和 9 分别计算静默风险减去报警风险。'),[
+  [p('Saving at x = 2','x = 2 时的期望减损'),1.681,.01,p('Subtract the alarm risk from 9 × 0.2681.','从 9 × 0.2681 中减去报警风险。')],
+  [p('Saving at x = 5','x = 5 时的期望减损'),-.468,.01,p('Keep the sign. Can review make expected loss worse?','保留正负号。复核是否可能增加期望损失？')]],p('Choose x = 2. An unnecessary review of x = 5 would increase expected loss.','选择 x = 2。对 x = 5 不必要的复核反而会增加期望损失。')]
+ }
+}
+
+function numericMatch(input,row){
+ let v=String(input??'').normalize('NFKC').trim().replaceAll('−','-');
+ if(/%|百分/.test(row[0]))v=v.replace(/\s*%$/,'');
+ if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(v))v=v.replaceAll(',','');
+ return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(v)&&Math.abs(Number(v)-row[1])<=row[2]+1e-10
+}
+const workState=k=>s.nums[k]??={values:[],tries:0};
+function sheet(k){
+ let [name,q,rows,why]=bank()[k],u=workState(k);
+ return '<section class="work stack" id="sheet-'+k+'"><h3>'+name+'</h3>'+para(q)+'<div class="small">'+t('Enter numbers to two decimal places where needed. For percentages, enter 25 for 25%.','非整数可保留两位小数。百分数按 25% 填 25。')+'</div><div class="responses">'+rows.map((r,j)=>{
+ let v=u.values[j]??'',hit=numericMatch(v,r);
+ return '<label class="numeric"><span>'+r[0]+'</span><input type="text" autocomplete="off" maxlength="25" aria-invalid="'+!!(u.graded&&!hit)+'" data-num="'+k+':'+j+'" value="'+safe(v)+'"><span class="answerMsg">'+(u.graded?(hit?'<b class="green">'+t('✓ Correct','✓ 正确')+'</b>':'<b class="orange">'+t('Recheck · ','再想想 · ')+'</b>'+r[3]):'')+'</span></label>'
+ }).join('')+'</div><div class="row flow">'+button(t('Check calculations','核对计算'),'verify:'+k,'secondary')+'<span class="meta">'+(u.tries?t('Attempts · ','尝试次数 · ')+u.tries:'')+'</span></div><div id="msg-'+k+'" role="status">'+(u.graded?(u.pass?feedback(true,why):feedback(false,t('Use the hints beside your answers and try again.','参考各小题下方的提示，修改后再次核对。'))+(u.tries>1?details(t('Compare intermediate values','对照中间结果'),para(rows.map(r=>fix(r[1],2)).join(' · '))+para(why)):'')):'')+'</div></section>'
+}
+function verify(k){
+ let u=workState(k);u.tries++;u.graded=true;u.pass=bank()[k][2].every((r,j)=>numericMatch(u.values[j],r));
+ $('sheet-'+k).outerHTML=sheet(k);rail();save();$('msg-'+k).scrollIntoView({block:'nearest'})
+}
+const questions=()=>({
+ hypothesis:t('Which policy do you expect to fail at night? Give a reason and one observation that would change your mind.','你预测哪种策略会在夜间失效？写出理由，以及一条足以改变你判断的证据。'),
+ peer:t('State the strongest objection to your first vote. If working alone, argue the other side.','记录同伴对第一次投票最有力的反驳。独立学习时，请站在对方立场提出反例。'),
+ trace:t('Design a new input on which MAP and minimum risk disagree. Include your inputs, both predictions and a reason.','自己构造一组 MAP 与最小风险行动不一致的输入，给出各变量、两种输出及原因。'),
+ forecast:t('If the next shift follows exactly the same distributions, can you promise ≤ 200 alerts? Predict a count or range and justify your safety margin.','下一班次的分布完全相同，你能保证复核量不超过 200 吗？预测次数或范围，并说明预留名额的依据。'),
+ transfer:t('Did your rule survive? Use both batches to argue for a fixed cutoff or a queue that changes with the batch. What would you test on a third shift?','你的规则经受住检验了吗？结合两批数据，论证固定阈值或随批次调整的队列策略。第三批数据要验证什么？'),
+ defense:t('What challenge did a peer raise? Respond with one number and one assumption. If working alone, take the dispatcher’s side.','同伴提出了什么质疑？用一个数值和一个假设回应。独立练习时，从调度员的立场提出反对意见。'),
+ extension:t('Design a streaming alternative and a fair test against the batch rule.','设计实时替代方案，并提出与整批规则公平对照的实验。')
+});
+function practice(i){
+ let prompts=t([
+ 'Hold x at 1.60. Before moving the prior from 10% to 50%, predict what will happen to the posterior and to the two densities. Check the graph. Why does only one of these quantities change?',
+ 'Keep x at 1.60. Try priors of 10% and 50%. Explain why the two weighted densities cross at a different score even though the receiver is unchanged.',
+ 'Set p to 18%. Compare equal costs of 1 with costs of 3 and 15. Identify which term in the risk changes when the cost of a miss rises. State your decision before checking the graph.',
+ 'For the same prior and error costs, compare x = 2 and 5 at each setting of σ. Sketch where the alarm region ends before inspecting the shaded interval.'
+ ],[
+ '固定 x = 1.60。先预测当先验从 10% 升至 50%，后验和两条密度曲线各会怎样变化，再拖动滑块验证。为什么只有其中一项会改变？',
+ '保持 x = 1.60，分别试 10% 与 50% 两种先验。接收机没变，为什么两条加权密度曲线的交点却移动了？',
+ '固定 p 为 18%。先让两种代价都为 1，再分别调至 3 和 15。漏检代价上升影响风险中的哪一项？先判断行动，再看图验证。',
+ '先验和代价不变。在两种 σ 下分别比较 x = 2 和 5，先画出你认为应当报警的范围，再核对图中阴影。'
+ ])[i];
+ let deriv=[
+ ['O(S | x) = [π / (1 − π)] × f(x | S) / f(x | N)',t('Odds are p / (1 − p). Bayes’ rule gives the same denominator for both posteriors. Divide them to cancel it. For an interval, use its probability under each class.','赔率等于 p / (1 − p)。两个类别的后验概率有相同的分母，相除即可约去。对于一段区间，用两类各自落入区间的概率计算。')],
+ ['ln [f(x | S) / f(x | N)] = [x² − (x − 2)²] / 2 = 2x − 2',t('MAP selects signal when the posterior odds reach one. The Gaussian normalizing constants cancel because the variances are equal. Take logs to turn products into sums.','后验赔率达到 1 时 MAP 选择信号。这里两类方差相同，高斯密度的归一化系数可以约掉。取自然对数，将乘积化为和。')],
+ ['R(a | x) = Σᵧ L(a, y) P(y | x)',t('Write one row for each action, with true noise and true signal as columns. Alert has costs (FP, 0), silence has (0, FN). Average each row with weights (1 − p, p).','每行表示一种行动，两列依次表示真实噪声与真实信号。报警的代价为 (虚警代价, 0)，静默为 (0, 漏检代价)。按 (1 − p, p) 对每行加权。')],
+ ['ln [f(x | S) / f(x | N)] = ln 2 + x²/8 − (x − 2)²/2',t('The wider noise density contributes the factor 2 and a quadratic term. At prior 0.10 and a 9 to 1 miss cost, prior odds and cost ratio cancel. Alarm where the log ratio is nonnegative.','噪声分布变宽，密度比中多了系数 2，二次项也不再抵消。先验为 0.10、漏检代价为虚警的 9 倍时，先验赔率与代价比相抵。对数似然比非负即报警。')]
+ ][i];
+ return section(t('Predict, then move the sliders','先预测，再动手验证'),para(prompts)+formula(deriv[0])+para(deriv[1]))+
+ section(t('Independent practice','独立练习'),'<div class="small">'+fixedCase()+'</div>'+sheet('pre'+i)+(i===3?noteBox('hypothesis',questions().hypothesis,t('Bring this claim to the first vote.','带着这个判断进入课堂。')):'')+deep(bank()['more'+i][0],sheet('more'+i)))+
+ '<p class="small top">'+t('To complete this step, pass the concept question and the independent practice.','答对即时自测与独立练习即可完成本节。')+(i===3?t(' Also save your prediction.',' 本节还需写下课前预测。'):'')+'</p>'
+}
+
+
+
+const shiftLabel=()=>t('Day validation','白班验证集'),validation=c=>score(held,d=>d.x>=c);
+const feasible=()=>new Set((s.saved||[]).filter(x=>at(x).total<=K)).size;
+const session=(period,text)=>'<div class="slotinfo"><b>'+period+'</b><small>'+text+'</small></div>';
+const peerQuestion=k=>noteBox(k,questions()[k],t('Save your reasoning here.','在此写下理由。'));
+function debate(){
+ const choices=t(['MAP wins on both accuracy and loss.','Minimum risk has lower accuracy and lower loss.','Both rules make the same decisions.'],['MAP 准确率更高、损失更低。','最小风险规则的准确率和损失都更低。','两个准则的决策完全一致。']);
+ const voted=s.vote!=null,revoted=s.postvote!=null;
+ let h='<article class="panel lesson stack">'+head(t('Would you trust the accuracy report?','你会相信这份准确率报告吗？'),t('The rescue desk receives 2,000 radio windows, with 200 beacons among them. Each alert sends a window to a human reviewer. A missed beacon delays a search. The day team wants the most accurate detector. Do you agree?','救援值班台收到 2,000 个无线电时间窗，其中 200 个含有信标。每次报警会触发人工复核，漏检会延误搜救。白班组主张选准确率最高的检测器。你同意吗？'))+
+ session(t('Period 1 · 00–15 min','第一学时 · 00–15 分钟'),t('Recall 3 min · Vote and debate 5 min · Audit the data 7 min','独立回忆 3 分钟 · 投票与讨论 5 分钟 · 数据审计 7 分钟'))+sheet('recall')+'</article>'+
+ section(t('First vote · Work alone','第一次投票 · 独立判断'),caseIntro()+para(t('Back to the day model. Scores follow 𝒩(0, 1) for noise and 𝒩(2, 1) for signals. Correct decisions are free. Ignore capacity for this round. Both votes are recorded without a grade.','回到白班模型。噪声与信号的读数分别服从 𝒩(0, 1) 和 𝒩(2, 1)。正确决策无代价，本轮暂不考虑复核上限。两次投票均记录，不计正误。'))+
+ (has('hypothesis')?details(t('Your prediction for tonight','你的课前夜班预测'),para(safe(s.notes.hypothesis))):'')+
+ (voted?para('<b>'+choices[s.vote]+'</b> '+safe(s.reason)):'<label>'+t('Which kind of error will change most, and why?','哪种错误会变化最大？为什么？')+'<textarea data-field="reason">'+safe(s.reason)+'</textarea></label>'+options(choices,'vote',null)));
+ if(voted)h+=section(t('Second vote · Listen to a challenge','第二次投票 · 听取反方意见'),'<div id="peer"></div>'+peerQuestion('peer')+(revoted?para('<b>'+choices[s.postvote]+'</b> '+(s.vote===s.postvote?t('You kept your vote.','你保留了原判断。'):t('You revised your vote.','你改变了判断。'))):options(choices,'second',null)));
+ if(revoted)h+=section(t('Check the claim against the labels','用标签检验主张'),sheet('audit')+details(t('Inspect the full day report','核对完整白班报告'),results(['MAP',t('Minimum risk','最小风险'),t('Always quiet','始终静默')],[mapDay,bayesDay,score(day,()=>false)],1)+para(t('Which policy would a dispatcher favor if each review took five minutes? Is the most accurate rule competitive on loss?','如果每次复核花五分钟，调度员会支持哪个方案？准确率最高的规则在损失上表现如何？'))+csvBtn(false)));
+ return h
+}
+const taskNames=['p','margin','alarm_risk','quiet_risk','cutoff'];
+function coding(){
+ const instructions=t(['Use pi, fs and noise for the signal prior and the two class densities. Compute the signal posterior.','Subtract the noise posterior from the signal posterior. Use p.','Expected cost of an alarm. Use p and fp.','Expected cost of silence. Use p and fn.','The posterior at equal risk. Use fp and fn.'],['用信号先验 pi、信号密度 fs、噪声密度 noise 算出信号后验。','用 p 计算信号后验减去噪声后验的差。','用 p 和虚警代价 fp 计算报警风险。','用 p 和漏检代价 fn 计算静默风险。','用 fp、fn 计算两种风险相等时的后验阈值。']);
+ return '<article class="panel lesson stack">'+head(t('Build a working detector','实现信标检测器'),t('The current receiver confuses likelihood with posterior probability. Diagnose the mistake, then implement both decision rules and test them on the day shift.','现有接收机把似然当成了后验概率。先定位错误，再实现两条判决规则，并在白班数据上运行。'))+
+ session(t('Period 1 · 15–45 min','第一学时 · 15–45 分钟'),t('Trace 5 min · Implement and debug 18 min · Peer test 7 min','手算追踪 5 分钟 · 编写与调试 18 分钟 · 同伴测试 7 分钟'))+sheet('debug')+'</article>'+
+ section(t('Complete five expressions','补全五个表达式'),para(t('The local interpreter accepts numbers, the named variables, parentheses and + − * /. Enter the right side only. Positive fp and fn are error costs. Both rules alert on a tie.','本地算术解释器支持数字、指定变量、括号和 + − * /。仅填写等号右侧。fp 和 fn 是正的错误代价。相等时两条规则都报警。'))+
+ '<div class="editor"><div class="stepcode">def classify(pi, fs, noise, fp, fn):</div>'+taskNames.map((v,j)=>'<small>'+instructions[j]+'</small><label><span>'+v+' =</span><input type="text" maxlength="110" data-prog="'+j+'" spellcheck="false" autocomplete="off" aria-label="'+v+'" value="'+safe(s.prog[j])+'"></label>').join('')+'<div class="stepcode line">return margin &gt;= 0, p &gt;= cutoff</div></div>'+
+ '<div class="row flow">'+button(icon('code')+t('Run tests','运行测试'),'run')+button(t('Hint','提示'),'hint','secondary')+'</div><div id="hint"></div><div id="tests" aria-live="polite">'+(s.runs.at(-1)?.expr===s.prog.join(' | ')?testView():'')+'</div>')+
+ section(t('Challenge a partner’s implementation','挑战同伴的实现'),para(t('Try the same input in both programs. Predict which decision should flip if you swap fp and fn. Check it on paper and record your counterexample.','给两份程序传入相同的输入。交换 fp 和 fn 后，预测哪种决策会改变。手算核对并记录你的反例。'))+peerQuestion('trace'))
+}
+const cases=[[.1,.36,.06,1,9],[.5,.4,.4,1,1],[.2,.8,.2,2,8],[.5,.1,.9,1,9],[.02,.9,.01,7,3],[.85,.1,.6,8,2],[.35,.1,.8,1,20],[.73,.15,.27,5,5]];
+function evaluate(data){
+ let [pi,fs,noise,fp,fn]=data,p=pi*fs/(pi*fs+(1-pi)*noise),target=[p,2*p-1,(1-p)*fp,p*fn,fp/(fp+fn)],envs=[{pi,fs,noise},{p},{p,fp},{p,fn},{fp,fn}],values=[];
+ for(let j=0;j<5;j++){
+  try{if(j>0&&j<4)envs[j].p=values[0];let v=exprValue(s.prog[j],envs[j]);values.push(v);
+  if(Math.abs(v-target[j])>1e-8)return {pass:false,j,why:fix(v,5)+' ≠ '+fix(target[j],5)}}
+  catch(err){return {pass:false,j,why:s.prog[j].trim()?err.message:t('Missing expression','表达式待填写')}}
+ }
+ return {pass:true,values}
+}
+function test(){
+ let rows=cases.map(evaluate),n=rows.filter(r=>r.pass).length;
+ if(n!==8)return {rows,n,pass:false};
+ let answers=new Map();
+ for(let d of day){
+ let r=evaluate([.1,normal(d.x,2),normal(d.x),1,9]);if(!r.pass)return {rows,n,pass:false,err:r};
+ answers.set(d,r.values)
+ }
+ return {rows,n,pass:true,stats:[score(day,d=>answers.get(d)[1]>=-1e-12),score(day,d=>answers.get(d)[0]>=answers.get(d)[4]-1e-12)]}
 }
 function testView(){
- let r=test(s.expression),n=r.rows.filter(a=>a.pass).length,bad=r.rows.find(a=>!a.pass);
- if(r.error)return feedback(false,r.error);
- let title=n+' / 8 '+t('tests passed','个测试通过');
- let fail=bad?(bad.v<0||bad.v>1?t('A probability cutoff must be between 0 and 1.','概率阈值应该在 0 和 1 之间。'):Math.abs(bad.v-(1-bad.want))<1e-9?t('The error costs seem reversed. Which error do you risk when you sound an alarm?','两类错误代价可能颠倒了。报警时可能犯哪类错误？'):bad.a===bad.b?t('Equal costs should recover MAP. A fixed number cannot adapt to all costs.','相等代价应退化为 MAP。固定数字无法适应所有代价。'):t('Set the two risks equal at the boundary, then solve for p.','令两种条件风险相等，再解出 p。')):'';
- return feedback(r.pass,r.pass?t('Your expression now drives the day detector. Compare it with MAP.','你的表达式已在白班数据上运行。与 MAP 比较结果。'):fail+' '+link(2),title,title)+
- '<div class="top">'+table(['fp','fn',t('Yours','你的阈值'),t('Expected','预期阈值'),t('Test','结果')],r.rows.map(a=>[a.a,a.b,fix(a.v,5),fix(a.want,5),a.pass?t('Pass','通过'):t('Retry','重试')]))+'</div>'+(r.pass?'<div class="top">'+results([t('Your code','你的代码'),'MAP'],[score(day,d=>d.p>=r.rows[0].v),mapDay],0)+'</div>':'')
+ let z=test(),err=z.err||z.rows.find(r=>!r.pass),n=z.n;
+ let clue=t(['Normalize by both prior-weighted densities.','The noise posterior is 1 − p.','An alert costs something only if noise is true.','A miss occurs when a signal is present.','Set both risks equal and isolate p.'],['用两类加权密度之和归一化。','噪声后验为 1 − p。','仅在真实类别为噪声时报警才有损失。','真实存在信号时，静默才产生损失。','令两种风险相等，解出 p。']);
+ return feedback(z.pass,z.pass?t('These are your decisions on 2,000 windows. Check the counts against the audit.','下表来自你的程序在 2,000 个窗上的实际判决。与审计结果逐项核对。'):taskNames[err.j]+' · '+safe(err.why)+' · '+clue[err.j],t('8 / 8 tests passed','通过 8 / 8 项测试'),n+' / 8 · '+t('First mismatch','首个错误'))+
+ (z.pass?results(['MAP',t('Minimum risk','最小风险')],z.stats)+button(t('Download Python function','下载 Python 函数'),'python','secondary'):'')+
+ details(t('Inspect all test inputs','查看测试输入与结果'),table(['#','pi','fs','noise','fp','fn',t('Result','结果')],cases.map((a,i)=>[i+1,...a,z.rows[i].pass?'✓':taskNames[z.rows[i].j]+' · '+safe(z.rows[i].why)])))
 }
+function run(){
+ let z=test();s.codeOK=z.pass;s.runs.push({expr:s.prog.join(' | '),n:z.n});save();$('tests').innerHTML=testView();rail();$('tests').firstElementChild.scrollIntoView({block:'nearest'})
+}
+function python(){
+ if(!s.codeOK||!test().pass)return;
+ download('beacon_classifier.py','# Signal Lab | input order: prior, signal density, noise density, FP cost, FN cost\n\n\ndef classify(pi, fs, noise, fp, fn):\n'+taskNames.map((k,i)=>'    '+k+' = '+s.prog[i].trim().replaceAll('−','-').replace(/\s+/g,' ')).join('\n')+'\n    return (margin >= -1e-12, p >= cutoff - 1e-12)\n\nif __name__ == "__main__":\n    for row in '+JSON.stringify(cases)+':\n        print(row, classify(*row))\n')
+}
+function validateShift(){
+ if(s.frozen==null)return '';
+ let r=validation(s.frozen);
+ return '<div class="inset stack"><h3>'+t('Same model, fresh day shift','相同分布，全新白班')+'</h3>'+results([t('Tuning','调参集'),shiftLabel()],[at(s.frozen),r])+
+ para((r.total>K?t('The fresh shift exceeds capacity by '+(r.total-K)+'.','新班次超出 '+(r.total-K)+' 个名额。'):t('This time you have '+(K-r.total)+' slots left.','这次还剩 '+(K-r.total)+' 个名额。'))+t(' Only your first commitment is a blind check. Later trials reuse these labels.',' 只有第一次锁定属于盲测。再次尝试时已经看过验证结果。'))+
+ (has('forecast')?para(t('Your forecast · ','你的预测 · ')+safe(s.notes.forecast)):'')+peerQuestion('transfer')+button(t('Validation CSV','验证集 CSV'),'csv:2','secondary')+'</div>'
+}
+function discussion(){
+ return '<details class="block"><summary>'+t('Further discussion · Up to 30 min','拓展讨论 · 最多 30 分钟')+'</summary><div class="stack">'+
+ para(t('10 min · The first 100 alerts arrive before noon. Is a batch ranking implementable if action must start within one minute? Design a reserve policy.','10 分钟 · 中午之前已经收到 100 次报警。如果每次都要在一分钟内响应，还能按整批排序吗？设计预留名额的规则。'))+
+ para(t('10 min · Some windows take three times as long to review. Construct three windows for which ranking by raw saving fails under a four-minute budget.','10 分钟 · 部分窗需要三倍复核时间。构造三个窗，证明在四分钟预算下，按期望减损直接排序会失效。'))+
+ para(t('10 min · Swap policies with another group. Specify the event stream, the stopping rule and a failure criterion before opening new labels.','10 分钟 · 交换方案。查看新标签前，明确事件到达顺序、停止规则和失败判据。'))+peerQuestion('extension')+'</div></details>'
+}
+
 
 const csvBtn=n=>button(icon('save',17)+t(n?'Night CSV':'Day CSV',n?'夜班 CSV':'白班 CSV'),'csv:'+(+n),'secondary');
 function download(name,content,type='text/plain'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2500)}
-function csv(n){download('signal-lab-'+(n?'night':'day')+'.csv','window,x,signal,posterior\r\n'+(n?night:day).map((r,i)=>[i+1,r.x,r.y,r.p].join(',')).join('\r\n'),'text/csv')}
+function csv(n){download('signal-lab-'+(n===2?'validation':n?'night':'day')+'.csv','window,x,signal,posterior\r\n'+(n===2?held:n?night:day).map((r,i)=>[i+1,r.x,r.y,r.p].join(',')).join('\r\n'),'text/csv')}
 const progressName=(b,i)=>ok(b,i)?t('Complete','已完成'):t('Open','待完成');
 function conceptGraph(){
  let node=(b,i)=>button(names(b)[i]+'<small>'+progressName(b,i)+'</small>','go:'+b+':'+i,'graphnode',ok(b,i)?'data-ok':'');
  const stem='<div class="stem"></div>',split='<div class="branch"></div>',join='<div class="branch inv"></div>',pair=(b,i,j)=>'<div class="grid2 nodes">'+node(b,i)+node(b,j)+'</div>',one=(b,i)=>'<div class="nodewrap">'+node(b,i)+'</div>';
- return '<p>'+t('Choose a node to open it. Green means its check or task is complete. Both decisions depend on the same posterior.','点击节点进入对应内容，绿色表示已完成自测或任务。两条决策分支共享同一后验概率。')+'</p><div class="center top"><div class="small">'+t('Prior × likelihood','先验 × 似然')+'</div>'+stem+one(0,0)+stem+split+pair(0,1,2)+join+stem+one(0,3)+stem+'<div class="kicker" style="justify-content:center">'+t('Apply to the receiver','应用到接收机')+'</div>'+stem+split+pair(1,0,1)+join+stem+one(1,2)+stem+one(1,3)+'</div>'+tip(t('MAP asks which class is more likely. Conditional risk asks which action is less costly. Both define regions in the original score space.','MAP 回答哪个类别更可能，条件风险回答哪种行动损失更低。二者都在原始读数空间上划分决策区域。'))
+ return '<p>'+t('Choose a node to open it. Each node shows its current completion status. Both decisions depend on the same posterior.','点击节点进入对应内容，每个节点标有完成状态。两条决策分支共享同一后验概率。')+'</p><div class="center top"><div class="small">'+t('Prior × likelihood','先验 × 似然')+'</div>'+stem+one(0,0)+stem+split+pair(0,1,2)+join+stem+one(0,3)+stem+'<div class="kicker" style="justify-content:center">'+t('Apply to the receiver','应用到接收机')+'</div>'+stem+split+pair(1,0,1)+join+stem+one(1,2)+stem+one(1,3)+'</div>'+tip(t('MAP asks which class is more likely. Conditional risk asks which action is less costly. Both define regions in the original score space.','MAP 回答哪个类别更可能，条件风险回答哪种行动损失更低。二者都在原始读数空间上划分决策区域。'))
 }
 function references(){
  let links=[
@@ -335,27 +518,29 @@ function references(){
  ['https://developers.google.com/machine-learning/crash-course/classification/thresholding','Google · Machine Learning Crash Course',t('Interactive threshold changes and confusion matrices.','交互式阈值与混淆矩阵练习。')],
  ['https://scikit-learn.org/stable/auto_examples/model_selection/plot_cost_sensitive_learning.html','scikit-learn · Cost-sensitive threshold tuning',t('Evaluate a threshold against an explicit cost objective. Keep evaluation data separate from tuning.','利用明确的代价目标评估阈值，将选择阈值的数据与评估数据分离。')],
  ['https://support.zybooks.com/hc/en-us/articles/360008562913-Students-Getting-started','zyBooks · Participation & challenge activities',t('Short interactive study activities, frequent checks and feedback on attempts.','短时交互学习、随堂自测和基于作答的反馈。')]];
- return '<div class="stack"><p>'+t('Curriculum anchor · Chongqing University, School of Microelectronics and Communication Engineering. Pattern Recognition (English), graduate syllabus, Lin Huiping, 20 August 2025, pp. 1–3 and 8–10. This prototype covers the decision theory portion of meeting 7 only.','课程依据为重庆大学微电子与通信工程学院《模式识别（英文）》研究生课程教学大纲，林慧平编制，2025 年 8 月 20 日，第 1–3、8–10 页。原型仅覆盖第 7 次课中的决策理论部分。')+'</p><h3>'+t('Teaching references','教学参考')+'</h3>'+links.map(l=>'<div><a href="'+l[0]+'" target="_blank" rel="noopener noreferrer">'+l[1]+'</a><p class="small">'+l[2]+'</p></div>').join('')+'<h3>'+t('Reproducible simulation','可复现实验')+'</h3><p>'+t('Each shift contains exactly 1,800 noise scores and 200 beacon scores, randomly permuted. The normal model uses means 0 and 2. Standard deviations are 1 except for night noise (2). The receiver uses the marginal prior 0.10 per window. Class counts are fixed for evaluation, not supplied as constraints to the detector.','每个班次固定 1,800 个噪声窗和 200 个信标窗，随机打乱。正态模型的均值分别为 0 和 2。除夜间噪声的标准差为 2 外，其余标准差均为 1。接收机逐窗使用边际先验 0.10，固定类别总数仅用于评估，检测器不利用此约束。')+'</p><p>'+t('Seeded LCG (71023 / 71024), Box–Muller draws, scores rounded to eight decimals. Labels are used only to report outcomes. Day data support tuning. Night data are a separate stress case under a changed distribution. Reusing the night labels to revise a rule makes further results exploratory.','使用固定种子 71023 / 71024 的线性同余发生器与 Box–Muller 变换，读数保留八位小数。标签只用于评价结果。白班用于选择阈值，夜班作为分布改变后的独立压力测试。若看过夜班标签后再修改规则，后续结果仅属探索。')+'</p>'+formula('R(a | x) = ∑<sub>y</sub> L(a,y) P(y | x) &nbsp; · &nbsp; R(δ) = E<sub>X</sub> [R(δ(X) | X)]')+'<p>'+t('The reported total is realized loss. Dividing by 2,000 gives empirical mean loss. Neither is a guarantee of population risk. The rescue station, costs and capacity are fictional teaching assumptions.','表中的总损失是本批实测值，除以 2,000 得经验平均损失，两者都不能保证总体风险。救援站、代价和容量均为虚构的教学设定。')+'</p><p class="small">'+t('All activities work offline in the standalone HTML. Reference links require internet access.','所有学习活动都能在独立 HTML 内离线运行。访问参考链接需联网。')+'</p></div>'
+ return '<div class="stack"><p>'+t('Curriculum anchor · Chongqing University, School of Microelectronics and Communication Engineering. Pattern Recognition (English), graduate syllabus, Lin Huiping, 20 August 2025, pp. 1–3 and 8–10. This prototype covers the decision theory portion of meeting 7 only.','课程依据为重庆大学微电子与通信工程学院《模式识别（英文）》研究生课程教学大纲，林慧平编制，2025 年 8 月 20 日，第 1–3、8–10 页。原型仅覆盖第 7 次课中的决策理论部分。')+'</p><h3>'+t('Teaching references','教学参考')+'</h3>'+links.map(l=>'<div><a href="'+l[0]+'" target="_blank" rel="noopener noreferrer">'+l[1]+'</a><p class="small">'+l[2]+'</p></div>').join('')+'<h3>'+t('Reproducible simulation','可复现实验')+'</h3><p>'+t('Each shift contains exactly 1,800 noise scores and 200 beacon scores, randomly permuted. The normal model uses means 0 and 2. Standard deviations are 1 except for night noise (2). The receiver uses the marginal prior 0.10 per window. Class counts are fixed for evaluation, not supplied as constraints to the detector.','每个班次固定 1,800 个噪声窗和 200 个信标窗，随机打乱。正态模型的均值分别为 0 和 2。除夜间噪声的标准差为 2 外，其余标准差均为 1。接收机逐窗使用边际先验 0.10，固定类别总数仅用于评估，检测器不利用此约束。')+'</p><p>'+t('Seeded LCG (71023 / 71024 / 71025), Box–Muller draws, scores rounded to eight decimals. Labels are used only to report outcomes. Use the first day for tuning and the second (71025) for blind validation. Night data are a separate stress case under a changed distribution. Reusing the night labels to revise a rule makes further results exploratory.','使用固定种子 71023 / 71024 / 71025 的线性同余发生器与 Box–Muller 变换，读数保留八位小数。标签只用于评价结果。首个白班用于调参，另一个白班（71025）用于独立验证，夜班作为分布改变后的独立压力测试。若看过夜班标签后再修改规则，后续结果仅属探索。')+'</p>'+formula('R(a | x) = ∑<sub>y</sub> L(a,y) P(y | x) &nbsp; · &nbsp; R(δ) = E<sub>X</sub> [R(δ(X) | X)]')+'<p>'+t('The reported total is realized loss. Dividing by 2,000 gives empirical mean loss. Neither is a guarantee of population risk. The rescue station, costs and capacity are fictional teaching assumptions.','表中的总损失是本批实测值，除以 2,000 得经验平均损失，两者都不能保证总体风险。救援站、代价和容量均为虚构的教学设定。')+'</p><p class="small">'+t('All activities work offline in the standalone HTML. Reference links require internet access.','所有学习活动都能在独立 HTML 内离线运行。访问参考链接需联网。')+'</p></div>'
 }
 function guide(){
- return '<div class="stack"><div class="callout"><b>'+t('Flipped lesson · 15 minutes before class + two class periods','翻转课堂 · 课前 15 分钟 + 课堂 2 学时')+'</b><p class="half">'+t('Students explain why the most likely class can differ from the lowest-risk action, implement the rule and defend it under a review limit.','学生需要解释最可能类别与最小风险行动为何分离，实现决策规则，并在复核资源有限时论证方案。')+'</p></div>'+
- '<p>'+t('Session 7 of 16 · Graduate Pattern Recognition, taught in English. This is a focused teaching trial. Linear and logistic regression remain outside this example. The sample schedule assumes two 45-minute periods and does not change the syllabus grading weights.','研究生全英文课程《模式识别》第 7 次课，共 16 次。本次聚焦决策准则，不展开同课次的线性回归和逻辑回归。按每学时 45 分钟示例安排，不改变原大纲考核权重。')+'</p><h3>'+t('A three-minute walkthrough','三分钟试讲路线')+'</h3><ol><li>'+link(0)+' · '+t('Keep x = 1.6. Move the prior from 10% to 50%. Ask which quantity changed.','固定 x = 1.6，把先验从 10% 调到 50%，追问哪个量改变了。')+'</li><li>'+link(2)+' · '+t('Hold p at 27%. Compare miss costs of 1 and 9. Ask why the action flips.','固定 p = 27%，把漏检代价从 1 调至 9，追问行动为何翻转。')+'</li><li>'+link(2,1)+' · '+t('Compare cutoffs of 1.0 and 1.7. Commit the feasible choice, then open the night challenge.','比较阈值 1.0 和 1.7，锁定可行值后进入夜班挑战。')+'</li></ol>'+
+ return '<div class="stack"><div class="callout"><b>'+t('Flipped lesson · 40 min core + 20 min optional · 2 × 45 min in class','翻转课堂 · 课前核心 40 分钟，选做 20 分钟 · 课堂 2 × 45 分钟')+'</b><p class="half">'+t('Students explain why the most likely class can differ from the lowest-risk action, implement the rule and defend it under a review limit.','学生需要解释最可能类别与最小风险行动为何分离，实现决策规则，并在复核资源有限时论证方案。')+'</p></div>'+
+ '<p>'+t('Session 7 of 16 · Graduate Pattern Recognition, taught in English. This is a focused teaching trial. Linear and logistic regression remain outside this example. The sample schedule assumes two 45-minute periods and does not change the syllabus grading weights.','研究生全英文课程《模式识别》第 7 次课，共 16 次。本次聚焦决策准则，不展开同课次的线性回归和逻辑回归。按每学时 45 分钟示例安排，不改变原大纲考核权重。')+'</p><h3>'+t('A three-minute walkthrough','三分钟试讲路线')+'</h3><ol><li>'+link(0)+' · '+t('Keep x = 1.6. Move the prior from 10% to 50%. Ask which quantity changed.','固定 x = 1.6，把先验从 10% 调到 50%，追问哪个量改变了。')+'</li><li>'+link(2)+' · '+t('Hold p at 27%. Compare miss costs of 1 and 9. Ask why the action flips.','固定 p = 27%，把漏检代价从 1 调至 9，追问行动为何翻转。')+'</li><li>'+link(2,1)+' · '+t('Save 1.8 and 1.7. Forecast demand, commit 1.7, then open the night challenge.','记录 1.8 和 1.7，预测需求后锁定 1.7，进入夜班挑战。')+'</li></ol>'+
  '<h3>'+t('Run the session','课堂组织')+'</h3>'+t([
- 'Before class · Assign the four self-paced investigations and checks. Ask students to bring one wrong prediction or unresolved question.',
- '0–10 min · Poll individually before showing results. Pair students who disagree. Ask them to translate an error into a consequence.',
- '10–30 min · In pairs, one student derives the formula, the other implements it. Switch roles after the first failed test.',
- '30–55 min · Compare two feasible cutoffs. Ask what one more review is worth and whether a lower observed loss will generalize.',
- '55–90 min · Reveal night interference. Each pair debates a policy with another pair, then submits an individual memo and transfer question.'
+ 'Before class · 9 + 9 + 12 + 10 min. Assign the four graph experiments, concept checks, short calculations and one falsifiable forecast. Offer one optional five-minute extension per topic.',
+ '00–15 min · Begin with silent recall, then vote twice. Pair students with differing predictions before releasing the error counts. Have each pair calculate the break-even cost.',
+ '15–45 min · Trace one flawed implementation. Alternate the programmer and reviewer roles. Pass eight tests, then construct a counterexample that separates MAP from minimum risk.',
+ '45–65 min · Save two feasible settings. Forecast review volume on a fresh shift before revealing its labels. Have each pair propose a response to overflow.',
+ '65–90 min · Compute marginal savings. Choose a policy in private. Pair teams to critique each other and finish with an individual memo and exit question.',
+ 'If two full hours are available · Reserve 30 minutes for streaming decisions, unequal review times and a new test design. See the final discussion panel.'
  ],[
- '课前 · 自定节奏完成四个互动推演与自测，带来一个错误预测或尚未解决的问题。',
- '0–10 分钟 · 独立投票后再显示结果。让持不同意见的同学结对，说明一次错误的实际后果。',
- '10–30 分钟 · 两人一组，一人推导，一人实现。第一次测试失败后交换角色。',
- '30–55 分钟 · 对比两个可行阈值，讨论新增一次复核的价值，以及更低的实测损失能否泛化。',
- '55–90 分钟 · 公布夜间干扰条件。两组互相质询，之后各自完成决策备忘录与迁移题。'
+ '课前 · 9 + 9 + 12 + 10 分钟。完成四次图形实验、概念自测、独立计算和一条可证伪的预测。每节另有 5 分钟选做题。',
+ '00–15 分钟 · 独立回忆后投票，安排不同意见的同学结对反驳。二次投票后再看错误计数，手算两种策略的代价临界点。',
+ '15–45 分钟 · 追踪错误代码。两位同学轮流担任程序员和审阅者，通过八项测试后构造区分 MAP 和最小风险的反例。',
+ '45–65 分钟 · 保存两个可行阈值，先预测新班次的复核量，再揭晓验证结果。每组提出队列超限时的应对方案。',
+ '65–90 分钟 · 计算期望减损，先独立选策略，再与其他小组交叉质询，最后各自提交备忘录和离堂题。',
+ '若按两个整小时安排 · 余下 30 分钟讨论实时派单、复核时间不等和新实验设计。问题见末节的拓展讨论。'
  ]).map(x=>'<p>'+x+'</p>').join('')+
  '<h3>'+t('Suggested formative rubric · 10 points','建议过程性评价量规 · 10 分')+'</h3><ul>'+t(['2 · Explain the prior update and distinguish MAP from action risk.','2 · Derive the cutoff, pass all tests and justify the tie convention.','2 · Compare two feasible day settings using counts and loss.','2 · Explain the tail reversal and compare two night policies quantitatively.','2 · Challenge a cost or operational assumption and propose a falsifiable test.'],['2 分 · 解释先验如何更新，区分 MAP 和行动风险。','2 分 · 推导阈值、通过测试并说明平局约定。','2 分 · 用报警数和损失比较两个可行的白班阈值。','2 分 · 解释尾部反转，定量比较两个夜班策略。','2 分 · 质疑一个代价或运行假设，提出可证伪的检验。']).map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
- details(t('Instructor notes and answer key','教师参考解与追问'),'<p>'+t('At x = 1.6 the posterior is about 27%. MAP predicts noise. With costs 1 and 9, alarm risk is about 0.73 and silence risk about 2.43. The cutoff expression is','x = 1.6 时后验概率约为 27%。MAP 判为噪声。虚警和漏检代价为 1、9 时，报警风险约为 0.73，静默风险约为 2.43。阈值表达式为')+' <code>fp / (fp + fn)</code>.</p><p>'+t('On the day grid, c = 1.700 yields 199 alerts and loss 729. At night that rule yields 462 alerts. Ranking positive savings uses 200 slots and realizes loss 1,430 versus 1,560 for raw-score ranking. Invite objections about latency, repeated windows from a single beacon and uncertainty in the 9:1 ratio.','白班网格中 c = 1.700 时报警 199 次，损失 729。夜班沿用则报警 462 次。按正期望减损排序占用 200 个名额，实测损失 1,430；按原始读数排序为 1,560。可以追问等待整批的延迟、同一信标重复出现以及 9 比 1 代价比的不确定性。')+'</p>')+
- '<p class="small">'+t('Checks and code receive rule-based feedback. The record preserves attempts, comparisons and writing for human assessment. It stays in this browser until exported. This prototype has no class roster, central gradebook or identity verification.','选择题与代码由预设规则反馈。学习记录保留作答历史、方案对比及文字，供人工评价。记录只在当前浏览器中保存，可导出。本原型不含班级名单、集中成绩册或身份验证。')+'</p>'+button(t('Sources & simulation model','教学来源与仿真模型'),'modal:sources','secondary')+'</div>'
+ details(t('Instructor notes and answer key','教师参考解与追问'),'<p>'+t('At x = 1.6 the posterior is about 27%. MAP predicts noise. With costs 1 and 9, alarm risk is about 0.73 and silence risk about 2.43. The cutoff expression is','x = 1.6 时后验概率约为 27%。MAP 判为噪声。虚警和漏检代价为 1、9 时，报警风险约为 0.73，静默风险约为 2.43。阈值表达式为')+' <code>fp / (fp + fn)</code>.</p><p>'+t('On the day grid, c = 1.700 yields 199 alerts and loss 729. On the validation batch it yields 207 alerts. At night that rule yields 462 alerts. Ranking positive savings uses 200 slots and realizes loss 1,430 versus 1,560 for raw-score ranking. Invite objections about latency, repeated windows from a single beacon and uncertainty in the 9:1 ratio.','白班网格中 c = 1.700 时报警 199 次，损失 729。独立白班验证集报警 207 次，夜班沿用则报警 462 次。按正期望减损排序占用 200 个名额，实测损失 1,430；按原始读数排序为 1,560。可以追问等待整批的延迟、同一信标重复出现以及 9 比 1 代价比的不确定性。')+'</p>')+
+ '<p class="small">'+t('Numerical questions, concept checks and code receive rule-based feedback. The record preserves attempts, comparisons and writing for human assessment. It stays in this browser until exported. This prototype has no class roster, central gradebook or identity verification.','计算题、选择题与代码由预设规则反馈。学习记录保留作答历史、方案对比及文字，供人工评价。记录只在当前浏览器中保存，可导出。本原型不含班级名单、集中成绩册或身份验证。')+'</p>'+button(t('Sources & simulation model','教学来源与仿真模型'),'modal:sources','secondary')+'</div>'
 }
 function report(){
  let lines=[t('SIGNAL LAB   /   PATTERN RECOGNITION   /   07','SIGNAL LAB   /   模式识别   /   07'),t('Bayesian decision theory · learning record','贝叶斯决策理论 · 学习记录'),new Date().toLocaleString(t('en-US','zh-CN')),'',t('BEFORE CLASS','课前自学')+'  '+count(0)+'/4'];
@@ -366,7 +551,14 @@ function report(){
  lines.push(t('Day · saved comparisons','白班 · 方案对比'));(s.saved||[]).forEach(c=>lines.push(row('c = '+fix(c,3),at(c))));
  if(s.frozen!=null)lines.push(row(t('Committed','锁定')+' c = '+fix(s.frozen,3),at(s.frozen)));
  if(s.plan!=null){lines.push(t('Night · selected policy','夜班 · 所选方案')+' · '+planNames()[s.plan]);nightScores().forEach((r,i)=>lines.push(row(planNames()[i],r)))}
- lines.push('',t('DECISION MEMO · HUMAN REVIEW','决策备忘录 · 人工评阅'));refQs().forEach((q,i)=>lines.push(q,s.ref[i]||'—',''));lines.push(t('Exit question','离堂题')+' · '+(s.ticketTries.map(i=>letters[i]).join(' / ')||'—')+(s.ticket===2?' ✓':''),t('Simulated data · seeds 71023 and 71024 · FP + 9 × FN · capacity 200 of 2,000','模拟数据 · 种子 71023 与 71024 · FP + 9 × FN · 每 2,000 窗最多复核 200 次'));
+ lines.push('',t('DECISION MEMO · HUMAN REVIEW','决策备忘录 · 人工评阅'));refQs().forEach((q,i)=>lines.push(q,s.ref[i]||'—',''));lines.push(t('Exit question','离堂题')+' · '+(s.ticketTries.map(i=>letters[i]).join(' / ')||'—')+(s.ticket===2?' ✓':''),t('Simulated data · seeds 71023 / 71024 / 71025 · FP + 9 × FN · capacity 200 of 2,000','模拟数据 · 种子 71023 / 71024 / 71025 · FP + 9 × FN · 每 2,000 窗最多复核 200 次'));
+ lines.push('',t('CALCULATIONS · last answers and check counts','计算记录 · 最近答案和核对次数'));
+ for(let [k,q] of Object.entries(bank())){let u=s.nums[k];if(!u)continue;lines.push(q[0]+' · '+u.tries+' × '+(u.pass?'✓':'—'));q[2].forEach((r,j)=>lines.push('  '+r[0]+' · '+(u.values[j]||'—')))}
+ lines.push('',t('VOTES AND EVIDENCE','投票与论证'),[s.vote,s.postvote].map(x=>x==null?'—':letters[x]).join(' → '));
+ if(s.commits.length)lines.push(t('Cutoff history · ','阈值记录 · ')+s.commits.join(' → '),row(shiftLabel()+' · c = '+s.commits[0],validation(s.commits[0])));
+ if(s.commits.length>1)lines.push(row(shiftLabel()+' · '+t('Exploratory','探索')+' · c = '+s.frozen,validation(s.frozen)));
+ lines.push('',...taskNames.map((v,j)=>v+' = '+s.prog[j]));
+ for(let [k,q] of Object.entries(questions()))if(has(k))lines.push('',q,s.notes[k]);
  return lines.join('\n')
 }
 function record(){
@@ -388,7 +580,12 @@ function updateSlider(k,v){
 }
 document.addEventListener('input',e=>{
  const a=e.target,k=a.dataset.k,f=a.dataset.field;
- if(k){updateSlider(k,a.value);return}if(!f)return;
+ if(k){updateSlider(k,a.value);return}
+ if(a.dataset.note){let key=a.dataset.note;s.notes[key]=a.value;if(key==='defense'){s.ready=false;$('review').innerHTML=''}save();rail();return}
+ if(a.dataset.num){let [id,j]=a.dataset.num.split(':'),u=workState(id);u.values[+j]=a.value;
+ if(u.graded){u.pass=u.graded=false;$('msg-'+id).innerHTML='';qa('#sheet-'+id+' .answerMsg').forEach(e=>e.textContent='');qa('#sheet-'+id+' input').forEach(e=>e.setAttribute('aria-invalid','false'));if(id==='gain'){s.ready=false;if($('review'))$('review').innerHTML=''}rail()}save();return}
+ if(a.dataset.prog!=null){s.prog[+a.dataset.prog]=a.value;s.codeOK=false;$('tests').innerHTML='';rail();save();return}
+ if(!f)return;
  if(f.startsWith('ref')){s.ref[+f.at(-1)]=a.value;s.ready=false;$('review').innerHTML='';rail()}
  else{s[f]=a.value;if(f==='expression'){s.codeOK=false;$('tests').innerHTML='';rail()}}
  save()
@@ -403,16 +600,15 @@ document.addEventListener('pointerdown',e=>{let a=e.target.closest('#plot');if(a
 document.addEventListener('pointermove',dragPlot);
 for(let evt of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(evt,e=>{if(drag?.id===e.pointerId)drag=null});
 function commit(){
- s.frozen=s.cut;s.plan=null;s.ticket=null;s.ticketTries=[];s.ref=['','',''];s.ready=false;
- if($('modal').open)$('modal').close();refreshChoices();$('frozen').innerHTML=frozenNote();$('freeze').textContent=t('Replace committed cutoff','更新锁定值');rail();save();$('frozen').scrollIntoView({block:'nearest'})
+ $('precommit').innerHTML='';s.commits.push(s.cut);s.frozen=s.cut;s.plan=null;s.ticket=null;s.ticketTries=[];s.ref=['','',''];s.ready=false;
+ if($('modal').open)$('modal').close();refreshChoices();$('forecast').innerHTML=forecastBox();$('frozen').innerHTML=frozenNote();$('freeze').textContent=t('Replace committed cutoff','更新锁定值');rail();save();$('frozen').scrollIntoView({block:'nearest'})
 }
 function refreshChoices(){
  s.saved=[...(s.saved||[]).filter(c=>c!==s.cut),s.cut].slice(-4);$('comparisons').innerHTML=comparisons();save()
 }
-function run(){let r=test(s.expression);s.codeOK=r.pass;s.runs.push({expr:s.expression,n:r.rows.filter(a=>a.pass).length});save();$('tests').innerHTML=testView();rail();$('tests').firstElementChild.scrollIntoView({block:'nearest'})}
 function finish(){
- let missed=s.ref.map((a,i)=>a.trim()?'':i+1).filter(Boolean);s.ready=!missed.length&&s.ticket===2;
- $('review').innerHTML=s.ready?doneMessage():feedback(false,[missed.length?t('Complete memo item(s) ','请完成备忘录第 ')+missed.join(', ')+t('.',' 题。'):'',s.ticket!==2?t('Retry the exit question.','请完成离堂题。'):''].join(' '),undefined,t('Still to do','仍需完成'));
+ let missed=s.ref.map((a,i)=>a.trim()?'':i+1).filter(Boolean);s.ready=!missed.length&&s.ticket===2&&checked('gain')&&has('defense');
+ $('review').innerHTML=s.ready?doneMessage():feedback(false,[!checked('gain')?t('Check the savings calculation.','请核对期望减损计算。'):'',!has('defense')?t('Respond to the peer challenge.','请回应同伴质疑。'):'',missed.length?t('Complete memo item(s) ','请完成备忘录第 ')+missed.join(', ')+t('.',' 题。'):'',s.ticket!==2?t('Retry the exit question.','请完成离堂题。'):''].join(' '),undefined,t('Still to do','仍需完成'));
  rail();save();$('review').scrollIntoView({block:'nearest'})
 }
 function act(raw){
@@ -428,14 +624,19 @@ function act(raw){
  case 'sigma':model().sigma=n;qa('[data-act^="sigma:"]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.act==='sigma:'+n));paint();break;
  case 'quiz':s.answer[idx()]=n;s.attempts[idx()].push(n);$('quiz').innerHTML=quiz();rail();$('quiz').querySelector('.feedback').scrollIntoView({block:'nearest'});break;
  case 'derive':$('explain').firstElementChild.open=true;$('explain').scrollIntoView({block:'center'});break;
- case 'vote':s.vote=n;render();$('content').querySelector('.callout').scrollIntoView({block:'start'});break;
+ case 'verify':verify(arg);break;
+ case 'python':python();break;
+ case 'vote':s.vote=n;render();$('peer').scrollIntoView({block:'center'});break;
+ case 'second':if(!has('peer')){toast(t('First, write one objection to your vote.','请先写出一条反对你原判断的理由。'));break}s.postvote=n;render();$('sheet-audit').scrollIntoView({block:'start'});break;
  case 'hint':$('hint').innerHTML=tip(t('At indifference, the loss of a false alarm weighted by 1 − p equals the loss of a miss weighted by p. Solve for p.','在分界点，虚警代价乘以 1 − p，等于漏检代价乘以 p。解出 p。')+' '+link(2));break;
  case 'run':run();break;
  case 'compare':refreshChoices();toast(t('Comparison saved','方案已记录'));break;
- case 'freeze':if(at(s.cut).total>K)break;if(s.frozen===s.cut){toast(t('This cutoff is already committed.','已锁定该阈值。'));break}if(s.plan!=null)modal('replace');else commit();break;
+ case 'freeze':if(at(s.cut).total>K)break;
+ if(s.frozen==null&&(!has('forecast')||new Set([...(s.saved||[]).filter(c=>at(c).total<=K),s.cut]).size<2)){
+  $('precommit').innerHTML=feedback(false,t('Save a second feasible cutoff and write a forecast before viewing new data. The current cutoff counts as one of the two.','请先比较两个可行阈值并写下预测，再查看新数据。当前阈值计入两个方案。'),undefined,t('Before validation','验证之前'));break}if(s.frozen===s.cut){toast(t('This cutoff is already committed.','已锁定该阈值。'));break}if(s.plan!=null)modal('replace');else commit();break;
  case 'replace':commit();break;
  case 'recall':updateSlider('cut',n);break;
- case 'plan':s.plan=n;render();$('content').querySelector('.callout').scrollIntoView({block:'start'});break;
+ case 'plan':if(!checked('gain')){verify('gain');if(!checked('gain'))break}s.plan=n;render();$('nightresult').scrollIntoView({block:'start'});break;
  case 'ticket':s.ticket=n;s.ticketTries.push(n);s.ready=false;$('exit').innerHTML=exitBox();$('review').innerHTML='';rail();$('exit').querySelector('.feedback').scrollIntoView({block:'nearest'});break;
  case 'finish':finish();break;
  case 'report':download('Signal-Lab-07.txt','\uFEFF'+report());break;
@@ -445,7 +646,7 @@ function act(raw){
  save()
 }
 document.addEventListener('click',e=>{let a=e.target.closest('button[data-act]');if(a&&!a.disabled)act(a.dataset.act);if(e.target===$('modal')){let b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.target.close()}});
-document.addEventListener('keydown',e=>{if(e.target.id==='expr'&&e.key==='Enter'&&!e.isComposing)run()});
+document.addEventListener('keydown',e=>{if(e.target.dataset.prog!=null&&e.key==='Enter'&&!e.isComposing)run()});
 let frame;window.addEventListener('resize',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(paint)});
 render();
 </script>
